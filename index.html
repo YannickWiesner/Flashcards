@@ -1169,9 +1169,12 @@ create or replace function public.kk_touch() returns trigger language plpgsql as
 begin new.server_at := clock_timestamp(); return new; end $$;
 drop trigger if exists kk_touch on public.kk_items;
 create trigger kk_touch before insert or update on public.kk_items
-  for each row execute function public.kk_touch();`;
+  for each row execute function public.kk_touch();
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.kk_items to authenticated;`;
 const SY={busy:false,again:false,state:'aus',msg:'',timer:null};
-const syCfg=()=>LS.get('kk-sync',{url:'',key:''});
+const SB_DEFAULT={url:'https://fnoerbdteyhjnwvsjwah.supabase.co',key:'sb_publishable_Cwh8bYACxOL7Yli0wn3Phw_zgqJG1xi'};
+const syCfg=()=>{const c=LS.get('kk-sync',null);return c&&c.url&&c.key?c:SB_DEFAULT};
 const sySess=()=>LS.get('kk-sess',null);
 const syReady=()=>{const c=syCfg(),s=sySess();return !!(c.url&&c.key&&s&&s.refresh_token)};
 async function sb(path,opt={},auth=true){

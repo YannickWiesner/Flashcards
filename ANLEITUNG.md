@@ -22,7 +22,13 @@ Die App muss einmal über eine https-Adresse erreichbar sein.
 
 **Updates:** Wenn du eine neue Version hochlädst, die App einmal schließen und neu öffnen.
 
-## 2. Synchronisation einrichten (einmalig, ca. 5 Minuten, kostenlos)
+## 2. Synchronisation
+
+**Bereits eingerichtet:** Supabase-Projekt „Karteikarten“, Projekt-URL und Publishable Key sind in der App hinterlegt. Du musst auf jedem Gerät nur noch unter **Einstellungen → Synchronisation** E-Mail und Passwort eingeben: auf dem ersten Gerät **„Konto erstellen“**, auf allen weiteren **„Anmelden“**.
+
+Die folgenden Schritte brauchst du nur, falls du einmal ein neues Supabase-Projekt anlegen willst (dann URL und Key in den Einstellungen überschreiben).
+
+### Neues Supabase-Projekt einrichten (ca. 5 Minuten, kostenlos)
 
 Die App speichert alles auf dem Gerät und funktioniert offline. Änderungen werden vorgemerkt und hochgeladen, sobald Internet da ist. Andere Geräte holen sie sich beim Öffnen, beim Zurückkehren in die App und alle 90 Sekunden ab.
 
@@ -58,6 +64,8 @@ begin new.server_at := clock_timestamp(); return new; end $$;
 drop trigger if exists kk_touch on public.kk_items;
 create trigger kk_touch before insert or update on public.kk_items
   for each row execute function public.kk_touch();
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.kk_items to authenticated;
 ```
 
 ## 3. Claude (KI) einrichten

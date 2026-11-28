@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Karteikarten">
+<meta name="theme-color" content="#1d3b8b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Karteikarten</title>
+<style>
+/*
+VOICE: ruhiges Lernwerkzeug, app-artig, nichts lenkt von der Karte ab
+IDEA: der klassische Karteikasten – weiße Karte, rote Kopflinie, farbige Reiter als Markierung
+PICTURE: die Karte selbst, groß in der Mitte
+COLOUR/TYPE: Tintenblau als Leitfarbe, Rot für "nicht gekonnt", Grün für "kann ich"; Systemschrift
+LAYOUT: Kopfleiste, darunter Karte bzw. Liste, Bedienelemente unten in Daumennähe
+*/
+:root{--bg:#f3f3ef;--panel:#fff;--ink:#141821;--mut:#5b6474;--line:#dcdfe5;--brand:#1d3b8b;--brand2:#2b55c7;--barbg:#1d3b8b;--barink:#fff;--red:#df3b40;--green:#1c9551;--soft:#e7ebf5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1118;--panel:#171c26;--ink:#eef1f6;--mut:#9aa3b2;--line:#2b3242;--brand:#9db4ff;--brand2:#86a2ff;--barbg:#131a2b;--barink:#eef1f6;--soft:#1e2636;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+button.primary{background:var(--brand2);border-color:var(--brand2);color:#fff;font-weight:600}
+button.danger{color:var(--red)}
+button.on{background:var(--brand2);color:#fff;border-color:var(--brand2)}
+button:disabled{opacity:.45}
+input,select,textarea{font:inherit;font-size:16px;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;width:100%}
+textarea{padding:10px;resize:none;line-height:1.4}
+[hidden]{display:none!important}
+.view{min-height:100%;display:flex;flex-direction:column}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--barbg);color:var(--barink);padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));min-height:60px}
+.bar h1{font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{background:transparent;border-color:rgba(255,255,255,.35);color:var(--barink);white-space:nowrap}
+.bar button.primary{background:#fff;color:#1d3b8b;border-color:#fff}
+.bar .seg button.on{background:#fff;color:#1d3b8b;border-color:#fff}
+.syncb{font-size:14px;padding:0 10px}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+h2{font-size:18px;margin:0}
+.seg{display:inline-flex;gap:0;border-radius:12px;overflow:hidden}
+.seg button{border-radius:0;margin-left:-1px}
+.seg button:first-child{border-radius:12px 0 0 12px;margin-left:0}
+.seg button:last-child{border-radius:0 12px 12px 0}
+/* Stapel-Übersicht */
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.deck{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 18px 16px;min-height:150px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 20px -14px rgba(20,30,60,.35)}
+.deck::before{content:"";position:absolute;left:0;right:0;top:12px;border-top:2px solid var(--red);opacity:.75}
+.deck b{font-size:19px;line-height:1.25;margin-top:6px}
+.deck small{color:var(--mut);font-size:14px}
+.meter{height:8px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:auto}
+.meter i{display:block;height:100%;background:var(--green)}
+.empty-state{text-align:center;color:var(--mut);padding:40px 10px}
+.big{width:100%;margin-top:16px;min-height:56px;border-style:dashed;font-weight:600;color:var(--brand2)}
+/* Farben */
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{min-height:38px;border-radius:20px;display:inline-flex;gap:7px;align-items:center;padding:0 13px;font-size:15px}
+.chip i,.cdot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.chip small{opacity:.7}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fl{font-size:14px;color:var(--mut);margin-right:2px}
+.filter{margin-bottom:14px}
+.colrow{display:flex;align-items:center;gap:10px}
+.colrow i{width:18px;height:18px;border-radius:50%}
+.colrow.on{outline:3px solid var(--brand2)}
+/* Lernmodi */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:26px}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.mode h3{margin:0;font-size:17px}
+.mode p{margin:0;color:var(--mut);font-size:14px}
+.mode .seg{align-self:flex-start}
+.mode .go{margin-top:auto}
+.mode.smart{background:linear-gradient(160deg,var(--brand2),#1d3b8b);color:#fff;border:0}
+.mode.smart p{color:rgba(255,255,255,.85)}
+.mode.smart .go{background:#fff;color:#1d3b8b;border:0;font-weight:700}
+.mode.ai{background:#141821;color:#fff;border:0}
+.mode.ai p{color:rgba(255,255,255,.75)}
+.mode.ai .go{background:#d97757;color:#fff;font-weight:700}
+.go{background:var(--brand2);color:#fff;border:0;font-weight:600}
+.listbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.listbar>div{display:flex;gap:8px;flex-wrap:wrap}
+.listbar span{color:var(--mut);font-weight:400}
+/* Kartenliste */
+.cardlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:8px 8px 8px 10px;cursor:pointer}
+.crow .num{width:30px;text-align:center;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.k{background:var(--green)}.dot.n{background:var(--red)}
+.crow .info{flex:1;display:flex;flex-direction:column;gap:6px}
+.crow .ttl{font-size:15px;font-weight:600;display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .ttl span{overflow:hidden;text-overflow:ellipsis}
+.crow .minis{display:flex;gap:8px}
+.crow .minis .face{flex:1;max-width:240px}
+.crow .ctl{display:flex;flex-direction:column;gap:4px;flex:none}
+.crow .ctl button{min-height:34px;min-width:40px;padding:0;border-radius:9px}
+.crow .lk{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:3px}
+.crow.sel{outline:3px solid var(--brand2)}
+.crow .chk{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:none}
+.crow.sel .chk{background:var(--brand2);border-color:var(--brand2)}
+.selbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel);border-top:1px solid var(--line);padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;gap:8px;overflow-x:auto;align-items:center}
+.selbar button{flex:none}
+.selbar span{flex:none;color:var(--mut);padding-right:4px}
+/* Sortierliste */
+.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.srow{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 4px;height:56px;position:relative}
+.srow.drag{z-index:3;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);transition:none!important}
+.srow.anim{transition:transform .15s}
+.srow .hd{width:44px;height:44px;display:grid;place-items:center;color:var(--mut);cursor:grab;touch-action:none;flex:none;border-radius:10px}
+.srow .hd:active{cursor:grabbing;background:var(--soft)}
+.srow .n{width:30px;text-align:right;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums;flex:none}
+.srow input{border:0;background:transparent;min-height:40px;font-weight:500;padding:0 6px}
+.srow input:focus{background:var(--soft)}
+.srow .cd{display:flex;gap:3px;flex:none}
+.srow .gl{width:4px;align-self:stretch;border-radius:3px;flex:none}
+/* Karte */
+.face{position:relative;aspect-ratio:3/2;background:#fff;color:#141821;border-radius:3cqw;container-type:inline-size;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 30px -18px rgba(20,30,60,.45)}
+.face.mini{border-radius:8px;box-shadow:none;border:1px solid #e3e6ec}
+.face-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:5cqw 6cqw;gap:2cqw}
+.face-in.only-img{padding:0}
+.face-in.only-txt{justify-content:center;text-align:center}
+.txt{font-size:4.6cqw;line-height:1.38;overflow-wrap:anywhere;flex:0 1 auto;overflow:hidden}
+.txt .tl{text-align:left}
+.txt ul,.txt ol{text-align:left;margin:.3em 0;padding-left:1.3em}
+.txt hr{border:0;border-top:1px solid #dde;margin:.6em 0}
+.txt img{max-width:100%;max-height:40cqw}
+.txt .cz{color:#1d4ed8}
+.txt .katex{font-size:1.05em}
+.imgw{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center}
+.imgw img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.only-img .imgw img{width:100%;height:100%}
+.empty{margin:auto;color:#a5adbb;font-size:4cqw}
+.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ftags{position:absolute;top:0;left:5cqw;display:flex;gap:1cqw;z-index:2}
+.ftags i{width:5cqw;height:2.2cqw;border-radius:0 0 1cqw 1cqw}
+/* Editor */
+.tools{display:flex;gap:10px;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left));overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--line);align-items:center;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tg{display:flex;gap:6px;flex:none;align-items:center;padding-right:10px;border-right:1px solid var(--line)}
+.tg:last-child{border:0}
+.tg button{padding:0 11px}
+.aib{background:#141821;color:#fff;border-color:#141821}
+.sw{width:34px;height:34px;min-height:34px;border-radius:50%;padding:0;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
+.sw.on{border-color:var(--panel);box-shadow:0 0 0 3px var(--brand2)}
+.wd{width:44px;padding:0;display:grid;place-items:center}
+.wd i{display:block;border-radius:50%;background:currentColor}
+.estage{flex:1;display:flex;align-items:center;justify-content:center;padding:14px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left))}
+.estage .face{width:min(100%,calc((100dvh - 320px)*1.5),1100px);box-shadow:0 0 0 1px var(--line),0 14px 40px -20px rgba(0,0,0,.5)}
+.editing .txt{outline:none;min-height:1.4em;overflow:auto;cursor:text}
+.editing .txt:empty{position:absolute;left:6cqw;right:6cqw;top:5cqw}
+.editing .txt:empty::before{content:attr(data-ph);color:#a5adbb}
+.editing.pen .ink{pointer-events:auto;touch-action:none;cursor:crosshair}
+.emeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;padding:4px 12px 0;max-width:1100px;margin:0 auto;width:100%}
+.emeta input{flex:1 1 260px;max-width:440px}
+.emeta .chip{min-height:34px;padding:0 10px;font-size:14px}
+.efoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;padding:6px 12px calc(14px + env(safe-area-inset-bottom))}
+.chk-l{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--mut);min-height:44px}
+.chk-l input{width:22px;height:22px;min-height:0}
+/* Lernen */
+.learn{height:100dvh;overflow:hidden}
+.lt{flex:1;display:flex;flex-direction:column;line-height:1.2;overflow:hidden}
+.lt b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lt span{font-size:13px;opacity:.85}
+.pbar{height:4px;background:var(--soft)}
+.pbar i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+.lstage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 12px;overflow:hidden}
+.card3d{position:relative;width:min(94vw,calc((100dvh - 270px)*1.5),1000px);perspective:2000px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .25s ease}
+.flipper{position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.card3d.flipped .flipper{transform:rotateY(180deg)}
+.card3d.noanim,.card3d.noanim .flipper{transition:none!important}
+.flipper .face{backface-visibility:hidden;-webkit-backface-visibility:hidden;width:100%}
+.flipper .back{position:absolute;inset:0;transform:rotateY(180deg)}
+.flipper .face::after{content:attr(data-side);position:absolute;right:2.5cqw;bottom:1.8cqw;font-size:2.2cqw;color:#9aa3b2}
+.stamp{position:absolute;top:7%;padding:6px 14px;border:3px solid;border-radius:10px;font-weight:800;font-size:clamp(16px,3vw,26px);opacity:0;pointer-events:none;background:rgba(255,255,255,.9)}
+.stamp.yes{left:6%;color:var(--green);transform:rotate(-12deg)}
+.stamp.no{right:6%;color:var(--red);transform:rotate(12deg)}
+.linkbadge{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--brand2);background:var(--soft);padding:5px 12px;border-radius:20px}
+.hint{margin:0;font-size:13px;color:var(--mut);text-align:center}
+.lfoot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 12px calc(14px + env(safe-area-inset-bottom))}
+.lfoot button{min-height:54px;min-width:120px;font-weight:600;border-radius:14px}
+.lfoot .no{color:var(--red);border-color:var(--red)}
+.lfoot .yes{color:#fff;background:var(--green);border-color:var(--green)}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,640px)}
+.rate button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:6px 4px}
+.rate small{font-weight:400;font-size:12px;opacity:.8}
+.rate .r0{color:var(--red)}.rate .r3{color:var(--green)}
+.done{position:absolute;inset:0;top:64px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.done h2{font-size:28px}
+.done .stats{display:flex;gap:24px;font-size:15px;color:var(--mut)}
+.done .stats b{display:block;font-size:34px;color:var(--ink)}
+.done .acts{display:flex;flex-direction:column;gap:10px;width:min(100%,360px)}
+/* Claude-Chat */
+.chat{height:100dvh;overflow:hidden}
+.clog{flex:1;overflow-y:auto;padding:16px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.msg{max-width:min(78ch,88%);padding:10px 14px;border-radius:16px;line-height:1.45;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:var(--brand2);color:#fff;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.t{align-self:flex-start;font-size:13px;color:var(--mut);padding:2px 6px}
+.msg.err{align-self:center;color:var(--red);font-size:14px}
+.msg.cardm{align-self:flex-start;width:min(520px,88%);padding:0;background:none}
+.msg.cardm small{display:block;color:var(--mut);font-size:12px;margin:0 0 4px 4px}
+.msg img.up{max-width:220px;border-radius:10px;display:block;margin-bottom:6px}
+.typing{align-self:flex-start;color:var(--mut);font-size:14px;padding:4px 8px}
+.cwelcome{margin:auto;text-align:center;color:var(--mut);max-width:440px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.cwelcome b{color:var(--ink);font-size:18px}
+.cquick{display:flex;gap:8px;overflow-x:auto;padding:4px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));scrollbar-width:none}
+.cquick button{flex:none;font-size:14px;min-height:38px;border-radius:20px}
+.cform{display:flex;gap:8px;align-items:flex-end;padding:8px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--panel)}
+.cform textarea{max-height:140px}
+.cform button{flex:none}
+.pend{display:flex;align-items:center;gap:8px;padding:0 14px 6px;font-size:13px;color:var(--mut)}
+.pend img{height:44px;border-radius:6px}
+/* Einstellungen */
+.set{display:flex;flex-direction:column;gap:18px;max-width:720px}
+.card-s{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card-s p{margin:0;color:var(--mut);font-size:14px}
+.card-s label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mut)}
+.card-s .row{display:flex;gap:8px;flex-wrap:wrap}
+.colname{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:center}
+.colname i{width:22px;height:22px;border-radius:50%}
+.sstate{font-size:14px;font-weight:600}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+pre{background:var(--soft);padding:10px;border-radius:10px;overflow-x:auto;max-height:180px;margin:0}
+/* Dialoge */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(8,12,20,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:700px){.modal{align-items:center}}
+.sheet{background:var(--panel);border-radius:18px;width:min(100%,520px);max-height:88dvh;overflow:auto;padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
+.sheet p{margin:0;color:var(--mut);font-size:15px}
+.sheet .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.sheet .list{display:flex;flex-direction:column;gap:8px}
+.sheet .list button{text-align:left}
+.sheet label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut)}
+.opt{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;color:var(--ink)!important;font-size:15px!important}
+.opt input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+.status{font-size:14px;color:var(--brand2);min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#141821;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.more{width:100%;margin-top:10px}
+@media(max-width:600px){.bar h1{font-size:18px}.crow .minis .face:nth-child(2){display:none}.lfoot button{min-width:0;flex:1;white-space:nowrap;font-size:15px}.lfoot [data-a=flip]:not(.primary){display:none}.card3d{width:94vw}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="v-home" class="view">
+  <header class="bar"><h1>Karteikarten</h1><button id="h-sync" class="syncb">Sync aus</button><button id="h-import">Importieren</button><button id="h-set">Einstellungen</button></header>
+  <main class="wrap"><div id="decks" class="decks"></div><button id="h-new" class="big">+ Neuer Stapel</button></main>
+</section>
+
+<section id="v-deck" class="view" hidden>
+  <header class="bar"><button id="d-back" aria-label="Zurück">‹ Stapel</button><h1 id="d-title"></h1><button id="d-menu" aria-label="Stapel-Menü">Mehr</button></header>
+  <main class="wrap">
+    <div class="filter chips" id="d-filter"></div>
+    <div class="modes">
+      <div class="mode"><h3>Alle Karten</h3><p id="m1-info"></p>
+        <div class="seg" data-seg="m1"><button data-v="order" class="on">Reihenfolge</button><button data-v="shuffle">Shuffle</button></div>
+        <button class="go" data-start="all">Lernen</button></div>
+      <div class="mode"><h3>Nur nicht gekonnte</h3><p id="m2-info"></p>
+        <div class="seg" data-seg="m2"><button data-v="order" class="on">Reihenfolge</button><button data-v="shuffle">Shuffle</button></div>
+        <button class="go" data-start="weak">Lernen</button></div>
+      <div class="mode smart"><h3>Smart lernen</h3><p id="m3-info"></p><p>Wiederholt Karten kurz bevor du sie vergisst. Verknüpfte Karten kommen immer zusammen.</p>
+        <button class="go" data-start="smart">Lernen</button></div>
+      <div class="mode ai"><h3>Mit Claude lernen</h3><p>Claude fragt dich ab, erklärt, legt Karten an und trägt deine Ergebnisse ein.</p>
+        <button class="go" id="d-claude">Chat öffnen</button></div>
+    </div>
+    <div class="listbar"><h2>Karten <span id="d-count"></span></h2><div><button id="d-sort">Reihenfolge festlegen</button><button id="d-select">Auswählen</button><button id="d-add" class="primary">+ Karte</button></div></div>
+    <ol id="cardlist" class="cardlist"></ol>
+    <button id="d-more" class="more" hidden>Mehr anzeigen</button>
+  </main>
+  <div id="selbar" class="selbar" hidden><span id="sel-n"></span>
+    <button data-sel="all">Alle</button><button data-sel="color" class="primary">Farbe</button><button data-sel="ai" class="aib">KI → LaTeX</button><button data-sel="link">Verknüpfen</button><button data-sel="unlink">Lösen</button><button data-sel="reset">Status zurücksetzen</button><button data-sel="del" class="danger">Löschen</button><button data-sel="done">Fertig</button></div>
+</section>
+
+<section id="v-sort" class="view" hidden>
+  <header class="bar"><button id="s-back">‹ Fertig</button><h1>Reihenfolge festlegen</h1><button id="s-menu">Sortieren</button></header>
+  <main class="wrap"><p class="hint" style="text-align:left;margin-bottom:12px">Am Griff ≡ ziehen, um Karten zu verschieben. Titel antippen zum Umbenennen. Diese Reihenfolge gilt für „Reihenfolge“ in allen Modi.</p><ol id="slist" class="slist"></ol></main>
+</section>
+
+<section id="v-edit" class="view" hidden>
+  <header class="bar"><button id="e-cancel">Abbrechen</button>
+    <div style="flex:1;display:flex;justify-content:center"><div class="seg" id="e-side"><button data-v="front" class="on">Vorderseite</button><button data-v="back">Rückseite</button></div></div>
+    <button id="e-save" class="primary">Fertig</button></header>
+  <div class="tools">
+    <div class="tg" id="e-toolsel"><button data-tool="text">Text</button><button data-tool="pen" class="on">Stift</button><button data-tool="marker">Marker</button><button data-tool="eraser">Radierer</button></div>
+    <div class="tg" id="e-colors"></div>
+    <div class="tg" id="e-widths"></div>
+    <div class="tg" id="e-fmt" hidden><button data-cmd="bold"><b>F</b></button><button data-cmd="italic"><i>K</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="insertUnorderedList">Liste</button></div>
+    <div class="tg"><button id="e-ai" class="aib">KI → LaTeX</button><button id="e-orig" hidden>Original zurück</button><button id="e-img">Bild</button><button id="e-imgdel" hidden>Bild entfernen</button><button id="e-undo">Rückgängig</button><button id="e-clear">Seite leeren</button><button id="e-pencil" title="Wenn an, zeichnet nur der Apple Pencil – die Hand kann aufliegen">Nur Pencil</button></div>
+  </div>
+  <div class="emeta"><input id="e-title" placeholder="Titel (für die Sortierliste, optional)" autocomplete="off"><div class="chips" id="e-tags"></div></div>
+  <div class="estage"><div class="face editing pen" id="e-face"><div class="face-in" id="e-in"><div class="txt" contenteditable="true" id="e-txt" data-ph="Text tippen … (Formeln mit $…$)"></div><div class="imgw" id="e-imgw" hidden><img id="e-imgel" alt=""></div></div><canvas class="ink" id="e-ink"></canvas></div></div>
+  <div class="efoot"><label class="chk-l" id="e-linkwrap"><input type="checkbox" id="e-link"> Mit vorheriger Karte verknüpfen (z. B. Satz → Beweis)</label><button id="e-savenext">Speichern &amp; nächste Karte</button></div>
+  <input type="file" id="e-file" accept="image/*" hidden>
+</section>
+
+<section id="v-learn" class="view learn" hidden>
+  <header class="bar"><button id="l-close" aria-label="Beenden">Beenden</button><div class="lt"><b id="l-mode"></b><span id="l-prog"></span></div><button id="l-undo">Zurück</button></header>
+  <div class="pbar"><i id="l-pfill"></i></div>
+  <div class="lstage">
+    <div id="l-link" class="linkbadge" hidden></div>
+    <div class="card3d" id="l-card"><div class="flipper"><div class="face front" id="l-front" data-side="Vorderseite"></div><div class="face back" id="l-back" data-side="Rückseite"></div></div><div class="stamp yes" id="st-yes">Kann ich</div><div class="stamp no" id="st-no">Kann ich nicht</div></div>
+    <p class="hint" id="l-hint"></p>
+  </div>
+  <div class="lfoot" id="l-foot"></div>
+  <div class="done" id="l-done" hidden></div>
+</section>
+
+<section id="v-chat" class="view chat" hidden>
+  <header class="bar"><button id="c-back">‹ Stapel</button><h1 id="c-title">Mit Claude lernen</h1><button id="c-new">Neuer Chat</button></header>
+  <div id="c-log" class="clog"></div>
+  <div class="cquick" id="c-quick">
+    <button data-q="Frag mich ab. Fang mit den Karten an, die ich noch nicht kann oder die fällig sind.">Frag mich ab</button>
+    <button data-q="Erstelle mir Karteikarten aus diesem Stoff:&#10;">Karten aus Text erstellen</button>
+    <button data-q="Erstelle mir Karteikarten aus dem Foto.">Karten aus Foto</button>
+    <button data-q="Schau dir meine Karten an und schlag mir eine sinnvolle Reihenfolge, Verknüpfungen und Farbcodes vor. Ändere noch nichts.">Sortierung vorschlagen</button>
+    <button data-q="Welche Karten kann ich noch nicht? Erklär mir die wichtigste davon.">Erklär mir was</button>
+  </div>
+  <div id="c-pend" class="pend" hidden></div>
+  <form id="c-form" class="cform"><button type="button" id="c-photo">Foto</button><textarea id="c-in" rows="1" placeholder="Nachricht an Claude …"></textarea><button class="primary" id="c-send" type="submit">Senden</button></form>
+  <input type="file" id="c-file" accept="image/*" hidden>
+</section>
+
+<section id="v-set" class="view" hidden>
+  <header class="bar"><button id="t-back">‹ Zurück</button><h1>Einstellungen</h1></header>
+  <main class="wrap"><div class="set">
+    <div class="card-s"><h2>Claude (KI)</h2>
+      <p>Für „KI → LaTeX“ und „Mit Claude lernen“. Du brauchst einen eigenen API-Schlüssel von <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a>. Der Schlüssel bleibt nur auf diesem Gerät gespeichert. Jede Anfrage kostet ein paar Cent-Bruchteile, abgerechnet über dein Anthropic-Konto.</p>
+      <label>API-Schlüssel<input id="t-key" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
+      <label>Modell<select id="t-model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (empfohlen)</option><option value="claude-opus-5-5">Claude Opus 5.5 (beste Handschrift-Erkennung, teurer)</option><option value="claude-haiku-5-5">Claude Haiku 5.5 (am günstigsten)</option></select></label>
+      <div class="row"><button id="t-aisave" class="primary">Speichern</button><button id="t-aitest">Verbindung testen</button></div><div id="t-aistat" class="status"></div>
+    </div>
+    <div class="card-s"><h2>Synchronisation</h2>
+      <p>Die App funktioniert immer offline. Mit Sync werden deine Karten über einen kostenlosen Supabase-Speicher zwischen iPad, iPhone und PC abgeglichen, sobald Internet da ist. Einrichtung siehe ANLEITUNG.md (ca. 5 Minuten).</p>
+      <div class="sstate" id="t-sstate"></div>
+      <label>Supabase Projekt-URL<input id="t-surl" placeholder="https://xxxx.supabase.co" autocomplete="off" inputmode="url"></label>
+      <label>Publishable / anon key<input id="t-skey" placeholder="sb_publishable_… oder eyJ…" autocomplete="off"></label>
+      <div id="t-acc">
+        <label>E-Mail<input id="t-mail" type="email" autocomplete="username"></label>
+        <label style="margin-top:8px">Passwort<input id="t-pw" type="password" autocomplete="current-password"></label>
+        <div class="row" style="margin-top:10px"><button id="t-login" class="primary">Anmelden</button><button id="t-signup">Konto erstellen</button></div>
+      </div>
+      <div class="row" id="t-acc2" hidden><button id="t-syncnow" class="primary">Jetzt synchronisieren</button><button id="t-logout">Abmelden</button></div>
+      <div id="t-sstat" class="status"></div>
+      <details><summary>SQL für die Supabase-Einrichtung</summary><pre id="t-sql"></pre><div class="row" style="margin-top:8px"><button id="t-copysql">SQL kopieren</button></div></details>
+    </div>
+    <div class="card-s"><h2>Farbcodes</h2><p>Gib den Farben eigene Namen, z. B. „Klausur 1“ oder „Beweise“.</p><div id="t-colors" style="display:flex;flex-direction:column;gap:8px"></div></div>
+    <div class="card-s"><h2>Backup</h2><p>Zusätzlich zur Synchronisation kannst du alles als Datei sichern.</p><div class="row"><button id="t-bsave" class="primary">Backup speichern</button><button id="t-bload">Backup einspielen</button></div></div>
+  </div></main>
+</section>
+
+<div id="modal" class="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast" role="status"></div>
+<input type="file" id="imp-file" hidden multiple>
+
+<script>
+{
+/* ---------- Hilfsfunktionen ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5;
+const startOfDay=(t=Date.now())=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let toastT;
+function toast(m,ms=2800){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
+function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const plain=h=>{if(!h)return'';const d=document.createElement('div');d.innerHTML=h.replace(/<br\s*\/?>/gi,' ');return d.textContent.replace(/\s+/g,' ').trim()};
+
+/* ---------- Speicher (IndexedDB) ---------- */
+let idb=null;
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('karteikarten',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('decks'))d.createObjectStore('decks',{keyPath:'id'});if(!d.objectStoreNames.contains('cards'))d.createObjectStore('cards',{keyPath:'id'});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'id'});if(!d.objectStoreNames.contains('outbox'))d.createObjectStore('outbox',{keyPath:'k'})};r.onsuccess=()=>{idb=r.result;res()};r.onerror=()=>res();r.onblocked=()=>res()}catch(e){res()}})}
+function getAll(s){return new Promise(res=>{if(!idb)return res([]);try{const q=idb.transaction(s).objectStore(s).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
+function putMany(s,arr){if(!idb||!arr.length)return Promise.resolve();return new Promise(res=>{try{const t=idb.transaction(s,'readwrite');const o=t.objectStore(s);arr.forEach(x=>o.put(x));t.oncomplete=()=>res();t.onerror=t.onabort=()=>{toast('Speichern fehlgeschlagen – Speicher voll?');res()}}catch(e){res()}})}
+function delMany(s,ids){if(!idb||!ids.length)return Promise.resolve();return new Promise(res=>{try{const t=idb.transaction(s,'readwrite');const o=t.objectStore(s);ids.forEach(i=>o.delete(i));t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}
+
+const S={decks:[],cards:[],metaArr:[],meta:{},outbox:new Map(),deckId:null,view:'home',listLimit:120,selecting:false,sel:new Set(),filters:{},chats:{}};
+/* Jede Änderung: speichern + für Sync vormerken */
+async function save(kind,x){const arr=Array.isArray(x)?x:[x];if(!arr.length)return;const now=Date.now();arr.forEach(r=>r._u=now);await putMany(kind,arr);const ob=arr.map(r=>({k:kind+':'+r.id,kind,id:r.id,del:false,_u:now}));ob.forEach(o=>S.outbox.set(o.k,o));await putMany('outbox',ob);syncSoon()}
+async function remove(kind,ids){if(!ids.length)return;const now=Date.now();await delMany(kind,ids);const ob=ids.map(id=>({k:kind+':'+id,kind,id,del:true,_u:now}));ob.forEach(o=>S.outbox.set(o.k,o));await putMany('outbox',ob);syncSoon()}
+const deck=()=>S.decks.find(d=>d.id===S.deckId);
+const cardsOf=id=>S.cards.filter(c=>c.deckId===id).sort((a,b)=>a.order-b.order||a.created-b.created);
+function unitsOf(cards){const units=[],gi=new Map();for(const c of cards){if(c.linkGroup){if(gi.has(c.linkGroup)){units[gi.get(c.linkGroup)].push(c);continue}gi.set(c.linkGroup,units.length)}units.push([c])}return units}
+function newDeck(name){return{id:uid(),name,created:Date.now(),newPerDay:20,newLog:{d:'',n:0}}}
+function newCard(deckId,order,front,back){return{id:uid(),deckId,order,created:Date.now(),title:'',colors:[],front:front||{text:'',img:null,ink:[]},back:back||{text:'',img:null,ink:[]},linkGroup:null,known:null,srs:null}}
+function cardTitle(c){if(c.title)return c.title;const t=plain(c.front&&c.front.text);if(t)return t.length>90?t.slice(0,90)+'…':t;return c.front&&(c.front.img||(c.front.ink&&c.front.ink.length))?'(Handschrift / Bild)':'(leer)'}
+
+/* ---------- Farben ---------- */
+const DEF_COLORS=[{id:'red',hex:'#e5484d',name:'Rot'},{id:'orange',hex:'#f76b15',name:'Orange'},{id:'yellow',hex:'#f0b400',name:'Gelb'},{id:'green',hex:'#30a46c',name:'Grün'},{id:'blue',hex:'#2b6cf0',name:'Blau'},{id:'purple',hex:'#8e4ec6',name:'Lila'},{id:'gray',hex:'#8b8d98',name:'Grau'}];
+function loadMeta(){S.meta=Object.fromEntries(S.metaArr.map(m=>[m.id,m]))}
+const colors=()=>{const m=S.meta.colors;if(!m||!Array.isArray(m.list))return DEF_COLORS;return DEF_COLORS.map(d=>({...d,name:(m.list.find(x=>x.id===d.id)||{}).name||d.name}))};
+const colorOf=id=>colors().find(c=>c.id===id);
+const curFilter=()=>S.filters[S.deckId]||(S.filters[S.deckId]=new Set(LS.get('kk-filter-'+S.deckId,[])));
+function filterUnits(units){const f=curFilter();if(!f.size)return units;return units.filter(u=>u.some(c=>(c.colors||[]).some(x=>f.has(x))))}
+const filterLabel=()=>{const f=curFilter();return f.size?' · '+[...f].map(id=>(colorOf(id)||{}).name).join(', '):''};
+
+/* ---------- HTML säubern ---------- */
+function sanitize(html){
+  if(!html)return'';
+  const d=new DOMParser().parseFromString('<div>'+html+'</div>','text/html');
+  d.querySelectorAll('script,style,iframe,object,embed,link,meta,form,input,button,textarea,select,audio,video,base,svg').forEach(e=>e.remove());
+  d.querySelectorAll('*').forEach(e=>{for(const a of [...e.attributes]){const n=a.name.toLowerCase();
+    if(n.startsWith('on')||n==='srcset'||n==='contenteditable')e.removeAttribute(a.name);
+    else if((n==='href'||n==='src'||n==='xlink:href')&&!/^(data:image\/|blob:|https?:|#)/i.test(a.value.trim()))e.removeAttribute(a.name);
+    else if(n==='style'&&/url\(|expression/i.test(a.value))e.removeAttribute(a.name)}});
+  const root=d.body.firstElementChild;return root?root.innerHTML:'';
+}
+const hasText=h=>!!h&&(h.replace(/<br\s*\/?>|&nbsp;|\s|<\/?div[^>]*>/g,'').length>0);
+/* Text mit LaTeX (aus KI oder Chat) -> Karten-HTML */
+function latexHTML(s){
+  s=String(s||'').replace(/\r/g,'').replace(/\$\$([\s\S]*?)\$\$/g,(m,x)=>'$$'+x.replace(/\n/g,' ')+'$$').trim();
+  const lines=s.split('\n');const h=lines.map(l=>esc(l.replace(/^\s*[-*]\s+/,'• '))).join('<br>');
+  return lines.length>1||s.length>120?`<div class="tl">${h}</div>`:h;
+}
+
+/* ---------- Karten zeichnen ---------- */
+function faceInner(s,tags){
+  s=s||{};const t=hasText(s.text)?s.text:'';const hasInk=s.ink&&s.ink.length;
+  const cls=(!t&&s.img?' only-img':'')+(t&&!s.img?' only-txt':'');
+  const tg=(tags||[]).map(id=>colorOf(id)).filter(Boolean).map(c=>`<i style="background:${c.hex}"></i>`).join('');
+  return `${tg?`<div class="ftags">${tg}</div>`:''}<div class="face-in${cls}">${t?`<div class="txt">${t}</div>`:''}${s.img?`<div class="imgw"><img alt="" src="${esc(s.img)}"></div>`:''}${!t&&!s.img&&!hasInk?'<div class="empty">leer</div>':''}</div><canvas class="ink"></canvas>`;
+}
+const inkRO=new ResizeObserver(es=>es.forEach(e=>paint(e.target)));
+function mountFace(el,s,o={}){el.innerHTML=faceInner(s,o.tags);const c=el.querySelector('canvas.ink');c._ink=(s&&s.ink)||[];if(c._ink.length){inkRO.observe(c);requestAnimationFrame(()=>paint(c))}
+  const hasMath=s&&s.text&&s.text.includes('$');if(hasMath)math(el,o.fit);if(o.fit)requestAnimationFrame(()=>fitText(el))}
+function fitText(el){const t=el.querySelector('.txt');if(!t)return;t.style.fontSize='';let fs=4.6,g=0;while(t.scrollHeight>t.clientHeight+1&&fs>1.9&&g++<20){fs-=.25;t.style.fontSize=fs+'cqw'}}
+function paint(c){const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;const r=window.devicePixelRatio||1;c.width=Math.round(W*r);c.height=Math.round(H*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);(c._ink||[]).forEach(s=>drawStroke(x,s,W,H))}
+function drawStroke(x,s,W,H){
+  const p=s.p;if(!p||p.length<3)return;x.save();x.lineCap='round';x.lineJoin='round';x.strokeStyle=s.c;x.fillStyle=s.c;
+  if(s.hl){x.globalAlpha=.38;x.lineWidth=s.w*W;x.beginPath();x.moveTo(p[0]*W,p[1]*H);for(let i=3;i<p.length;i+=3)x.lineTo(p[i]*W,p[i+1]*H);if(p.length===3)x.lineTo(p[0]*W+.1,p[1]*H);x.stroke();x.restore();return}
+  if(p.length===3){x.beginPath();x.arc(p[0]*W,p[1]*H,s.w*W*(.35+.9*p[2])/2,0,7);x.fill();x.restore();return}
+  let px=p[0]*W,py=p[1]*H,mx=px,my=py,pp=p[2];
+  for(let i=3;i<p.length;i+=3){const X=p[i]*W,Y=p[i+1]*H,P=p[i+2];const nx=(px+X)/2,ny=(py+Y)/2;x.lineWidth=s.w*W*(.35+.9*(pp+P)/2);x.beginPath();x.moveTo(mx,my);x.quadraticCurveTo(px,py,nx,ny);x.stroke();mx=nx;my=ny;px=X;py=Y;pp=P}
+  x.beginPath();x.moveTo(mx,my);x.lineTo(px,py);x.stroke();x.restore();
+}
+
+/* ---------- Bibliotheken: zuerst lokal (offline), sonst Netz ---------- */
+const LIBS={jszip:['lib/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'],sql:['lib/sql-asm.js','https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-asm.js'],zstd:['lib/fzstd.js','https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js'],pdf:['lib/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'],pdfw:['lib/pdf.worker.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'],katex:['lib/katex/katex.min.js','https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js'],katexAuto:['lib/katex/contrib/auto-render.min.js','https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js'],katexCss:['lib/katex/katex.min.css','https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css']};
+const libBase={};
+function loadOne(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>res();s.onerror=()=>{s.remove();rej()};document.head.appendChild(s)})}
+async function need(name,glob){if(window[glob])return;for(const src of LIBS[name]){try{await loadOne(src);if(window[glob]){libBase[name]=src;return}}catch(e){}}throw new Error('Eine Programmbibliothek konnte nicht geladen werden. Bist du online?')}
+const libURL=(name,dep)=>{const local=libBase[dep]&&!/^https?:/.test(libBase[dep]);return LIBS[name][local?0:1]};
+let katexP=null;
+function math(el,fit){
+  if(!katexP)katexP=(async()=>{await need('katex','katex');try{const l=document.createElement('link');l.rel='stylesheet';l.href=libURL('katexCss','katex');document.head.appendChild(l);await new Promise(r=>{l.onload=r;l.onerror=r;setTimeout(r,1500)})}catch(e){}await need('katexAuto','renderMathInElement')})();
+  katexP.then(()=>{try{el.querySelectorAll('.txt,.mtxt').forEach(t=>window.renderMathInElement(t,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false}));if(fit)fitText(el)}catch(e){}}).catch(()=>{katexP=null});
+}
+
+/* ---------- Dialoge ---------- */
+function sheet(html){const s=$('#sheet');s.innerHTML=html;s.onclick=null;$('#modal').hidden=false;return s}
+function closeSheet(){$('#modal').hidden=true;$('#sheet').innerHTML='';delete $('#modal').dataset.lock}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!$('#modal').dataset.lock)closeSheet()});
+function ask(title,msg,ok='OK',danger=false){return new Promise(res=>{const s=sheet(`<h2>${esc(title)}</h2>${msg?`<p>${esc(msg)}</p>`:''}<div class="row"><button data-r="0">Abbrechen</button><button data-r="1" class="${danger?'danger':'primary'}">${esc(ok)}</button></div>`);s.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{closeSheet();res(b.dataset.r==='1')})})}
+function promptText(title,val='',ok='OK',type='text'){return new Promise(res=>{const s=sheet(`<h2>${esc(title)}</h2><form id="pf"><input id="pi" type="${type}" value="${esc(val)}" autocomplete="off"></form><div class="row"><button data-r="0">Abbrechen</button><button data-r="1" class="primary">${esc(ok)}</button></div>`);const i=$('#pi');setTimeout(()=>{i.focus();i.select()},50);const done=v=>{closeSheet();res(v)};$('#pf').onsubmit=e=>{e.preventDefault();done(i.value.trim())};s.querySelector('[data-r="1"]').onclick=()=>done(i.value.trim());s.querySelector('[data-r="0"]').onclick=()=>done(null)})}
+function progressSheet(title){const s=sheet(`<h2>${esc(title)}</h2><p id="ps-msg" class="status">Startet …</p>`);$('#modal').dataset.lock='1';return m=>{const e=$('#ps-msg');if(e)e.textContent=m}}
+
+/* ---------- Navigation ---------- */
+let prevView='home';
+function show(v){if(v==='set')prevView=S.view;S.view=v;['home','deck','sort','edit','learn','chat','set'].forEach(n=>$('#v-'+n).hidden=n!==v);window.scrollTo(0,0)}
+function refreshView(){if(S.view==='home')renderHome();else if(S.view==='deck')renderDeck();else if(S.view==='sort'&&!drag)renderSort()}
+
+/* ---------- Startseite ---------- */
+function renderHome(){
+  const el=$('#decks');
+  if(!S.decks.length){el.innerHTML='<div class="empty-state">Noch keine Stapel. Leg einen an oder importiere deine Karten aus Anki oder GoodNotes.</div>';return}
+  el.innerHTML=S.decks.slice().sort((a,b)=>a.created-b.created).map(d=>{const cs=cardsOf(d.id);const k=cs.filter(c=>c.known===true).length;const sc=buildSmart(d,true,unitsOf(cs));
+    return `<button class="deck" data-deck="${esc(d.id)}"><b>${esc(d.name)}</b><small>${cs.length} Karten · ${k} gekonnt</small><small>Smart: ${sc.due} fällig · ${sc.neu} neu</small><div class="meter"><i style="width:${cs.length?Math.round(k/cs.length*100):0}%"></i></div></button>`}).join('');
+}
+$('#decks').addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(!b)return;openDeck(b.dataset.deck)});
+$('#h-new').onclick=async()=>{const n=await promptText('Neuer Stapel','','Anlegen');if(!n)return;const d=newDeck(n);S.decks.push(d);await save('decks',d);openDeck(d.id)};
+
+/* ---------- Stapelansicht ---------- */
+function openDeck(id){S.deckId=id;S.listLimit=120;S.selecting=false;S.sel.clear();renderDeck();show('deck')}
+const GCOL=['#2b55c7','#c2410c','#7c3aed','#0f766e','#be185d','#a16207','#0369a1','#4d7c0f'];
+const gcol=g=>{let h=0;for(const ch of g)h=(h*31+ch.charCodeAt(0))|0;return GCOL[Math.abs(h)%GCOL.length]};
+const LINK_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+const dots=c=>(c.colors||[]).map(id=>colorOf(id)).filter(Boolean).map(x=>`<i class="cdot" style="background:${x.hex}" title="${esc(x.name)}"></i>`).join('');
+function renderFilter(cs){
+  const f=curFilter();const cnt={};cs.forEach(c=>(c.colors||[]).forEach(x=>cnt[x]=(cnt[x]||0)+1));
+  $('#d-filter').innerHTML=`<span class="fl">Lernen mit:</span><button class="chip${f.size?'':' on'}" data-fc="">Allen Karten</button>`+colors().filter(c=>cnt[c.id]||f.has(c.id)).map(c=>`<button class="chip${f.has(c.id)?' on':''}" data-fc="${c.id}"><i style="background:${c.hex}"></i>${esc(c.name)} <small>${cnt[c.id]||0}</small></button>`).join('')+(Object.keys(cnt).length?'':'<span class="fl">– markiere Karten mit Farben, um nur bestimmte zu lernen</span>');
+}
+$('#d-filter').onclick=e=>{const b=e.target.closest('[data-fc]');if(!b)return;const f=curFilter();const id=b.dataset.fc;if(!id)f.clear();else f.has(id)?f.delete(id):f.add(id);LS.set('kk-filter-'+S.deckId,[...f]);renderDeck()};
+function renderDeck(){
+  const d=deck();if(!d)return show('home');
+  $('#d-title').textContent=d.name;
+  const cs=cardsOf(d.id);renderFilter(cs);
+  const units=filterUnits(unitsOf(cs));const n=units.reduce((a,u)=>a+u.length,0);const weak=units.filter(u=>u.some(c=>c.known!==true)).reduce((a,u)=>a+u.length,0);const sc=buildSmart(d,true,units);
+  const fl=curFilter().size?' (gefiltert)':'';
+  $('#m1-info').textContent=`${n} Karten${fl}. Wischen: rechts = kann ich, links = kann ich nicht.`;
+  $('#m2-info').textContent=`${weak} noch nicht gekonnt bzw. noch nicht sortiert${fl}.`;
+  $('#m3-info').textContent=`Heute: ${sc.due} fällig · ${sc.neu} neue Karten${fl}`;
+  $('#d-count').textContent=`(${cs.length})`;
+  const gsize={};cs.forEach(c=>{if(c.linkGroup)gsize[c.linkGroup]=(gsize[c.linkGroup]||0)+1});
+  const list=$('#cardlist');const shown=cs.slice(0,S.listLimit);
+  list.innerHTML=cs.length?shown.map((c,i)=>{const g=c.linkGroup&&gsize[c.linkGroup]>1?c.linkGroup:null;
+    return `<li class="crow${S.sel.has(c.id)?' sel':''}" data-id="${esc(c.id)}" style="${g?`border-left-color:${gcol(g)}`:''}">
+      ${S.selecting?'<span class="chk"></span>':''}
+      <span class="num">${i+1}<span class="dot ${c.known===true?'k':c.known===false?'n':''}" title="${c.known===true?'kann ich':c.known===false?'kann ich nicht':'unsortiert'}"></span>${g?`<span class="lk" style="color:${gcol(g)}" title="verknüpft">${LINK_SVG}</span>`:''}</span>
+      <div class="info"><div class="ttl">${dots(c)}<span class="mtxt">${esc(cardTitle(c))}</span></div><div class="minis"><div class="face mini" data-f="front"></div><div class="face mini" data-f="back"></div></div></div>
+      ${S.selecting?'':`<span class="ctl"><button data-mv="-1" aria-label="nach oben">▲</button><button data-mv="1" aria-label="nach unten">▼</button></span>`}</li>`}).join(''):'<div class="empty-state">Noch keine Karten. Tippe auf „+ Karte“.</div>';
+  list.querySelectorAll('.crow').forEach(li=>{const c=S.cards.find(x=>x.id===li.dataset.id);mountFace(li.querySelector('[data-f=front]'),c.front);mountFace(li.querySelector('[data-f=back]'),c.back);if(cardTitle(c).includes('$'))math(li.querySelector('.ttl'))});
+  $('#d-more').hidden=cs.length<=S.listLimit;
+  $('#selbar').hidden=!S.selecting;$('#sel-n').textContent=`${S.sel.size} ausgewählt`;
+  $('#d-select').textContent=S.selecting?'Fertig':'Auswählen';
+}
+$('#d-more').onclick=()=>{S.listLimit+=200;renderDeck()};
+$('#d-back').onclick=()=>{renderHome();show('home')};
+$$('.seg[data-seg] button').forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+const segVal=n=>$(`.seg[data-seg="${n}"] .on`).dataset.v;
+$('#cardlist').addEventListener('click',async e=>{
+  const li=e.target.closest('.crow');if(!li)return;const id=li.dataset.id;
+  const mv=e.target.closest('[data-mv]');
+  if(mv){e.stopPropagation();const cs=cardsOf(S.deckId);const i=cs.findIndex(c=>c.id===id);const j=i+Number(mv.dataset.mv);if(j<0||j>=cs.length)return;[cs[i],cs[j]]=[cs[j],cs[i]];const ch=renumber(cs);await save('cards',ch);renderDeck();return}
+  if(S.selecting){S.sel.has(id)?S.sel.delete(id):S.sel.add(id);li.classList.toggle('sel');$('#sel-n').textContent=`${S.sel.size} ausgewählt`;return}
+  openEditor(S.deckId,id);
+});
+function renumber(list){const ch=[];list.forEach((c,i)=>{if(c.order!==i+1){c.order=i+1;ch.push(c)}});return ch}
+$('#d-select').onclick=()=>{S.selecting=!S.selecting;S.sel.clear();renderDeck()};
+$('#d-add').onclick=()=>openEditor(S.deckId,null);
+function cleanGroups(deckId){const cs=cardsOf(deckId);const cnt={};cs.forEach(c=>{if(c.linkGroup)cnt[c.linkGroup]=(cnt[c.linkGroup]||0)+1});const ch=cs.filter(c=>c.linkGroup&&cnt[c.linkGroup]<2);ch.forEach(c=>c.linkGroup=null);return ch}
+function colorSheet(sel,after){
+  const render=()=>colors().map(c=>{const all=sel.every(x=>(x.colors||[]).includes(c.id));return `<button data-c="${c.id}" class="colrow${all?' on':''}"><i style="background:${c.hex}"></i>${esc(c.name)}</button>`}).join('');
+  const s=sheet(`<h2>Farbe für ${sel.length} ${sel.length===1?'Karte':'Karten'}</h2><p>Antippen setzt die Farbe, nochmal antippen entfernt sie. Eine Karte kann mehrere Farben haben.</p><div class="list" id="cs-l">${render()}</div><div class="row"><button data-x class="primary">Fertig</button></div>`);
+  s.onclick=async e=>{const b=e.target.closest('[data-c]');if(b){const id=b.dataset.c;const all=sel.every(x=>(x.colors||[]).includes(id));sel.forEach(x=>{x.colors=(x.colors||[]).filter(y=>y!==id);if(!all)x.colors.push(id)});$('#cs-l').innerHTML=render();await save('cards',sel)}
+    if(e.target.closest('[data-x]')){closeSheet();after&&after()}};
+}
+$('#selbar').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-sel]');if(!b)return;const act=b.dataset.sel;
+  if(act==='done'){S.selecting=false;S.sel.clear();return renderDeck()}
+  if(act==='all'){const cs=cardsOf(S.deckId);if(S.sel.size===cs.length)S.sel.clear();else cs.forEach(c=>S.sel.add(c.id));return renderDeck()}
+  const sel=cardsOf(S.deckId).filter(c=>S.sel.has(c.id));
+  if(!sel.length)return toast('Erst Karten antippen');
+  if(act==='color')return colorSheet(sel,renderDeck);
+  if(act==='ai'){return aiConvertSelected(sel)}
+  if(act==='link'){if(sel.length<2&&!sel[0].linkGroup)return toast('Mindestens zwei Karten auswählen');
+    const old=new Set(sel.map(c=>c.linkGroup).filter(Boolean));const g=uid();const ch=S.cards.filter(c=>S.sel.has(c.id)||(c.linkGroup&&old.has(c.linkGroup)));ch.forEach(c=>c.linkGroup=g);await save('cards',ch);toast(`${ch.length} Karten verknüpft – sie kommen beim Lernen immer direkt nacheinander`)}
+  if(act==='unlink'){sel.forEach(c=>c.linkGroup=null);const more=cleanGroups(S.deckId);await save('cards',[...sel,...more]);toast('Verknüpfung gelöst')}
+  if(act==='reset'){sel.forEach(c=>{c.known=null;c.srs=null});await save('cards',sel);toast('Lernstand zurückgesetzt')}
+  if(act==='del'){if(!await ask(`${sel.length} Karten löschen?`,'Das kann nicht rückgängig gemacht werden.','Löschen',true))return;const ids=sel.map(c=>c.id);S.cards=S.cards.filter(c=>!S.sel.has(c.id));await remove('cards',ids);const more=cleanGroups(S.deckId);await save('cards',more)}
+  S.sel.clear();renderDeck();
+});
+$('#d-menu').onclick=()=>{
+  const d=deck();
+  const s=sheet(`<h2>${esc(d.name)}</h2><div class="list">
+    <button data-m="rename">Umbenennen</button>
+    <button data-m="import">Karten in diesen Stapel importieren</button>
+    <button data-m="newper">Neue Karten pro Tag (Smart): ${d.newPerDay}</button>
+    <button data-m="reset">Gesamten Lernstand zurücksetzen</button>
+    <button data-m="export">Stapel als Backup-Datei speichern</button>
+    <button data-m="del" class="danger">Stapel löschen</button></div><div class="row"><button data-m="x">Schließen</button></div>`);
+  s.onclick=async e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;closeSheet();
+    if(m==='rename'){const n=await promptText('Stapel umbenennen',d.name,'Speichern');if(n){d.name=n;await save('decks',d);renderDeck()}}
+    if(m==='import')openImport(d.id);
+    if(m==='newper'){const n=await promptText('Neue Karten pro Tag im Smart-Modus',String(d.newPerDay),'Speichern','number');const v=parseInt(n,10);if(v>=0){d.newPerDay=v;await save('decks',d);renderDeck()}}
+    if(m==='reset'){if(await ask('Lernstand zurücksetzen?','Alle „kann ich“-Markierungen und Smart-Intervalle dieses Stapels werden gelöscht.','Zurücksetzen',true)){const cs=cardsOf(d.id);cs.forEach(c=>{c.known=null;c.srs=null});d.newLog={d:'',n:0};await save('cards',cs);await save('decks',d);renderDeck()}}
+    if(m==='export')exportBackup([d]);
+    if(m==='del'){if(await ask(`„${d.name}“ löschen?`,`Alle ${cardsOf(d.id).length} Karten werden gelöscht.`,'Löschen',true)){const ids=cardsOf(d.id).map(c=>c.id);S.cards=S.cards.filter(c=>c.deckId!==d.id);S.decks=S.decks.filter(x=>x.id!==d.id);await remove('cards',ids);await remove('decks',[d.id]);renderHome();show('home')}}
+  };
+};
+
+/* ---------- Sortierliste (Drag & Drop) ---------- */
+let drag=null;
+$('#d-sort').onclick=()=>{renderSort();show('sort')};
+$('#s-back').onclick=()=>{renderDeck();show('deck')};
+function renderSort(){
+  const cs=cardsOf(S.deckId);const gsize={};cs.forEach(c=>{if(c.linkGroup)gsize[c.linkGroup]=(gsize[c.linkGroup]||0)+1});
+  $('#slist').innerHTML=cs.map((c,i)=>{const g=c.linkGroup&&gsize[c.linkGroup]>1?c.linkGroup:null;return `<li class="srow" data-id="${esc(c.id)}"><span class="hd" aria-label="Verschieben"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="n">${i+1}</span><span class="gl" style="background:${g?gcol(g):'transparent'}" title="${g?'verknüpft':''}"></span><span class="cd">${dots(c)}</span><input value="${esc(cardTitle(c))}" data-t="${esc(c.id)}" aria-label="Titel"></li>`}).join('')||'<div class="empty-state">Noch keine Karten.</div>';
+}
+$('#slist').addEventListener('change',async e=>{const i=e.target.closest('input[data-t]');if(!i)return;const c=S.cards.find(x=>x.id===i.dataset.t);if(!c)return;const v=i.value.trim();c.title=v&&v!==cardTitle({...c,title:''})?v:'';await save('cards',c)});
+$('#slist').addEventListener('pointerdown',e=>{
+  const hd=e.target.closest('.hd');if(!hd)return;e.preventDefault();const row=hd.parentElement;const rows=[...$('#slist').children];
+  const h=row.getBoundingClientRect().height+6;
+  drag={row,rows,idx:rows.indexOf(row),to:rows.indexOf(row),y:e.clientY,sy:window.scrollY,h,id:e.pointerId,cy:e.clientY};
+  try{hd.setPointerCapture(e.pointerId)}catch(_){}
+  row.classList.add('drag');rows.forEach(r=>{if(r!==row)r.classList.add('anim')});
+  drag.raf=requestAnimationFrame(autoScroll);
+});
+function dragMove(){if(!drag)return;const{row,rows,idx,h}=drag;const dy=drag.cy-drag.y+(window.scrollY-drag.sy);row.style.transform=`translateY(${dy}px)`;
+  const to=Math.max(0,Math.min(rows.length-1,idx+Math.round(dy/h)));drag.to=to;
+  rows.forEach((r,i)=>{if(r===row)return;let s=0;if(i>idx&&i<=to)s=-h;else if(i<idx&&i>=to)s=h;r.style.transform=s?`translateY(${s}px)`:''})}
+function autoScroll(){if(!drag)return;const y=drag.cy;if(y<90)window.scrollBy(0,-10);else if(y>innerHeight-90)window.scrollBy(0,10);dragMove();drag.raf=requestAnimationFrame(autoScroll)}
+$('#slist').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;drag.cy=e.clientY;dragMove()});
+async function dragEnd(e){if(!drag||e.pointerId!==drag.id)return;cancelAnimationFrame(drag.raf);const{idx,to}=drag;drag=null;
+  const cs=cardsOf(S.deckId);if(to!==idx){const[c]=cs.splice(idx,1);cs.splice(to,0,c);await save('cards',renumber(cs))}renderSort()}
+$('#slist').addEventListener('pointerup',dragEnd);$('#slist').addEventListener('pointercancel',dragEnd);
+$('#s-menu').onclick=()=>{const s=sheet(`<h2>Automatisch sortieren</h2><div class="list"><button data-o="created">Wie angelegt (Erstellungsdatum)</button><button data-o="title">Nach Titel A–Z</button><button data-o="color">Nach Farbe</button><button data-o="rev">Reihenfolge umkehren</button></div><div class="row"><button data-o="x">Abbrechen</button></div>`);
+  s.onclick=async e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=b.dataset.o;closeSheet();if(o==='x')return;let cs=cardsOf(S.deckId);
+    if(o==='created')cs.sort((a,b)=>a.created-b.created||a.order-b.order);if(o==='title')cs.sort((a,b)=>cardTitle(a).localeCompare(cardTitle(b),'de',{numeric:true}));if(o==='rev')cs.reverse();
+    if(o==='color'){const ix=id=>{const i=DEF_COLORS.findIndex(c=>c.id===id);return i<0?99:i};cs.sort((a,b)=>Math.min(99,...(a.colors||[]).map(ix))-Math.min(99,...(b.colors||[]).map(ix))||a.order-b.order)}
+    await save('cards',renumber(cs));renderSort()}};
+
+/* ---------- Editor ---------- */
+const PEN_COLS=['#141821','#1f4fd8','#d92d20','#15803d','#7c3aed','#ea580c'];
+const HL_COLS=['#facc15','#4ade80','#f472b6','#60a5fa'];
+const PEN_W=[.0022,.0042,.0075];
+const ED={tool:'pen',color:PEN_COLS[0],hl:HL_COLS[0],width:PEN_W[1],pencilOnly:false};
+let ed=null;
+const eInk=$('#e-ink'),eTxt=$('#e-txt'),eFace=$('#e-face');
+const cpSide=s=>{const o={text:s.text||'',img:s.img||null,ink:(s.ink||[]).map(k=>({...k,p:k.p.slice()}))};if(s.orig)o.orig=s.orig;return o};
+function openEditor(deckId,cardId){
+  const c=cardId?S.cards.find(x=>x.id===cardId):newCard(deckId,0);
+  ed={deckId,card:c,isNew:!cardId,side:'front',sides:{front:cpSide(c.front),back:cpSide(c.back)},undo:{front:[],back:[]},cur:null,colors:[...(c.colors||[])]};
+  if(ed.isNew){const f=curFilter();if(f.size)ed.colors=[...f]}
+  $('#e-title').value=c.title||'';
+  $('#e-linkwrap').hidden=!ed.isNew||!cardsOf(deckId).length;$('#e-link').checked=false;
+  $('#e-savenext').textContent=ed.isNew?'Speichern & nächste Karte':'Speichern & neue Karte';
+  $$('#e-side button').forEach(b=>b.classList.toggle('on',b.dataset.v==='front'));
+  show('edit');edTools();edTags();edRender();
+}
+function edTags(){$('#e-tags').innerHTML=colors().map(c=>`<button class="chip${ed.colors.includes(c.id)?' on':''}" data-tag="${c.id}"><i style="background:${c.hex}"></i>${esc(c.name)}</button>`).join('')}
+$('#e-tags').onclick=e=>{const b=e.target.closest('[data-tag]');if(!b)return;const id=b.dataset.tag;ed.colors=ed.colors.includes(id)?ed.colors.filter(x=>x!==id):[...ed.colors,id];edTags()};
+function edTools(){
+  $$('#e-toolsel button').forEach(b=>b.classList.toggle('on',b.dataset.tool===ED.tool));
+  eFace.classList.toggle('pen',ED.tool!=='text');
+  $('#e-fmt').hidden=ED.tool!=='text';
+  const cols=ED.tool==='marker'?HL_COLS:PEN_COLS;const cur=ED.tool==='marker'?ED.hl:ED.color;
+  $('#e-colors').hidden=!(ED.tool==='pen'||ED.tool==='marker');
+  $('#e-widths').hidden=ED.tool!=='pen';
+  $('#e-colors').innerHTML=cols.map(c=>`<button class="sw${c===cur?' on':''}" data-col="${c}" style="background:${c}" aria-label="Farbe"></button>`).join('');
+  $('#e-widths').innerHTML=PEN_W.map((w,i)=>`<button class="wd${w===ED.width?' on':''}" data-w="${i}" aria-label="Strichstärke"><i style="width:${4+i*4}px;height:${4+i*4}px"></i></button>`).join('');
+  $('#e-pencil').classList.toggle('on',ED.pencilOnly);
+  if(ED.tool==='text')focusEnd();
+}
+function focusEnd(){eTxt.focus();try{const r=document.createRange();r.selectNodeContents(eTxt);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+eFace.addEventListener('click',e=>{if(ED.tool==='text'&&!eTxt.contains(e.target))focusEnd()});
+function edRender(){
+  const s=ed.sides[ed.side];
+  eTxt.innerHTML=s.text||'';
+  if(s.img){$('#e-imgw').hidden=false;$('#e-imgel').src=s.img}else{$('#e-imgw').hidden=true;$('#e-imgel').removeAttribute('src')}
+  $('#e-imgdel').hidden=!s.img;$('#e-orig').hidden=!s.orig;edLayout();edPaint();
+}
+function edLayout(){const s=ed.sides[ed.side];const t=hasText(eTxt.innerHTML);const fi=$('#e-in');fi.classList.toggle('only-img',!t&&!!s.img);fi.classList.toggle('only-txt',t&&!s.img)}
+function edStore(){const s=ed.sides[ed.side];s.text=hasText(eTxt.innerHTML)||eTxt.querySelector('img')?eTxt.innerHTML:''}
+let ectx=null;
+function edPaint(){const W=eInk.clientWidth,H=eInk.clientHeight;if(!W)return;const r=window.devicePixelRatio||1;eInk.width=Math.round(W*r);eInk.height=Math.round(H*r);ectx=eInk.getContext('2d');ectx.setTransform(r,0,0,r,0,0);ectx.clearRect(0,0,W,H);ed.sides[ed.side].ink.forEach(s=>drawStroke(ectx,s,W,H))}
+new ResizeObserver(()=>{if(ed&&S.view==='edit'&&!ed.cur)edPaint()}).observe(eInk);
+eTxt.addEventListener('input',()=>{if(!hasText(eTxt.innerHTML)&&!eTxt.querySelector('img'))eTxt.innerHTML='';edLayout()});
+eTxt.addEventListener('paste',e=>{const html=e.clipboardData&&e.clipboardData.getData('text/html');const txt=e.clipboardData&&e.clipboardData.getData('text/plain');if(html||txt){e.preventDefault();document.execCommand('insertHTML',false,html?sanitize(html):esc(txt).replace(/\n/g,'<br>'))}});
+$('#e-side').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===ed.side)return;edStore();ed.side=b.dataset.v;$$('#e-side button').forEach(x=>x.classList.toggle('on',x===b));edRender()};
+$('#e-toolsel').onclick=e=>{const b=e.target.closest('[data-tool]');if(!b)return;ED.tool=b.dataset.tool;edTools()};
+$('#e-colors').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;if(ED.tool==='marker')ED.hl=b.dataset.col;else ED.color=b.dataset.col;edTools()};
+$('#e-widths').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;ED.width=PEN_W[+b.dataset.w];edTools()};
+$('#e-fmt').addEventListener('pointerdown',e=>e.preventDefault());
+$('#e-fmt').onclick=e=>{const b=e.target.closest('[data-cmd]');if(!b)return;eTxt.focus();document.execCommand(b.dataset.cmd)};
+$('#e-pencil').onclick=()=>{ED.pencilOnly=!ED.pencilOnly;edTools();toast(ED.pencilOnly?'Nur der Apple Pencil zeichnet – Hand darf aufliegen':'Finger zeichnet auch')};
+$('#e-img').onclick=()=>$('#e-file').click();
+$('#e-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{edStore();ed.sides[ed.side].img=await imageToDataURL(f,1800);edRender()}catch(err){toast(err.message)}};
+$('#e-imgdel').onclick=()=>{edStore();ed.sides[ed.side].img=null;edRender()};
+$('#e-ai').onclick=async()=>{
+  edStore();const s=ed.sides[ed.side];
+  if(!s.img&&!(s.ink&&s.ink.length))return toast('Auf dieser Seite gibt es keine Handschrift und kein Bild. Füge ein Foto ein oder schreibe mit dem Stift.');
+  const b=$('#e-ai');b.disabled=true;b.textContent='KI liest …';
+  try{const r=await aiTranscribe(s);const prev=hasText(s.text)?s.text+'<br>':'';ed.sides[ed.side]={text:prev+r.html,img:null,ink:[],orig:{img:s.img,ink:s.ink||[]}};if(!$('#e-title').value&&ed.side==='front'&&r.title)$('#e-title').value=r.title;edRender();toast('Umgewandelt – Formeln werden beim Lernen gesetzt. „Original zurück“ macht es rückgängig.',4000)}
+  catch(err){toast(err.message,5000)}b.disabled=false;b.textContent='KI → LaTeX';
+};
+$('#e-orig').onclick=()=>{const s=ed.sides[ed.side];if(!s.orig)return;ed.sides[ed.side]={text:'',img:s.orig.img||null,ink:s.orig.ink||[]};edRender()};
+function pushUndo(){const st=ed.undo[ed.side];st.push(ed.sides[ed.side].ink.slice());if(st.length>60)st.shift()}
+$('#e-undo').onclick=()=>{const st=ed.undo[ed.side];if(!st.length)return toast('Nichts rückgängig zu machen');ed.sides[ed.side].ink=st.pop();edPaint()};
+$('#e-clear').onclick=async()=>{if(!await ask('Diese Seite leeren?','Text, Bild und Zeichnung dieser Seite werden entfernt.','Leeren',true))return;pushUndo();ed.sides[ed.side]={text:'',img:null,ink:[]};edRender()};
+/* Stift-Eingabe */
+let penSeen=false,rect=null,snap=null;
+function pt(ev){const r=rect;return[Math.round((ev.clientX-r.left)/r.width*1e4)/1e4,Math.round((ev.clientY-r.top)/r.height*1e4)/1e4,ev.pointerType==='pen'?Math.round((ev.pressure||.5)*100)/100:.5]}
+eInk.addEventListener('pointerdown',e=>{
+  if(ED.tool==='text')return;
+  if(e.pointerType==='pen'&&!penSeen){penSeen=true;if(!ED.pencilOnly){ED.pencilOnly=true;edTools();toast('Apple Pencil erkannt – jetzt zeichnet nur der Stift')}}
+  if(ED.pencilOnly&&e.pointerType==='touch')return;
+  e.preventDefault();try{eInk.setPointerCapture(e.pointerId)}catch(_){}
+  rect=eInk.getBoundingClientRect();if(!ectx)edPaint();pushUndo();
+  if(ED.tool==='eraser'){ed.erasing=e.pointerId;erase(e);return}
+  const hl=ED.tool==='marker';ed.cur={c:hl?ED.hl:ED.color,w:hl?.024:ED.width,hl,p:[],pid:e.pointerId};
+  if(hl)snap=ectx.getImageData(0,0,eInk.width,eInk.height);
+  addPt(e);
+});
+eInk.addEventListener('pointermove',e=>{
+  if(ed&&ed.erasing===e.pointerId){erase(e);return}
+  if(!ed||!ed.cur||ed.cur.pid!==e.pointerId)return;e.preventDefault();
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];(evs.length?evs:[e]).forEach(addPt);
+});
+function addPt(ev){
+  const c=ed.cur,p=c.p,W=rect.width,H=rect.height,[x,y,pr]=pt(ev);
+  if(p.length>=3){const dx=(x-p[p.length-3])*W,dy=(y-p[p.length-2])*H;if(dx*dx+dy*dy<1.2)return}
+  p.push(x,y,pr);
+  if(c.hl){ectx.putImageData(snap,0,0);drawStroke(ectx,c,W,H);return}
+  const n=p.length/3;if(n<2){drawStroke(ectx,{...c,p:p.slice()},W,H);return}
+  const i=p.length-3;ectx.save();ectx.lineCap='round';ectx.strokeStyle=c.c;
+  ectx.lineWidth=c.w*W*(.35+.9*(p[i-1]+p[i+2])/2);ectx.beginPath();ectx.moveTo(p[i-3]*W,p[i-2]*H);ectx.lineTo(p[i]*W,p[i+1]*H);ectx.stroke();ectx.restore();
+}
+function endStroke(e){
+  if(ed&&ed.erasing===e.pointerId){ed.erasing=null;return}
+  if(!ed||!ed.cur||ed.cur.pid!==e.pointerId)return;const c=ed.cur;ed.cur=null;delete c.pid;
+  if(c.p.length)ed.sides[ed.side].ink.push(c);snap=null;edPaint();
+}
+eInk.addEventListener('pointerup',endStroke);eInk.addEventListener('pointercancel',endStroke);
+function erase(ev){const [x,y]=pt(ev);const W=rect.width,H=rect.height,R=14;const ink=ed.sides[ed.side].ink;
+  const keep=ink.filter(s=>{for(let i=0;i<s.p.length;i+=3){const dx=(s.p[i]-x)*W,dy=(s.p[i+1]-y)*H;if(dx*dx+dy*dy<R*R+(s.w*W/2)**2)return false}return true});
+  if(keep.length!==ink.length){ed.sides[ed.side].ink=keep;edPaint()}}
+async function edSave(next){
+  edStore();const c=ed.card;const cl=s=>{const o={text:sanitize(s.text),img:s.img||null,ink:s.ink};if(s.orig)o.orig=s.orig;return o};
+  c.front=cl(ed.sides.front);c.back=cl(ed.sides.back);c.updated=Date.now();c.title=$('#e-title').value.trim();c.colors=ed.colors.slice();
+  const empty=s=>!hasText(s.text)&&!s.img&&!s.ink.length;
+  if(ed.isNew){
+    if(empty(c.front)&&empty(c.back)){if(next)return toast('Die Karte ist noch leer');renderDeck();return show('deck')}
+    const list=cardsOf(ed.deckId);c.order=list.length?list[list.length-1].order+1:1;
+    if($('#e-link').checked&&list.length){const prev=list[list.length-1];if(!prev.linkGroup){prev.linkGroup=uid();await save('cards',prev)}c.linkGroup=prev.linkGroup}
+    S.cards.push(c);
+  }
+  await save('cards',c);
+  if(next){toast('Gespeichert');openEditor(ed.deckId,null)}else{renderDeck();show('deck')}
+}
+$('#e-save').onclick=()=>edSave(false);
+$('#e-savenext').onclick=()=>edSave(true);
+$('#e-cancel').onclick=()=>{renderDeck();show('deck')};
+
+/* ---------- Bilder ---------- */
+function blobToImg(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob);const i=new Image();i.onload=()=>{res(i);setTimeout(()=>URL.revokeObjectURL(u),1000)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Bild konnte nicht gelesen werden'))};i.src=u})}
+function urlToImg(u){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('Bild konnte nicht gelesen werden'));i.src=u})}
+async function imageToDataURL(blob,max=1600){const i=await blobToImg(blob);return canvasURL(toCanvas(i,max))}
+function toCanvas(img,max){let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;const s=Math.min(1,max/Math.max(w,h));w=Math.max(1,Math.round(w*s));h=Math.max(1,Math.round(h*s));const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);return c}
+const canvasURL=c=>c.toDataURL('image/jpeg',.86);
+/* eine Kartenseite (Bild + Handschrift) als Bild für die KI */
+async function sideImage(s){
+  const hasInk=s.ink&&s.ink.length;if(s.img&&!hasInk)return s.img;
+  const W=1500,H=1000;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  if(s.img){const i=await urlToImg(s.img);const sc=Math.min(W/i.naturalWidth,H/i.naturalHeight);const w=i.naturalWidth*sc,h=i.naturalHeight*sc;x.drawImage(i,(W-w)/2,(H-h)/2,w,h)}
+  (s.ink||[]).forEach(k=>drawStroke(x,k,W,H));return canvasURL(c);
+}
+const imgBlock=u=>{const m=/^data:(image\/[a-z+]+);base64,(.*)$/.exec(u);return{type:'image',source:{type:'base64',media_type:m?m[1]:'image/jpeg',data:m?m[2]:u.split(',')[1]}}};
+
+/* ---------- Claude-API ---------- */
+const AI=()=>LS.get('kk-ai',{key:'',model:'claude-sonnet-5-5'});
+async function claude(body){
+  const a=AI();if(!a.key)throw new Error('Bitte zuerst deinen Claude-API-Schlüssel in den Einstellungen eintragen.');
+  if(!navigator.onLine)throw new Error('Für die KI brauchst du Internet.');
+  let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':a.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:a.model||'claude-sonnet-5-5',max_tokens:4096,...body})})}catch(e){throw new Error('Claude ist gerade nicht erreichbar. Internet prüfen.')}
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){const m=j&&j.error&&j.error.message||('Fehler '+r.status);if(r.status===401)throw new Error('Der API-Schlüssel ist ungültig.');if(r.status===429)throw new Error('Zu viele Anfragen – kurz warten. ('+m+')');throw new Error('Claude-API: '+m)}
+  return j;
+}
+const TRANSCRIBE=`Transkribiere den Inhalt dieser Karteikartenseite (meist handgeschrieben, oft Mathematik).
+Antworte NUR mit JSON in genau dieser Form: {"title": "...", "content": "..."}
+- title: kurzer Titel der Karte (max. 8 Wörter), z. B. "Satz von Rolle" oder "Definition Stetigkeit".
+- content: der vollständige Inhalt in der Sprache der Vorlage.
+  * Mathematik als LaTeX: inline in $...$, abgesetzt in $$...$$. Nur KaTeX-kompatible Befehle (aligned statt align, cases, pmatrix; kein \\documentclass, kein \\usepackage, kein \\begin{itemize}).
+  * Jede $$...$$-Formel in EINER Zeile; mehrzeilige Rechnungen als $$\\begin{aligned} ... \\\\ ... \\end{aligned}$$ in einer Zeile.
+  * Aufzählungen als Zeilen, die mit "- " beginnen. Zeilenumbrüche als \\n.
+  * Skizzen/Zeichnungen kurz als [Skizze: ...] beschreiben.
+  * Nichts hinzuerfinden oder verbessern. Unleserliches als [?].`;
+async function aiTranscribe(side){
+  const u=await sideImage(side);
+  const r=await claude({max_tokens:3000,system:'Du transkribierst Fotos handgeschriebener Karteikarten präzise in Text mit LaTeX.',messages:[{role:'user',content:[imgBlock(u),{type:'text',text:TRANSCRIBE}]}]});
+  const txt=(r.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+  let j;try{j=JSON.parse(txt.slice(txt.indexOf('{'),txt.lastIndexOf('}')+1))}catch(e){j={title:'',content:txt}}
+  return{title:String(j.title||'').slice(0,100),html:sanitize(latexHTML(j.content||''))};
+}
+async function aiConvertCards(cards,prog){
+  let n=0,fail=0,i=0;
+  for(const c of cards){i++;let changed=false;
+    for(const sd of ['front','back']){const s=c[sd];if(!s||hasText(s.text)||(!s.img&&!(s.ink&&s.ink.length)))continue;
+      prog(`KI liest Karte ${i} von ${cards.length} (${sd==='front'?'vorne':'hinten'}) …`);
+      try{const r=await aiTranscribe(s);c[sd]={text:r.html,img:null,ink:[],orig:{img:s.img||null,ink:s.ink||[]}};if(sd==='front'&&!c.title&&r.title)c.title=r.title;changed=true}
+      catch(e){fail++;if(/Schlüssel|Internet|erreichbar/.test(e.message))throw e}}
+    if(changed){await save('cards',c);n++}}
+  return{n,fail};
+}
+async function aiConvertSelected(sel){
+  if(!AI().key)return toast('Bitte zuerst den Claude-API-Schlüssel in den Einstellungen eintragen.',4000);
+  const todo=sel.filter(c=>['front','back'].some(sd=>c[sd]&&!hasText(c[sd].text)&&(c[sd].img||(c[sd].ink&&c[sd].ink.length))));
+  if(!todo.length)return toast('Die ausgewählten Karten haben keine Seiten mit Handschrift oder Bild ohne Text.',4000);
+  if(!await ask(`${todo.length} Karten per KI umwandeln?`,'Handschrift und Bilder werden in Text mit LaTeX umgewandelt. Das Original bleibt gespeichert und kann im Editor zurückgeholt werden.','Umwandeln'))return;
+  const prog=progressSheet('Handschrift → LaTeX');
+  try{const r=await aiConvertCards(todo,prog);closeSheet();toast(`${r.n} Karten umgewandelt${r.fail?`, ${r.fail} Seiten fehlgeschlagen`:''}`,4000)}catch(e){closeSheet();toast(e.message,5000)}
+  S.selecting=false;S.sel.clear();renderDeck();
+}
+
+/* ---------- Lernen ---------- */
+let L=null;
+const lCard=$('#l-card');
+document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startLearn(b.dataset.start));
+function startLearn(kind){
+  const d=deck();let units=filterUnits(unitsOf(cardsOf(d.id)));
+  if(kind==='smart')return startSmart(d,units);
+  const total=units.length;
+  if(kind==='weak')units=units.filter(u=>u.some(c=>c.known!==true));
+  if(!units.length)return toast(kind==='weak'&&total?'Du kannst schon alle diese Karten!':'Keine Karten'+(curFilter().size?' mit dieser Farbe':' im Stapel'));
+  const shuffle=segVal(kind==='all'?'m1':'m2')==='shuffle';
+  L={kind,shuffle,all:units,units:shuffle?shuffled(units):units,ui:0,ci:0,hist:[],wrong:new Set(),yes:0,no:0,flipped:false,label:(kind==='all'?'Alle Karten':'Nur nicht gekonnte')+(shuffle?' · Shuffle':' · Reihenfolge')+filterLabel()};
+  $('#l-done').hidden=true;show('learn');lShow();
+}
+function lCur(){if(L.kind==='smart'){const it=L.q[L.qi];return it?{unit:it.unit,card:it.unit[L.ci],it}:null}const u=L.units[L.ui];return u?{unit:u,card:u[L.ci]}:null}
+function lShow(){
+  const cur=lCur();if(!cur)return lEnd();
+  const{unit,card}=cur;
+  lCard.classList.add('noanim');lCard.classList.remove('flipped');L.flipped=false;lCard.style.transform='';stamps(0);
+  mountFace($('#l-front'),card.front,{fit:true,tags:card.colors});mountFace($('#l-back'),card.back,{fit:true,tags:card.colors});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>lCard.classList.remove('noanim')));
+  const lb=$('#l-link');lb.hidden=unit.length<2;if(unit.length>1)lb.innerHTML=`${LINK_SVG} Verknüpft · Teil ${L.ci+1} von ${unit.length}`;
+  let done,total;$('#l-mode').textContent=L.label;
+  if(L.kind==='smart'){total=L.q.length;done=L.qi;$('#l-prog').textContent=`noch ${L.q.length-L.qi} Einheiten · ${L.reviewed} bewertet`}
+  else{total=L.units.reduce((a,u)=>a+u.length,0);done=L.units.slice(0,L.ui).reduce((a,u)=>a+u.length,0)+L.ci;$('#l-prog').textContent=`Karte ${done+1} von ${total}`}
+  $('#l-pfill').style.width=(total?done/total*100:0)+'%';
+  lFoot();
+}
+function mustRate(){const c=lCur();return c&&c.it&&c.it.rate.has(c.card.id)}
+function lFoot(){
+  const f=$('#l-foot'),h=$('#l-hint');
+  if(L.kind!=='smart'){f.innerHTML='<button class="no" data-a="no">✕ Kann ich nicht</button><button data-a="flip">Umdrehen</button><button class="yes" data-a="yes">✓ Kann ich</button>';h.textContent='Tippen zum Umdrehen · nach rechts wischen = kann ich, nach links = kann ich nicht';return}
+  if(!L.flipped){f.innerHTML='<button class="primary" data-a="flip" style="min-width:220px">Antwort zeigen</button>';h.textContent='Tippen zum Umdrehen';return}
+  if(!mustRate()){f.innerHTML='<button class="primary" data-a="next" style="min-width:220px">Weiter</button>';h.textContent='Diese Karte ist heute schon bewertet – sie kommt nur als Teil der Verknüpfung mit';return}
+  const s=lCur().card.srs;const lab=['Nochmal','Schwer','Gut','Einfach'];
+  f.innerHTML=`<div class="rate">${lab.map((l,g)=>`<button class="r${g}" data-a="r${g}">${l}<small>${fmtIv(s,g)}</small></button>`).join('')}</div>`;
+  h.textContent='Wischen: rechts = Gut, links = Nochmal';
+}
+$('#l-foot').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='flip')flip();else if(a==='yes')swipeAway(true);else if(a==='no')swipeAway(false);else if(a==='next')smartNext();else if(a[0]==='r')rateAway(+a.slice(1))};
+function flip(){L.flipped=!L.flipped;lCard.classList.toggle('flipped',L.flipped);if(L.kind==='smart')lFoot()}
+function stamps(dx){$('#st-yes').style.opacity=Math.max(0,Math.min(1,dx/110));$('#st-no').style.opacity=Math.max(0,Math.min(1,-dx/110))}
+function flyOut(dir,cb){lCard.style.transition='transform .28s ease-in';lCard.style.transform=`translateX(${dir*130}vw) rotate(${dir*24}deg)`;setTimeout(()=>{lCard.style.transition='none';lCard.style.transform='';cb();requestAnimationFrame(()=>{lCard.style.transition=''})},280)}
+let busy=false;
+function swipeAway(known){if(busy||!lCur())return;busy=true;stamps(known?200:-200);flyOut(known?1:-1,()=>{busy=false;decide(known)})}
+function rateAway(g){if(busy||!lCur())return;busy=true;flyOut(g===0?-1:1,()=>{busy=false;rate(g)})}
+function decide(known){
+  const{card}=lCur();L.hist.push({ui:L.ui,ci:L.ci,prev:card.known,known,had:L.wrong.has(L.ui)});
+  card.known=known;card.seen=Date.now();save('cards',card);if(known)L.yes++;else{L.no++;L.wrong.add(L.ui)}
+  L.ci++;if(L.ci>=L.units[L.ui].length){L.ci=0;L.ui++}lShow();
+}
+let sw=null;
+lCard.addEventListener('pointerdown',e=>{if(!L||busy)return;sw={x:e.clientX,y:e.clientY,dx:0,dy:0,id:e.pointerId};try{lCard.setPointerCapture(e.pointerId)}catch(_){}lCard.style.transition='none'});
+lCard.addEventListener('pointermove',e=>{if(!sw||sw.id!==e.pointerId)return;sw.dx=e.clientX-sw.x;sw.dy=e.clientY-sw.y;if(!canSwipe())return;lCard.style.transform=`translateX(${sw.dx}px) rotate(${sw.dx/22}deg)`;stamps(L.kind==='smart'?0:sw.dx)});
+function swEnd(e){if(!sw||sw.id!==e.pointerId)return;const{dx,dy}=sw;sw=null;lCard.style.transition='';
+  if(canSwipe()&&Math.abs(dx)>100){if(L.kind==='smart'){rateAway(dx>0?2:0)}else swipeAway(dx>0);return}
+  lCard.style.transform='';stamps(0);if(Math.abs(dx)<10&&Math.abs(dy)<10&&e.type==='pointerup')flip()}
+lCard.addEventListener('pointerup',swEnd);lCard.addEventListener('pointercancel',swEnd);
+function canSwipe(){return L&&(L.kind!=='smart'||(L.flipped&&mustRate()))}
+document.addEventListener('keydown',e=>{
+  if(S.view!=='learn'||!L||!$('#l-done').hidden||!$('#modal').hidden)return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();if(L.kind==='smart'&&L.flipped&&!mustRate())smartNext();else flip()}
+  else if(L.kind!=='smart'&&e.key==='ArrowRight')swipeAway(true);
+  else if(L.kind!=='smart'&&e.key==='ArrowLeft')swipeAway(false);
+  else if(L.kind==='smart'&&L.flipped&&mustRate()&&'1234'.includes(e.key))rateAway(+e.key-1);
+});
+$('#l-close').onclick=()=>{L=null;renderDeck();show('deck')};
+$('#l-undo').onclick=()=>{
+  if(!L||!L.hist.length)return toast('Noch nichts zum Zurücknehmen');const h=L.hist.pop();
+  if(L.kind==='smart'){const c=S.cards.find(x=>x.id===h.id);c.srs=h.srs;save('cards',c);L.q=h.q;L.qi=h.qi;L.ci=h.ci;h.item.again=h.again;L.reviewed=h.reviewed;if(h.isNew){const d=deck();d.newLog.n=Math.max(0,d.newLog.n-1);save('decks',d)}}
+  else{L.ui=h.ui;L.ci=h.ci;const c=L.units[h.ui][h.ci];c.known=h.prev;save('cards',c);if(h.known)L.yes--;else L.no--;if(!h.had)L.wrong.delete(h.ui)}
+  $('#l-done').hidden=true;lShow();
+};
+function lEnd(){
+  const el=$('#l-done');el.hidden=false;$('#l-foot').innerHTML='';$('#l-pfill').style.width='100%';
+  if(L.kind==='smart'){const sc=buildSmart(deck(),true,filterUnits(unitsOf(cardsOf(S.deckId))));el.innerHTML=`<h2>Für heute geschafft</h2><p>${L.reviewed} Bewertungen. ${sc.next?`Nächste fällige Karten: ${esc(sc.next)}.`:''}</p><div class="acts"><button class="primary" data-d="back">Zurück zum Stapel</button></div>`}
+  else{const w=L.wrong.size;el.innerHTML=`<h2>Runde fertig</h2><div class="stats"><div><b>${L.yes}</b>kann ich</div><div><b>${L.no}</b>kann ich nicht</div></div><div class="acts">${w?`<button class="primary" data-d="wrong">Nicht gekonnte nochmal (${w} ${w===1?'Einheit':'Einheiten'})</button>`:''}<button data-d="again">Alle nochmal</button><button data-d="back">Zurück zum Stapel</button></div>`}
+  el.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const a=b.dataset.d;
+    if(a==='back'){L=null;renderDeck();show('deck');return}
+    let units=a==='wrong'?[...L.wrong].sort((x,y)=>x-y).map(i=>L.units[i]):L.all.filter(u=>L.kind==='all'||u.some(c=>c.known!==true));
+    if(!units.length)units=L.all;
+    Object.assign(L,{units:L.shuffle?shuffled(units):units,ui:0,ci:0,hist:[],wrong:new Set(),yes:0,no:0});el.hidden=true;lShow()};
+}
+/* Smart-Modus (Spaced Repetition nach SM-2) */
+function schedule(s,g){
+  s=s?{...s}:{reps:0,interval:0,ease:2.5,lapses:0,due:0};
+  if(g===0){if(s.reps>0){s.lapses++;s.ease=Math.max(1.3,s.ease-.2)}s.reps=0;s.interval=0;s.due=Date.now();return s}
+  let iv;
+  if(s.reps===0)iv=[0,1,1,4][g];
+  else if(s.reps===1)iv=[0,2,3,6][g];
+  else{const b=Math.max(1,s.interval);iv=g===1?Math.max(b+1,b*1.2):g===2?b*s.ease:b*s.ease*1.3}
+  if(g===1)s.ease=Math.max(1.3,s.ease-.15);if(g===3)s.ease+=.15;
+  s.interval=Math.round(iv);s.reps++;s.due=startOfDay()+s.interval*DAY;return s;
+}
+function fmtIv(s,g){const n=schedule(s,g);if(g===0)return'gleich nochmal';const d=n.interval;return d<1?'heute':d===1?'1 Tag':d<31?d+' Tage':d<365?Math.round(d/30)+' Mon.':(d/365).toFixed(1).replace('.',',')+' J.'}
+function newLeft(d){if(!d.newLog||d.newLog.d!==todayKey())d.newLog={d:todayKey(),n:0};return Math.max(0,(d.newPerDay??20)-d.newLog.n)}
+function buildSmart(d,countOnly,units){
+  const eod=startOfDay()+DAY;const due=[],neu=[];let next=Infinity;
+  for(const u of units){
+    if(u.every(c=>!c.srs)){neu.push(u);continue}
+    if(u.some(c=>!c.srs||c.srs.reps===0||c.srs.due<eod))due.push(u);
+    else u.forEach(c=>{if(c.srs)next=Math.min(next,c.srs.due)});
+  }
+  const mind=u=>Math.min(...u.map(c=>c.srs?c.srs.due:0));due.sort((a,b)=>mind(a)-mind(b));
+  let left=newLeft(d);const take=[];for(const u of neu){if(left<=0)break;take.push(u);left-=u.length}
+  if(countOnly){const nd=next===Infinity?'':new Date(next).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});return{due:due.reduce((a,u)=>a+u.length,0),neu:take.reduce((a,u)=>a+u.length,0),next:nd}}
+  return[...due,...take].map(u=>({unit:u,rate:new Set(u.map(c=>c.id)),again:new Set()}));
+}
+function startSmart(d,units){const q=buildSmart(d,false,units);if(!q.length)return toast('Heute ist nichts fällig – komm morgen wieder!');L={kind:'smart',q,qi:0,ci:0,hist:[],reviewed:0,flipped:false,label:'Smart lernen'+filterLabel()};$('#l-done').hidden=true;show('learn');lShow()}
+function rate(g){
+  const{card,it}=lCur();const d=deck();const isNew=!card.srs;
+  L.hist.push({id:card.id,srs:card.srs,q:L.q.slice(),qi:L.qi,ci:L.ci,item:it,again:new Set(it.again),reviewed:L.reviewed,isNew});
+  card.srs=schedule(card.srs,g);card.known=g>=2?true:g===0?false:card.known;save('cards',card);L.reviewed++;
+  if(isNew){newLeft(d);d.newLog.n++;save('decks',d)}
+  if(g===0)it.again.add(card.id);
+  advanceSmart();
+}
+function smartNext(){const{card,it}=lCur();L.hist.push({id:card.id,srs:card.srs,q:L.q.slice(),qi:L.qi,ci:L.ci,item:it,again:new Set(it.again),reviewed:L.reviewed,isNew:false});advanceSmart()}
+function advanceSmart(){
+  const it=L.q[L.qi];L.ci++;
+  if(L.ci>=it.unit.length){if(it.again.size){const pos=Math.min(L.qi+4,L.q.length);L.q.splice(pos,0,{unit:it.unit,rate:new Set(it.again),again:new Set()})}L.ci=0;L.qi++}
+  lShow();
+}
+
+/* ---------- Mit Claude lernen ---------- */
+const TOOLS=[
+ {name:'list_cards',description:'Listet Karten des aktuellen Stapels in Lernreihenfolge: id, Position, Titel, Text der Vorder-/Rückseite (gekürzt; "[Handschrift/Bild]" wenn die Seite Bild oder Handschrift hat), Farben, known (true=kann ich, false=kann ich nicht, null=unsortiert), Smart-Fälligkeit, Verknüpfungsgruppe.',input_schema:{type:'object',properties:{color:{type:'string',description:'nur Karten mit dieser Farb-id'},only_not_known:{type:'boolean'},offset:{type:'integer'},limit:{type:'integer',description:'max. 150, Standard 80'}}}},
+ {name:'get_card',description:'Vollständiger Inhalt einer Karte. Seiten mit Bild oder Handschrift werden als Bild mitgeschickt, damit du sie lesen kannst.',input_schema:{type:'object',properties:{id:{type:'string'}},required:['id']}},
+ {name:'show_card',description:'Zeigt dem Nutzer eine Kartenseite groß im Chat. Beim Abfragen: erst "front" zeigen und auf die Antwort warten, danach "back".',input_schema:{type:'object',properties:{id:{type:'string'},side:{type:'string',enum:['front','back']}},required:['id','side']}},
+ {name:'create_cards',description:'Legt neue Karten am Ende des Stapels an. Texte mit Mathe in $...$ bzw. $$...$$ (KaTeX), Zeilenumbrüche mit \\n. link_with_previous=true verknüpft die Karte mit der vorherigen (z. B. Satz → Beweis).',input_schema:{type:'object',properties:{cards:{type:'array',items:{type:'object',properties:{title:{type:'string'},front:{type:'string'},back:{type:'string'},colors:{type:'array',items:{type:'string'}},link_with_previous:{type:'boolean'}},required:['front','back']}}},required:['cards']}},
+ {name:'update_card',description:'Ändert Titel, Farben oder den Text einer Seite. Wenn du einen Seitentext setzt, wird ein vorhandenes Bild/Handschrift als Original gesichert und durch den Text ersetzt.',input_schema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},front:{type:'string'},back:{type:'string'},colors:{type:'array',items:{type:'string'}}},required:['id']}},
+ {name:'grade_card',description:'Trägt das Ergebnis einer Abfrage ein. grade: 0 = nicht gewusst, 1 = mit Mühe/teilweise, 2 = gewusst, 3 = sofort und sicher. Setzt "kann ich"-Status und das Smart-Intervall.',input_schema:{type:'object',properties:{id:{type:'string'},grade:{type:'integer',minimum:0,maximum:3}},required:['id','grade']}},
+ {name:'reorder_cards',description:'Neue Reihenfolge. ids in gewünschter Reihenfolge; nicht genannte Karten folgen danach in ihrer bisherigen Reihenfolge.',input_schema:{type:'object',properties:{ids:{type:'array',items:{type:'string'}}},required:['ids']}},
+ {name:'link_cards',description:'Verknüpft Karten (mind. 2), damit sie beim Lernen immer direkt nacheinander kommen. unlink=true löst die Verknüpfung der genannten Karten.',input_schema:{type:'object',properties:{ids:{type:'array',items:{type:'string'}},unlink:{type:'boolean'}},required:['ids']}}
+];
+const chat=()=>S.chats[S.deckId]||(S.chats[S.deckId]={msgs:[],busy:false,pend:null});
+$('#d-claude').onclick=()=>{if(!AI().key){toast('Trag zuerst deinen Claude-API-Schlüssel ein.',3500);openSettings();return}$('#c-title').textContent='Claude · '+deck().name;renderChat();show('chat')};
+$('#c-back').onclick=()=>{renderDeck();show('deck')};
+$('#c-new').onclick=()=>{const c=chat();if(c.busy)return;c.msgs=[];c.log=[];renderChat()};
+function sysPrompt(){
+  const d=deck();const cs=cardsOf(d.id);const f=curFilter();
+  return `Du bist Claude, Lerncoach in einer Karteikarten-App. Antworte auf Deutsch, kurz, klar und freundlich. Der Nutzer studiert (u. a. Wirtschaftsmathematik).
+Heute: ${new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}.
+Aktueller Stapel: "${d.name}" mit ${cs.length} Karten (${cs.filter(c=>c.known===true).length} gekonnt).
+Farb-ids und Namen: ${colors().map(c=>c.id+'='+c.name).join(', ')}.
+${f.size?`Der Nutzer hat den Farbfilter ${[...f].join(', ')} aktiv – konzentriere dich auf diese Karten, außer er will etwas anderes.`:''}
+Mit den Werkzeugen kannst du Karten lesen, zeigen, anlegen, ändern, bewerten, sortieren und verknüpfen.
+Abfragen: Wähle passende Karten (fällige oder nicht gekonnte zuerst, verknüpfte Karten direkt nacheinander). Zeige die Vorderseite mit show_card oder stelle eine eigene Frage dazu, und BEENDE dann deinen Zug, damit der Nutzer antworten kann. Danach Antwort mit der Karte vergleichen (get_card), kurzes ehrliches Feedback, bei Bedarf Rückseite zeigen, Ergebnis mit grade_card eintragen und zur nächsten Karte gehen. Immer nur eine Karte pro Zug abfragen.
+Mathe immer als LaTeX in $...$ bzw. $$...$$ (KaTeX). Keine Tabellen. Lege Karten nur an, ändere oder sortiere nur, wenn der Nutzer es möchte oder zustimmt.`;
+}
+function mdLite(t){let h=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>');return h.split('\n').map(l=>l.replace(/^\s*[-*]\s+/,'• ').replace(/^#{1,4}\s*(.*)$/,'<b>$1</b>')).join('<br>')}
+function addLog(entry){const c=chat();(c.log||(c.log=[])).push(entry);drawEntry(entry);scrollLog()}
+function scrollLog(){const l=$('#c-log');requestAnimationFrame(()=>l.scrollTop=l.scrollHeight)}
+function drawEntry(e){
+  const l=$('#c-log');const w=l.querySelector('.cwelcome');if(w)w.remove();const div=document.createElement('div');
+  if(e.k==='u'){div.className='msg u';div.innerHTML=(e.img?`<img class="up" alt="" src="${esc(e.img)}">`:'')+`<span class="mtxt">${mdLite(e.t)}</span>`}
+  else if(e.k==='a'){div.className='msg a';div.innerHTML=`<div class="mtxt">${mdLite(e.t)}</div>`;math(div)}
+  else if(e.k==='t'){div.className='msg t';div.innerHTML=`<span class="mtxt">${esc(e.t)}</span>`;if(e.t.includes('$'))math(div)}
+  else if(e.k==='err'){div.className='msg err';div.textContent=e.t}
+  else if(e.k==='card'){const c=S.cards.find(x=>x.id===e.id);if(!c)return;div.className='msg cardm';div.innerHTML=`<small>${esc(cardTitle(c))} · ${e.side==='front'?'Vorderseite':'Rückseite'}</small><div class="face"></div>`;l.appendChild(div);mountFace(div.querySelector('.face'),c[e.side],{fit:true,tags:c.colors});return}
+  l.appendChild(div);
+}
+function renderChat(){
+  const c=chat();const l=$('#c-log');l.innerHTML='';
+  if(!(c.log&&c.log.length))l.innerHTML=`<div class="cwelcome"><b>Hallo! Ich kenne deinen Stapel „${esc(deck().name)}“.</b><span>Ich kann dich abfragen, Karten erklären, aus Text oder Fotos neue Karten anlegen und deine Karten sortieren, verknüpfen und farbig markieren.</span></div>`;
+  else c.log.forEach(drawEntry);
+  $('#c-quick').hidden=!!(c.log&&c.log.length>2);renderPend();scrollLog();setBusyUI(c.busy);
+}
+function renderPend(){const c=chat();const p=$('#c-pend');p.hidden=!c.pend;if(c.pend)p.innerHTML=`<img alt="" src="${esc(c.pend)}"> Foto angehängt <button type="button" id="c-unpend" style="min-height:32px">Entfernen</button>`}
+$('#c-pend').onclick=e=>{if(e.target.id==='c-unpend'){chat().pend=null;renderPend()}};
+$('#c-photo').onclick=()=>$('#c-file').click();
+$('#c-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{chat().pend=await imageToDataURL(f,1600);renderPend()}catch(err){toast(err.message)}};
+$('#c-quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=b.dataset.q;if(q.endsWith('\n')||/Foto/.test(q)){const i=$('#c-in');i.value=q;i.focus();autoGrow();if(/Foto/.test(q)&&!chat().pend)$('#c-file').click();return}sendChat(q)};
+const cin=$('#c-in');function autoGrow(){cin.style.height='auto';cin.style.height=Math.min(140,cin.scrollHeight)+'px'}
+cin.addEventListener('input',autoGrow);
+cin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&window.matchMedia('(pointer:fine)').matches){e.preventDefault();$('#c-form').requestSubmit()}});
+$('#c-form').onsubmit=e=>{e.preventDefault();const t=cin.value.trim();if(!t&&!chat().pend)return;sendChat(t||'Schau dir das Foto an.');cin.value='';autoGrow()};
+function setBusyUI(b){$('#c-send').disabled=b;$('#c-send').textContent=b?'…':'Senden';const ty=$('#c-log .typing');if(b&&!ty){const d=document.createElement('div');d.className='typing';d.textContent='Claude denkt …';$('#c-log').appendChild(d);scrollLog()}else if(!b&&ty)ty.remove()}
+async function sendChat(text){
+  const c=chat();if(c.busy)return;$('#c-quick').hidden=true;
+  const img=c.pend;c.pend=null;renderPend();
+  addLog({k:'u',t:text,img});
+  c.msgs.push({role:'user',content:img?[imgBlock(img),{type:'text',text}]:text});
+  c.busy=true;setBusyUI(true);
+  try{
+    for(let i=0;i<14;i++){
+      const r=await claude({system:sysPrompt(),tools:TOOLS,messages:apiMsgs(c),max_tokens:4096});
+      c.msgs.push({role:'assistant',content:r.content});
+      const txt=r.content.filter(b=>b.type==='text').map(b=>b.text).join('\n').trim();
+      if(txt){setBusyUI(false);addLog({k:'a',t:txt});setBusyUI(true)}
+      if(r.stop_reason!=='tool_use')break;
+      const results=[];
+      for(const b of r.content)if(b.type==='tool_use'){let out,err=false;try{out=await runTool(b.name,b.input||{})}catch(e){out='Fehler: '+e.message;err=true}results.push({type:'tool_result',tool_use_id:b.id,content:out,...(err?{is_error:true}:{})})}
+      c.msgs.push({role:'user',content:results});
+    }
+  }catch(e){addLog({k:'err',t:e.message})}
+  c.busy=false;setBusyUI(false);
+}
+function apiMsgs(c){
+  let m=c.msgs;
+  if(m.length>40){let i=m.length-40;while(i<m.length&&!(m[i].role==='user'&&(typeof m[i].content==='string'||!m[i].content.some(b=>b.type==='tool_result'))))i++;c.msgs=m=m.slice(i)}
+  const strip=x=>Array.isArray(x)?x.map(b=>b.type==='image'?{type:'text',text:'[Bild nicht mehr im Verlauf]'}:b.type==='tool_result'&&Array.isArray(b.content)?{...b,content:strip(b.content)}:b):x;
+  return m.map((x,i)=>i<m.length-6?{...x,content:strip(x.content)}:x);
+}
+const shortSide=s=>{let t=plain(s&&s.text);if(t.length>280)t=t.slice(0,280)+'…';if(s&&(s.img||(s.ink&&s.ink.length)))t+=(t?' ':'')+'[Handschrift/Bild]';return t};
+async function runTool(name,inp){
+  const d=deck();const cs=cardsOf(d.id);
+  const find=id=>{const c=cs.find(x=>x.id===id);if(!c)throw new Error('Karte '+id+' nicht gefunden');return c};
+  const okColors=a=>(Array.isArray(a)?a:[]).filter(id=>DEF_COLORS.some(c=>c.id===id));
+  switch(name){
+  case'list_cards':{let list=cs;if(inp.color)list=list.filter(c=>(c.colors||[]).includes(inp.color));if(inp.only_not_known)list=list.filter(c=>c.known!==true);const off=inp.offset||0,lim=Math.min(inp.limit||80,150);
+    addLog({k:'t',t:'Claude schaut sich deine Karten an …'});
+    return JSON.stringify({total:list.length,offset:off,cards:list.slice(off,off+lim).map(c=>({id:c.id,pos:cs.indexOf(c)+1,title:cardTitle(c),front:shortSide(c.front),back:shortSide(c.back),colors:c.colors||[],known:c.known,due:c.srs?(c.srs.reps===0?'heute (Lernphase)':new Date(c.srs.due).toISOString().slice(0,10)):'neu',link:c.linkGroup||undefined}))})}
+  case'get_card':{const c=find(inp.id);const out=[{type:'text',text:JSON.stringify({id:c.id,title:cardTitle(c),front:plain(c.front.text),back:plain(c.back.text),colors:c.colors||[],known:c.known})}];
+    for(const sd of['front','back']){const s=c[sd];if(s.img||(s.ink&&s.ink.length)){out.push({type:'text',text:(sd==='front'?'Vorderseite':'Rückseite')+' als Bild:'});out.push(imgBlock(await sideImage(s)))}}return out}
+  case'show_card':{const c=find(inp.id);addLog({k:'card',id:c.id,side:inp.side==='back'?'back':'front'});return'Wird dem Nutzer angezeigt.'}
+  case'create_cards':{const arr=Array.isArray(inp.cards)?inp.cards:[];let o=cs.length?cs[cs.length-1].order+1:1;let prev=cs[cs.length-1]||null;const made=[];
+    for(const x of arr){const c=newCard(d.id,o++,{text:sanitize(latexHTML(x.front)),img:null,ink:[]},{text:sanitize(latexHTML(x.back)),img:null,ink:[]});c.title=String(x.title||'').slice(0,120);c.colors=okColors(x.colors);
+      if(x.link_with_previous&&prev){if(!prev.linkGroup){prev.linkGroup=uid();if(!made.includes(prev))await save('cards',prev)}c.linkGroup=prev.linkGroup}made.push(c);prev=c}
+    S.cards.push(...made);await save('cards',made);addLog({k:'t',t:`✓ ${made.length} ${made.length===1?'Karte':'Karten'} angelegt`});return JSON.stringify({created:made.map(c=>({id:c.id,title:cardTitle(c)}))})}
+  case'update_card':{const c=find(inp.id);if(inp.title!=null)c.title=String(inp.title).slice(0,120);if(inp.colors)c.colors=okColors(inp.colors);
+    for(const sd of['front','back'])if(inp[sd]!=null){const s=c[sd];const o={text:sanitize(latexHTML(inp[sd])),img:null,ink:[]};if(s.img||(s.ink&&s.ink.length))o.orig={img:s.img||null,ink:s.ink||[]};else if(s.orig)o.orig=s.orig;c[sd]=o}
+    await save('cards',c);addLog({k:'t',t:`✎ Karte geändert: ${cardTitle(c)}`});return'Gespeichert.'}
+  case'grade_card':{const c=find(inp.id);const g=Math.max(0,Math.min(3,inp.grade|0));const isNew=!c.srs;c.srs=schedule(c.srs,g);c.known=g>=2;if(isNew){newLeft(d);d.newLog.n++;await save('decks',d)}await save('cards',c);
+    addLog({k:'t',t:`${g>=2?'✓':'✕'} ${cardTitle(c)}: ${['nicht gewusst','teilweise','gewusst','sicher gewusst'][g]}`});return JSON.stringify({known:c.known,next_due:g===0?'heute nochmal':new Date(c.srs.due).toISOString().slice(0,10)})}
+  case'reorder_cards':{const ids=(inp.ids||[]).filter(id=>cs.some(c=>c.id===id));const first=ids.map(id=>cs.find(c=>c.id===id));const rest=cs.filter(c=>!ids.includes(c.id));await save('cards',renumber([...first,...rest]));addLog({k:'t',t:'↕ Reihenfolge geändert'});return'Neue Reihenfolge gespeichert.'}
+  case'link_cards':{const sel=(inp.ids||[]).map(id=>cs.find(c=>c.id===id)).filter(Boolean);if(inp.unlink){sel.forEach(c=>c.linkGroup=null);await save('cards',[...sel,...cleanGroups(d.id)]);addLog({k:'t',t:'Verknüpfung gelöst'});return'Gelöst.'}
+    if(sel.length<2)throw new Error('Mindestens zwei gültige Karten nötig');const old=new Set(sel.map(c=>c.linkGroup).filter(Boolean));const g=uid();const ch=cs.filter(c=>sel.includes(c)||(c.linkGroup&&old.has(c.linkGroup)));ch.forEach(c=>c.linkGroup=g);await save('cards',ch);addLog({k:'t',t:`🔗 ${ch.length} Karten verknüpft`});return'Verknüpft.'}
+  }
+  throw new Error('Unbekanntes Werkzeug '+name);
+}
+
+/* ---------- Import ---------- */
+$('#h-import').onclick=()=>openImport(null);
+let IMP=null;
+function openImport(deckId){
+  IMP={files:[],kind:null,deckId};
+  sheet(`<h2>Karten importieren</h2>
+   <p>Anki-Stapel (.apkg / .colpkg), GoodNotes-Export als PDF, Fotos/Bilder, CSV/TXT-Listen oder ein Backup dieser App (.json).</p>
+   <button id="imp-pick" class="primary">Datei auswählen</button><div id="imp-fname" class="status"></div>
+   <div id="imp-opts"></div>
+   <label id="imp-tl">Ziel-Stapel<select id="imp-target"><option value="new">Neuer Stapel</option>${S.decks.map(d=>`<option value="${esc(d.id)}"${d.id===deckId?' selected':''}>${esc(d.name)}</option>`).join('')}</select></label>
+   <div id="imp-status" class="status"></div>
+   <div class="row"><button id="imp-x">Abbrechen</button><button id="imp-go" class="primary" disabled>Importieren</button></div>`);
+  $('#imp-pick').onclick=()=>$('#imp-file').click();
+  $('#imp-x').onclick=()=>{if(!$('#modal').dataset.lock)closeSheet()};
+  $('#imp-go').onclick=runImport;
+}
+const ext=n=>(n.split('.').pop()||'').toLowerCase();
+$('#imp-file').onchange=e=>{
+  const fs=[...e.target.files];e.target.value='';if(!fs.length||!IMP)return;
+  const f=fs[0],x=ext(f.name);let kind;
+  if(x==='apkg'||x==='colpkg')kind='anki';else if(x==='pdf'||f.type==='application/pdf')kind='pdf';else if(f.type.startsWith('image/')||['jpg','jpeg','png','heic','webp','gif'].includes(x))kind='img';else if(x==='json')kind='backup';else if(['csv','txt','tsv'].includes(x))kind='csv';
+  if(!kind){$('#imp-fname').textContent='Dieses Dateiformat kenne ich nicht.';return}
+  IMP.files=kind==='img'?fs.filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|heic|webp|gif)$/i.test(f.name)):[f];IMP.kind=kind;
+  $('#imp-fname').textContent=kind==='img'?`${IMP.files.length} Bild(er) ausgewählt`:f.name;
+  const o=$('#imp-opts');const hasKey=!!AI().key;
+  if(kind==='pdf'||kind==='img'){o.innerHTML=`<div class="list">
+    <label class="opt"><input type="radio" name="sp" value="pairs" checked><span><b>Seitenpaare</b><br>${kind==='pdf'?'Seite':'Bild'} 1 = Vorderseite, 2 = Rückseite, 3 = nächste Vorderseite …</span></label>
+    <label class="opt"><input type="radio" name="sp" value="h"><span><b>Oben / unten geteilt</b><br>obere Hälfte = Vorderseite, untere = Rückseite</span></label>
+    <label class="opt"><input type="radio" name="sp" value="v"><span><b>Links / rechts geteilt</b><br>linke Hälfte = Vorderseite, rechte = Rückseite</span></label>
+    <label class="opt"><input type="radio" name="sp" value="single"><span><b>Nur Vorderseiten</b><br>jede ${kind==='pdf'?'Seite':'Datei'} wird eine Karte, Rückseite schreibst du selbst</span></label>
+    <label class="opt"><input type="checkbox" id="imp-trim" checked><span>Weiße Ränder abschneiden</span></label>
+    <label class="opt"><input type="checkbox" id="imp-ai" ${hasKey?'':'disabled'}><span><b>Handschrift per KI in Text + LaTeX umwandeln</b><br>${hasKey?'Nutzt deinen Claude-API-Schlüssel. Die Originale bleiben gespeichert.':'Erst Claude-API-Schlüssel in den Einstellungen eintragen.'}</span></label></div>`}
+  else if(kind==='csv')o.innerHTML='<p>Eine Karte pro Zeile: Vorderseite, Trennzeichen (Tab, ; oder ,), Rückseite.</p>';
+  else if(kind==='anki')o.innerHTML='<p>Text, Bilder und Lückentexte werden übernommen, in der Reihenfolge, in der die Notizen in Anki angelegt wurden. Der Anki-Lernstand wird nicht übernommen.</p>';
+  else o.innerHTML='<p>Das Backup wird eingespielt. Gleiche Karten werden mit dem Stand aus dem Backup überschrieben.</p>';
+  $('#imp-tl').hidden=kind==='backup';$('#imp-go').disabled=false;
+};
+async function targetDeck(name){const v=$('#imp-target').value;if(v!=='new')return S.decks.find(d=>d.id===v);const d=newDeck(name);S.decks.push(d);await save('decks',d);return d}
+function nextOrder(d){const cs=cardsOf(d.id);return cs.length?cs[cs.length-1].order+1:1}
+async function runImport(){
+  const st=$('#imp-status');const go=$('#imp-go');go.disabled=true;$('#modal').dataset.lock='1';
+  const prog=m=>{st.textContent=m};
+  try{
+    const f=IMP.files[0];const base=f.name.replace(/\.[^.]+$/,'');let res;
+    if(IMP.kind==='backup')res=await importBackup(f);
+    else{const d=await targetDeck(IMP.kind==='img'?'Bilder-Import':base);
+      if(IMP.kind==='anki')res=await importAnki(f,d,prog);
+      else if(IMP.kind==='csv')res=await importCSV(f,d);
+      else{const made=await importPages(IMP.files,IMP.kind,d,prog,($('input[name=sp]:checked')||{}).value||'pairs',$('#imp-trim').checked);res=`${made.length} Karten importiert`;
+        if($('#imp-ai')&&$('#imp-ai').checked){try{const r=await aiConvertCards(made,prog);res+=` · ${r.n} per KI umgewandelt${r.fail?` (${r.fail} Seiten fehlgeschlagen)`:''}`}catch(e){res+=' · KI-Umwandlung abgebrochen: '+e.message}}}
+      S.deckId=d.id}
+    closeSheet();toast(res,4000);
+    if(IMP.kind==='backup'){renderHome();show('home')}else openDeck(S.deckId);
+  }catch(err){console.error(err);delete $('#modal').dataset.lock;prog('Fehler: '+(err.message||err));go.disabled=false}
+}
+async function saveNew(cards){S.cards.push(...cards);for(let i=0;i<cards.length;i+=200)await save('cards',cards.slice(i,i+200))}
+const textSide=t=>({text:esc(t).replace(/\n/g,'<br>'),img:null,ink:[]});
+async function importCSV(f,d){
+  const txt=(await f.text()).replace(/^﻿/,'').replace(/\r/g,'');const lines=txt.split('\n').filter(l=>l.trim()&&!l.startsWith('#'));
+  if(!lines.length)throw new Error('Die Datei ist leer');
+  const first=lines[0];const dl=first.includes('\t')?'\t':first.includes(';')?';':',';
+  const split=l=>{const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'){if(l[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===dl){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out};
+  let o=nextOrder(d);const cards=lines.map(l=>{const p=split(l);return newCard(d.id,o++,{text:sanitize(latexHTML(p[0]||'')),img:null,ink:[]},{text:sanitize(latexHTML(p.slice(1).join(' ')||'')),img:null,ink:[]})});
+  await saveNew(cards);return`${cards.length} Karten importiert`;
+}
+function trimCanvas(c){
+  const w=c.width,h=c.height;const data=c.getContext('2d').getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y+=2){for(let x=0;x<w;x+=2){const i=(y*w+x)*4;if(data[i]<225||data[i+1]<225||data[i+2]<225){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}}
+  if(x1<0)return null;const pad=Math.round(Math.max(w,h)*.03);x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w,x1+pad);y1=Math.min(h,y1+pad);
+  return crop(c,x0,y0,x1-x0,y1-y0);
+}
+function crop(c,x,y,w,h){const o=document.createElement('canvas');o.width=Math.max(1,w);o.height=Math.max(1,h);o.getContext('2d').drawImage(c,x,y,w,h,0,0,w,h);return o}
+function part(c,trim){if(!c)return null;const t=trim?trimCanvas(c):c;return t?{text:'',img:canvasURL(t),ink:[]}:null}
+async function* pageCanvases(files,kind,prog){
+  if(kind==='img'){for(let i=0;i<files.length;i++){prog(`Bild ${i+1} von ${files.length} …`);yield toCanvas(await blobToImg(files[i]),2000)}return}
+  prog('PDF-Leser wird geladen …');await need('pdf','pdfjsLib');pdfjsLib.GlobalWorkerOptions.workerSrc=libURL('pdfw','pdf');
+  const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await files[0].arrayBuffer())}).promise;
+  for(let i=1;i<=pdf.numPages;i++){prog(`Seite ${i} von ${pdf.numPages} …`);const page=await pdf.getPage(i);const v1=page.getViewport({scale:1});const sc=Math.min(3,2000/Math.max(v1.width,v1.height));const vp=page.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await page.render({canvasContext:x,viewport:vp}).promise;page.cleanup&&page.cleanup();yield c}
+}
+async function importPages(files,kind,d,prog,mode,trim){
+  let o=nextOrder(d);const cards=[];let pending=null;const blank=()=>({text:'',img:null,ink:[]});
+  for await(const c of pageCanvases(files,kind,prog)){
+    if(mode==='pairs'){if(!pending){pending=part(c,trim)||blank();continue}cards.push(newCard(d.id,o++,pending,part(c,trim)||blank()));pending=null}
+    else if(mode==='single'){cards.push(newCard(d.id,o++,part(c,trim)||blank(),blank()))}
+    else{const w=c.width,h=c.height;const a=mode==='h'?crop(c,0,0,w,Math.floor(h/2)):crop(c,0,0,Math.floor(w/2),h);const b=mode==='h'?crop(c,0,Math.floor(h/2),w,h-Math.floor(h/2)):crop(c,Math.floor(w/2),0,w-Math.floor(w/2),h);cards.push(newCard(d.id,o++,part(a,trim)||blank(),part(b,trim)||blank()))}
+  }
+  if(pending)cards.push(newCard(d.id,o++,pending,blank()));
+  prog('Speichern …');await saveNew(cards);return cards;
+}
+function pbFields(u){let p=0;const out=[];const rv=()=>{let r=0,s=0,b;do{b=u[p++];r+=(b&127)*2**s;s+=7}while(b&128&&p<u.length);return r};
+  while(p<u.length){const key=rv();const f=Math.floor(key/8),t=key&7;if(t===0)out.push({f,v:rv()});else if(t===2){const n=rv();out.push({f,v:u.subarray(p,p+n)});p+=n}else if(t===5)p+=4;else if(t===1)p+=8;else break}return out}
+const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',bmp:'image/bmp'};
+async function importAnki(file,d,prog){
+  prog('Anki-Datei wird geöffnet …');await need('jszip','JSZip');await need('sql','initSqlJs');
+  const zip=await JSZip.loadAsync(file);
+  const isZ=u=>u&&u.length>4&&u[0]===0x28&&u[1]===0xB5&&u[2]===0x2F&&u[3]===0xFD;
+  const unz=async u=>{if(!isZ(u))return u;await need('zstd','fzstd');return fzstd.decompress(u)};
+  const dbf=zip.file('collection.anki21b')||zip.file('collection.anki21')||zip.file('collection.anki2');
+  if(!dbf)throw new Error('Keine Anki-Sammlung in der Datei gefunden');
+  const SQL=await initSqlJs();const db=new SQL.Database(await unz(await dbf.async('uint8array')));
+  const media={};const mf=zip.file('media');
+  if(mf){let mb=await mf.async('uint8array');
+    if(isZ(mb)){mb=await unz(mb);pbFields(mb).filter(x=>x.f===1).forEach((x,i)=>{const sub=pbFields(x.v);const nm=sub.find(y=>y.f===1);const lg=sub.find(y=>y.f===255);if(nm)media[new TextDecoder().decode(nm.v)]=String(lg?lg.v:i)})}
+    else{try{const j=JSON.parse(new TextDecoder().decode(mb));for(const k in j)media[j[k]]=k}catch(e){}}}
+  const cache={};
+  async function mediaURL(name){if(name in cache)return cache[name];let key=media[name];if(key==null){try{key=media[decodeURIComponent(name)]}catch(e){}}
+    const zf=key!=null&&zip.file(key);if(!zf)return cache[name]=null;let u=await unz(await zf.async('uint8array'));const mt=MIME[ext(name)]||'image/png';
+    let url=null;try{url=await imageToDataURL(new Blob([u],{type:mt}),1400)}catch(e){url=null}return cache[name]=url}
+  async function fix(html){html=(html||'').replace(/\[sound:[^\]]*\]/g,'');if(!/<img/i.test(html))return sanitize(html);const dd=new DOMParser().parseFromString('<div>'+html+'</div>','text/html');
+    for(const im of dd.querySelectorAll('img')){const src=im.getAttribute('src')||'';const u=await mediaURL(src);if(u)im.setAttribute('src',u);else im.remove()}return sanitize(dd.body.firstElementChild.innerHTML)}
+  const r=db.exec('SELECT id, flds FROM notes ORDER BY id');const rows=r.length?r[0].values:[];
+  if(!rows.length)throw new Error('Der Anki-Stapel enthält keine Notizen');
+  if(rows.length===1&&/update|aktualis/i.test(String(rows[0][1]))&&!zip.file('collection.anki21b'))throw new Error('Diese Datei braucht eine neuere Anki-Version. Exportiere in Anki mit „Unterstützung für ältere Anki-Versionen“.');
+  let o=nextOrder(d);const cards=[];
+  const czRe=/\{\{c(\d+)::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g;
+  for(let i=0;i<rows.length;i++){
+    if(i%25===0)prog(`Notiz ${i+1} von ${rows.length} …`);
+    const fl=String(rows[i][1]).split('\x1f');const f0=fl[0]||'';const rest=fl.slice(1).filter(hasText);
+    const nums=[...new Set([...f0.matchAll(czRe)].map(m=>m[1]))].sort((a,b)=>a-b);
+    if(nums.length){for(const n of nums){const fr=f0.replace(czRe,(m,k,a,h)=>k===n?`<b class="cz">[${h||'…'}]</b>`:a);const bk=f0.replace(czRe,(m,k,a)=>k===n?`<b class="cz">${a}</b>`:a)+(rest.length?'<hr>'+rest.join('<hr>'):'');
+      cards.push(newCard(d.id,o++,{text:await fix(fr),img:null,ink:[]},{text:await fix(bk),img:null,ink:[]}))}}
+    else cards.push(newCard(d.id,o++,{text:await fix(f0),img:null,ink:[]},{text:await fix(rest.join('<hr>')),img:null,ink:[]}));
+  }
+  db.close();prog('Speichern …');await saveNew(cards);return`${cards.length} Karten aus Anki importiert`;
+}
+
+/* ---------- Backup ---------- */
+async function exportBackup(decks){
+  const ids=new Set(decks.map(d=>d.id));const data={app:'karteikarten',v:2,exported:new Date().toISOString(),decks,cards:S.cards.filter(c=>ids.has(c.deckId)),meta:S.metaArr};
+  const name=`karteikarten-backup-${todayKey()}.json`;const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast('Backup gespeichert')}catch(e){toast('Speichern hier nicht möglich')}
+}
+async function importBackup(f){
+  let data;try{data=JSON.parse(await f.text())}catch(e){throw new Error('Das ist keine gültige Backup-Datei')}
+  if(!data||data.app!=='karteikarten'||!Array.isArray(data.cards))throw new Error('Das ist kein Backup dieser App');
+  const merge=(arr,items)=>{const m=new Map(arr.map((x,i)=>[x.id,i]));for(const x of items){if(m.has(x.id))arr[m.get(x.id)]=x;else arr.push(x)}};
+  merge(S.decks,data.decks||[]);merge(S.cards,data.cards);if(Array.isArray(data.meta)){merge(S.metaArr,data.meta);loadMeta();await save('meta',data.meta)}
+  await save('decks',data.decks||[]);for(let i=0;i<data.cards.length;i+=200)await save('cards',data.cards.slice(i,i+200));
+  return`${(data.decks||[]).length} Stapel mit ${data.cards.length} Karten eingespielt`;
+}
+
+/* ---------- Synchronisation (Supabase) ---------- */
+const SQL_SETUP=`create table if not exists public.kk_items (
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  id text not null,
+  kind text not null,
+  data jsonb,
+  deleted boolean not null default false,
+  updated_at bigint not null,
+  server_at timestamptz not null default clock_timestamp(),
+  primary key (user_id, id)
+);
+alter table public.kk_items enable row level security;
+drop policy if exists "eigene Daten" on public.kk_items;
+create policy "eigene Daten" on public.kk_items for all
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create index if not exists kk_items_sync on public.kk_items (user_id, server_at);
+create or replace function public.kk_touch() returns trigger language plpgsql as $$
+begin new.server_at := clock_timestamp(); return new; end $$;
+drop trigger if exists kk_touch on public.kk_items;
+create trigger kk_touch before insert or update on public.kk_items
+  for each row execute function public.kk_touch();`;
+const SY={busy:false,again:false,state:'aus',msg:'',timer:null};
+const syCfg=()=>LS.get('kk-sync',{url:'',key:''});
+const sySess=()=>LS.get('kk-sess',null);
+const syReady=()=>{const c=syCfg(),s=sySess();return !!(c.url&&c.key&&s&&s.refresh_token)};
+async function sb(path,opt={},auth=true){
+  const c=syCfg();const h={apikey:c.key,'Content-Type':'application/json',...(opt.headers||{})};
+  if(auth){const s=await syToken();h.Authorization='Bearer '+s.access_token}
+  let r;try{r=await fetch(c.url.replace(/\/+$/,'')+path,{cache:'no-store',...opt,headers:h})}catch(e){throw new Error('Server nicht erreichbar')}
+  if(!r.ok){let m='Fehler '+r.status;try{const j=await r.json();m=j.msg||j.message||j.error_description||j.error||m}catch(e){}if(r.status===401&&auth){LS.del('kk-sess');setSync('aus')}throw new Error(m)}
+  if(r.status===204)return null;const t=await r.text();return t?JSON.parse(t):null;
+}
+async function syToken(){let s=sySess();if(!s)throw new Error('Nicht angemeldet');
+  if(Date.now()>(s.expires_at||0)*1000-60000){const j=await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:s.refresh_token})},false);s=saveSess(j)}return s}
+function saveSess(j){const s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:{id:j.user&&j.user.id,email:j.user&&j.user.email}};LS.set('kk-sess',s);return s}
+function setSync(st,msg=''){SY.state=st;SY.msg=msg;const n=S.outbox.size;const b=$('#h-sync');
+  b.textContent=st==='aus'?'Sync aus':st==='läuft'?'Sync …':st==='offline'?`Offline${n?' · '+n:''}`:st==='fehler'?'Sync !':n?`Sync · ${n}`:'Sync ✓';
+  b.title=msg||'';if(S.view==='set')renderSyncState()}
+function syncSoon(){if(!syReady())return;clearTimeout(SY.timer);SY.timer=setTimeout(()=>syncNow(),3000);setSync(SY.state==='aus'?'ok':SY.state)}
+async function syncNow(manual){
+  if(!syReady()){setSync('aus');if(manual)toast('Sync ist noch nicht eingerichtet');return}
+  if(SY.busy){SY.again=true;return}
+  if(!navigator.onLine){setSync('offline');return}
+  SY.busy=true;setSync('läuft');
+  try{const ch=await pull();await push();setSync('ok');if(ch)refreshView();if(manual)toast('Synchronisiert')}
+  catch(e){console.warn(e);setSync(navigator.onLine?'fehler':'offline',e.message);if(manual)toast('Sync-Fehler: '+e.message,5000)}
+  SY.busy=false;if(SY.again){SY.again=false;syncNow()}
+}
+const arrOf=k=>k==='cards'?S.cards:k==='decks'?S.decks:k==='meta'?S.metaArr:null;
+async function pull(){
+  const s=sySess();const key='kk-pull-'+s.user.id;let since=LS.get(key,'1970-01-01T00:00:00Z');let changed=false;
+  for(let page=0;page<200;page++){
+    const rows=await sb(`/rest/v1/kk_items?select=id,kind,data,deleted,updated_at,server_at&server_at=gt.${encodeURIComponent(since)}&order=server_at.asc&limit=100`);
+    for(const r of rows)if(await applyRemote(r))changed=true;
+    if(rows.length){since=rows[rows.length-1].server_at;LS.set(key,since)}
+    if(rows.length<100)break;
+  }
+  if(changed)loadMeta();return changed;
+}
+async function applyRemote(r){
+  const arr=arrOf(r.kind);if(!arr)return false;const i=arr.findIndex(x=>x.id===r.id);const loc=i>=0?arr[i]:null;const ob=S.outbox.get(r.kind+':'+r.id);
+  if(loc&&(loc._u||0)>=r.updated_at)return false;
+  if(ob&&(ob._u||0)>=r.updated_at)return false;
+  if(r.deleted){if(i>=0){arr.splice(i,1);await delMany(r.kind,[r.id]);return true}return false}
+  if(!r.data)return false;const data={...r.data,_u:r.updated_at};
+  if(loc){for(const k of Object.keys(loc))delete loc[k];Object.assign(loc,data)}else arr.push(data);
+  await putMany(r.kind,[loc||data]);return true;
+}
+async function push(){
+  const s=sySess();const items=[...S.outbox.values()];if(!items.length)return;
+  let batch=[],size=0,done=[];
+  const flush=async()=>{if(!batch.length)return;await sb('/rest/v1/kk_items?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(batch)});
+    for(const o of done){const cur=S.outbox.get(o.k);if(cur&&cur._u===o._u){S.outbox.delete(o.k);await delMany('outbox',[o.k])}}batch=[];size=0;done=[];setSync('läuft')};
+  for(const o of items){let row;
+    if(o.del)row={user_id:s.user.id,id:o.id,kind:o.kind,data:null,deleted:true,updated_at:o._u};
+    else{const arr=arrOf(o.kind);const rec=arr&&arr.find(x=>x.id===o.id);if(!rec){S.outbox.delete(o.k);await delMany('outbox',[o.k]);continue}row={user_id:s.user.id,id:o.id,kind:o.kind,data:rec,deleted:false,updated_at:rec._u||o._u}}
+    const js=JSON.stringify(row).length;if(size+js>1500000)await flush();batch.push(row);done.push({k:o.k,_u:o._u});size+=js}
+  await flush();
+}
+window.addEventListener('online',()=>syncNow());
+window.addEventListener('offline',()=>setSync(syReady()?'offline':'aus'));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+setInterval(()=>{if(document.visibilityState==='visible')syncNow()},90000);
+
+/* ---------- Einstellungen ---------- */
+$('#h-set').onclick=openSettings;$('#h-sync').onclick=()=>{if(syReady())syncNow(true);else openSettings()};
+$('#t-back').onclick=()=>{refreshViewAfterSet()};
+function refreshViewAfterSet(){const v=prevView==='set'?'home':prevView;if(v==='deck')renderDeck();else renderHome();show(v==='deck'?'deck':'home')}
+function openSettings(){
+  const a=AI();$('#t-key').value=a.key||'';$('#t-model').value=a.model||'claude-sonnet-5-5';$('#t-aistat').textContent='';
+  const c=syCfg();$('#t-surl').value=c.url||'';$('#t-skey').value=c.key||'';$('#t-sql').textContent=SQL_SETUP;$('#t-sstat').textContent='';
+  $('#t-colors').innerHTML=colors().map(c=>`<div class="colname"><i style="background:${c.hex}"></i><input data-cn="${c.id}" value="${esc(c.name)}" aria-label="Name für ${esc(c.name)}"></div>`).join('');
+  renderSyncState();show('set');
+}
+function renderSyncState(){const s=sySess();const on=syReady();$('#t-acc').hidden=on;$('#t-acc2').hidden=!on;
+  $('#t-sstate').textContent=on?`Angemeldet als ${s.user.email||'?'} · ${SY.state==='fehler'?'Fehler: '+SY.msg:SY.state==='offline'?'offline – wird später abgeglichen':S.outbox.size?S.outbox.size+' Änderungen ausstehend':'alles synchronisiert'}`:'Nicht eingerichtet'}
+$('#t-aisave').onclick=()=>{LS.set('kk-ai',{key:$('#t-key').value.trim(),model:$('#t-model').value});$('#t-aistat').textContent='Gespeichert.'};
+$('#t-aitest').onclick=async()=>{LS.set('kk-ai',{key:$('#t-key').value.trim(),model:$('#t-model').value});$('#t-aistat').textContent='Teste …';try{await claude({max_tokens:20,messages:[{role:'user',content:'Antworte nur mit: OK'}]});$('#t-aistat').textContent='Verbindung klappt ✓'}catch(e){$('#t-aistat').textContent=e.message}};
+const saveSyCfg=()=>{const url=$('#t-surl').value.trim().replace(/\/+$/,''),key=$('#t-skey').value.trim();if(!/^https:\/\/.+/.test(url)||!key)throw new Error('Bitte Projekt-URL (https://…) und Key eintragen');LS.set('kk-sync',{url,key})};
+async function authDo(signup){
+  const st=$('#t-sstat');try{saveSyCfg();const email=$('#t-mail').value.trim(),password=$('#t-pw').value;if(!email||password.length<6)throw new Error('E-Mail und Passwort (mind. 6 Zeichen) eingeben');
+    st.textContent=signup?'Konto wird erstellt …':'Anmelden …';
+    const j=await sb(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})},false);
+    if(!j||!j.access_token){st.textContent='Konto erstellt. Bestätige die E-Mail von Supabase und melde dich dann an.';return}
+    saveSess(j);$('#t-pw').value='';st.textContent='Angemeldet. Erster Abgleich läuft …';
+    const seedIds=S.decks.filter(d=>d.seed).map(d=>d.id);
+    await pull();
+    if(seedIds.length&&S.decks.some(d=>!seedIds.includes(d.id))){/* Online gibt es schon Karten: den Beispielstapel dieses Geräts verwerfen */
+      const cids=S.cards.filter(c=>seedIds.includes(c.deckId)).map(c=>c.id);S.cards=S.cards.filter(c=>!seedIds.includes(c.deckId));S.decks=S.decks.filter(d=>!seedIds.includes(d.id));
+      await delMany('cards',cids);await delMany('decks',seedIds);const ks=[...cids.map(i=>'cards:'+i),...seedIds.map(i=>'decks:'+i)];ks.forEach(k=>S.outbox.delete(k));await delMany('outbox',ks)}
+    const local=[...S.decks.map(x=>['decks',x]),...S.cards.map(x=>['cards',x]),...S.metaArr.map(x=>['meta',x])];
+    const ob=local.map(([kind,x])=>({k:kind+':'+x.id,kind,id:x.id,del:false,_u:x._u||Date.now()}));ob.forEach(o=>{if(!S.outbox.has(o.k))S.outbox.set(o.k,o)});await putMany('outbox',ob);
+    await syncNow(true);renderSyncState();st.textContent='';
+  }catch(e){st.textContent=e.message}
+}
+$('#t-login').onclick=()=>authDo(false);$('#t-signup').onclick=()=>authDo(true);
+$('#t-syncnow').onclick=()=>syncNow(true);
+$('#t-logout').onclick=async()=>{if(!await ask('Abmelden?','Deine Karten bleiben auf diesem Gerät, werden aber nicht mehr abgeglichen.','Abmelden'))return;LS.del('kk-sess');setSync('aus');openSettings()};
+$('#t-copysql').onclick=async()=>{try{await navigator.clipboard.writeText(SQL_SETUP);toast('SQL kopiert')}catch(e){toast('Kopieren nicht möglich – bitte markieren und kopieren')}};
+$('#t-colors').addEventListener('change',async e=>{const i=e.target.closest('[data-cn]');if(!i)return;const list=colors().map(c=>({id:c.id,name:c.id===i.dataset.cn?(i.value.trim()||DEF_COLORS.find(d=>d.id===c.id).name):c.name}));let m=S.meta.colors;if(!m){m={id:'colors'};S.metaArr.push(m)}m.list=list;loadMeta();await save('meta',m);toast('Farbname gespeichert')});
+$('#t-bsave').onclick=()=>exportBackup(S.decks);
+$('#t-bload').onclick=()=>openImport(null);
+
+/* ---------- Beispielstapel ---------- */
+async function seed(){
+  const d=newDeck('Beispiel: Analysis');d.seed=true;const g=uid();
+  const wave=[];for(let i=0;i<=60;i++){const t=i/60;wave.push(+(0.12+t*0.76).toFixed(4),+(0.62-0.22*Math.sin(t*Math.PI*2)).toFixed(4),.5)}
+  const axis={c:'#141821',w:.003,hl:false,p:[.1,.62,.5,.9,.62,.5]};
+  const T=s=>({text:s,img:null,ink:[]});
+  const cs=[
+    newCard(d.id,1,T('Satz von Rolle'),T('Ist $f$ stetig auf $[a,b]$, differenzierbar auf $(a,b)$ und gilt $f(a)=f(b)$, dann gibt es ein $\\xi\\in(a,b)$ mit $f\'(\\xi)=0$.')),
+    newCard(d.id,2,T('Beweis: Satz von Rolle'),T('<div class="tl">$f$ nimmt auf $[a,b]$ Maximum und Minimum an.<br>• Liegen beide am Rand, ist $f$ konstant, also $f\'\\equiv 0$.<br>• Sonst liegt ein Extremum $\\xi$ im Inneren, dort gilt $f\'(\\xi)=0$.</div>')),
+    newCard(d.id,3,T('Skizze: Wo liegt $\\xi$?'),{text:'',img:null,ink:[axis,{c:'#1f4fd8',w:.0045,hl:false,p:wave},{c:'#d92d20',w:.012,hl:false,p:[.31,.4,.5]},{c:'#facc15',w:.03,hl:true,p:[.22,.4,.5,.4,.4,.5]}]}),
+    newCard(d.id,4,T('Definition: Stetigkeit ($\\varepsilon$-$\\delta$)'),T('$f$ ist stetig in $x_0$, wenn $$\\forall\\varepsilon>0\\;\\exists\\delta>0:\\;|x-x_0|<\\delta\\Rightarrow|f(x)-f(x_0)|<\\varepsilon$$'))
+  ];
+  cs[0].linkGroup=g;cs[1].linkGroup=g;cs[0].colors=['blue'];cs[1].colors=['blue'];cs[3].colors=['red'];
+  cs[0].title='Satz von Rolle';cs[1].title='Beweis: Satz von Rolle';
+  S.decks.push(d);S.cards.push(...cs);await save('decks',d);await save('cards',cs);
+}
+
+/* ---------- Start ---------- */
+(async()=>{
+  await openDB();S.decks=await getAll('decks');S.cards=await getAll('cards');S.metaArr=await getAll('meta');loadMeta();
+  (await getAll('outbox')).forEach(o=>S.outbox.set(o.k,o));
+  S.cards.forEach(c=>{if(!c.colors)c.colors=[];if(c.title==null)c.title=''});
+  if(!S.decks.length&&!LS.get('kk-seeded',false)){await seed();LS.set('kk-seeded',true)}
+  renderHome();show('home');setSync(syReady()?(navigator.onLine?'ok':'offline'):'aus');
+  if(!idb)toast('Speichern ist in diesem Browser nicht möglich – Karten gehen beim Schließen verloren',5000);
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  try{if('serviceWorker' in navigator&&/^(https:|http:\/\/localhost)/.test(location.href))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+  syncNow();
+})();
+}
+</script>
+</body>
+</html>

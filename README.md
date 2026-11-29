@@ -1,6 +1,6 @@
 # Karteikarten
 
-Eigene Karteikarten-App für iPad, iPhone und PC: Handschrift mit Apple Pencil, Bilder, LaTeX, verknüpfte Karten, Farbcodes, Smart-Lernen, Claude als Lerncoach, Import aus GoodNotes (PDF) und Anki.
+Eigene Karteikarten-App für iPad, iPhone und PC: Handschrift mit Apple Pencil, Bilder, LaTeX, verknüpfte Karten, Farbcodes, Smart-Lernen mit FSRS wie in Anki, Einschätzen 1–10, Statistik, Claude als Lerncoach, Import aus GoodNotes (PDF) und Anki.
 
 **App öffnen:** https://yannickwiesner.github.io/Flashcards/
 
@@ -121,3 +121,4 @@ git push
 | `manifest.webmanifest`, `*.png` | Name und Symbol für den Home-Bildschirm |
 | `lib/` | Bibliotheken für Anki- und PDF-Import und für Formeln |
 | `ANLEITUNG.md` | Bedienung, Sync- und Claude-Einrichtung |
+| `ARCHITEKTUR.md` | wie die App technisch aufgebaut ist (Sprachen, Aufbau, Sync, Lernalgorithmus) |

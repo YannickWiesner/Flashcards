@@ -106,26 +106,61 @@ Im Stapel **Auswählen** → Karten antippen → **Verknüpfen**. Verknüpfte Ka
 
 | Modus | Was passiert |
 |---|---|
-| **Alle Karten** | Reihenfolge oder Shuffle |
-| **Nur nicht gekonnte** | nur Karten, die noch nicht auf „kann ich“ stehen; Reihenfolge oder Shuffle |
-| **Smart lernen** | Spaced Repetition wie bei Anki (Nochmal / Schwer / Gut / Einfach) |
+| **Alle Karten** | Reihenfolge oder Shuffle, wischen: rechts = kann ich, links = kann ich nicht |
+| **Nur nicht gekonnte** | nur Karten, die noch nicht auf „kann ich“ stehen |
+| **Schwächste zuerst** | Du schätzt jede Karte von **1 (kann ich gar nicht) bis 10 (sitzt perfekt)** ein. Die App sortiert automatisch: niedrige Einschätzungen zuerst. Karten mit 1–3 kommen nach 3 Karten wieder, 4–6 nach 8 Karten, bis sie sitzen. „Nur schwache (1–6)“ übt gezielt die Lücken. |
+| **Smart lernen** | Spaced Repetition mit **FSRS**, dem Algorithmus, den auch Anki heute nutzt (Nochmal / Schwer / Gut / Einfach). Neue und vergessene Karten kommen nach Minuten wieder (Lernschritte), danach in Tagen. Unter den Knöpfen steht, wann die Karte wiederkommt. |
 | **Mit Claude lernen** | Chat: Claude fragt dich ab, erklärt, legt Karten an, trägt Ergebnisse ein |
 
-Wischen: **rechts = kann ich**, **links = kann ich nicht** (im Smart-Modus: rechts = Gut, links = Nochmal). Antippen dreht die Karte um. „Zurück“ nimmt die letzte Entscheidung zurück.
+Antippen dreht die Karte um. „Zurück“ nimmt die letzte Bewertung zurück. Am PC: Leertaste = umdrehen, 1–4 (Smart) bzw. 1–9 und 0 (Einschätzung) = bewerten, E = bearbeiten.
 
-**Mit Claude lernen** – Beispiele: „Frag mich die blauen Karten ab“, „Erstelle mir Karten aus diesem Foto“ (Foto anhängen), „Erklär mir den Beweis auf Karte 2 einfacher“, „Sortiere die Karten nach Kapiteln und verknüpfe Sätze mit ihren Beweisen“. Claude sieht auch deine handschriftlichen Karten. Ergebnisse aus dem Chat zählen wie im Smart-Modus.
+**Antwort eintippen:** Häkchen „Antwort vor dem Umdrehen eintippen“ im Stapel. Nach dem Umdrehen siehst du Wort für Wort, was gestimmt hat (grün), was gefehlt hat (rot) und was falsch war (durchgestrichen).
+
+**Menü ⋯ beim Lernen:** Karte bearbeiten, vorlesen, Farbe markieren, **bis morgen zurückstellen**, **pausieren** (kommt nicht mehr dran, bis du es aufhebst), Lernstand vergessen, löschen.
+
+## 8a. Smart lernen einstellen
+
+Im Stapel bei Smart lernen auf **Optionen**:
+- **Neue Karten pro Tag** und **höchstens Wiederholungen pro Tag**.
+- **Wie viel willst du behalten?** 90 % ist der Anki-Standard. Vor Klausuren 93–95 %, dann wiederholst du öfter.
+- **Lernschritte** (Minuten), z. B. „1 10“: Eine neue Karte kommt nach 1 und nach 10 Minuten nochmal, danach am nächsten Tag.
+- **Reihenfolge neuer Karten**: wie im Stapel oder zufällig.
+- **Problemkarten**: Wenn du eine Karte z. B. 8-mal vergessen hast, wird sie markiert (oder auf Wunsch pausiert). Formulier sie um oder lass dir von Claude eine Eselsbrücke geben.
+- „Für alle Stapel übernehmen“ setzt die Optionen überall gleich.
+
+Vorwärts- und Rückwärtsrichtung derselben Karte kommen nicht am selben Tag (wie in Anki).
+
+**Extra lernen** (neben „Optionen“): heute mehr neue Karten, **vorlernen** (was in den nächsten Tagen fällig wird), heute vergessene Karten üben, schwierigste Karten üben, zufällige Auswahl, nur bestimmte Farben. Die Übungsrunden ändern deinen Smart-Plan nicht.
+
+## 8b. Suchen, Status, Sortieren
+
+- Im Stapel über der Kartenliste: **Suchfeld** und Status-Filter (Neu, Heute fällig, Lernphase, Kann ich nicht, Schwach 1–4, Problemkarten, Pausiert, Rückwärts).
+- Auf der Startseite **Suchen** durchsucht alle Stapel.
+- **Auswählen** → *Pausieren an/aus*, *Rückwärts an/aus*, *Verschieben* in einen anderen Stapel, *Lernstand zurücksetzen*.
+- **Reihenfolge festlegen → Sortieren**: zusätzlich *nach Einschätzung (schwächste zuerst)*, *oft vergessene zuerst*, *fällige zuerst*. Verknüpfte Karten bleiben dabei zusammen.
+
+## 8c. Besondere Kartentypen
+
+- **Lückentext:** Im Editor Werkzeug *Text*, Wort markieren → **[…] Lücke**. Beim Lernen steht dort „[…]“, auf der Rückseite wird es aufgedeckt. Nochmal antippen (Cursor in der Lücke) entfernt die Lücke. Anki-Schreibweise `{{c1::Wort}}` geht auch.
+- **Bild verdecken:** Bild einfügen, Werkzeug **Verdecken**, Rechtecke über die Stellen ziehen, die abgefragt werden sollen (z. B. Beschriftungen eines Diagramms). Antippen löscht ein Rechteck. Auf der Rückseite sind die Stellen rot umrandet aufgedeckt.
+- **Auch rückwärts abfragen:** Häkchen unten im Editor. Die Karte wird dann auch Rückseite → Vorderseite abgefragt, mit eigenem Lernstand.
+
+## 8d. Ordner und Statistik
+
+- **Ordner** (wie Unterstapel in Anki): im Stapel *Mehr → In Ordner einsortieren*. Auf der Startseite gibt es pro Ordner **Ordner lernen**, oben **Alles lernen** für alles Fällige.
+- **Statistik** (Startseite oder im Stapel): heute gelernt, Serie, Erinnerungsquote, Zeit pro Karte, Kartenstatus, fällige Karten der nächsten 30 Tage, Lernkalender und die am häufigsten vergessenen Karten (antippen zum Bearbeiten).
 
 ## 9. Importieren
 
 **Importieren** auf der Startseite oder im Stapel unter **Mehr**.
 
 - **GoodNotes**: Notizbuch bzw. Lernkarten als **PDF** exportieren (Teilen → Exportieren → PDF) und beim Import die Aufteilung wählen (Seitenpaare, oben/unten, links/rechts, nur Vorderseiten). Mit Häkchen **„Handschrift per KI umwandeln“** werden die Karten gleich in Text + LaTeX verwandelt (Originale bleiben gespeichert). Das geht auch später: **Auswählen → KI → LaTeX**.
-- **Anki**: *Datei → Exportieren → „Anki-Stapel (.apkg)“*. Text, Bilder und Lückentexte werden übernommen.
+- **Anki**: *Datei → Exportieren → „Anki-Stapel (.apkg)“*. Text, Bilder, Lückentexte und Rückwärtskarten werden übernommen. Optional auch der **Lernstand** (Fälligkeiten, Intervalle, pausierte Karten) und die **Unterstapel** (aus „Mathe::Analysis“ wird Stapel „Analysis“ im Ordner „Mathe“).
 - **Bilder** (mehrere auf einmal), **CSV/TXT** (`Vorderseite;Rückseite` pro Zeile).
 
 ## 10. Backup
 
-Zusätzlich zum Sync: **Einstellungen → Backup speichern** sichert alles als Datei (z. B. in iCloud Drive).
+Zusätzlich zum Sync: **Einstellungen → Backup speichern** sichert alles als Datei (z. B. in iCloud Drive). Einzelne Stapel: *Mehr → Als Textdatei exportieren* (lässt sich in Anki oder Excel öffnen, enthält nur den Text).
 
 ## Dateien
 

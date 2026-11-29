@@ -1,5 +1,5 @@
 // Offline-Unterstützung: App-Dateien und nachgeladene Bibliotheken werden zwischengespeichert.
-const CACHE = 'karteikarten-v3';
+const CACHE = 'karteikarten-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './lib/jszip.min.js', './lib/sql-asm.js', './lib/fzstd.js', './lib/pdf.min.js', './lib/pdf.worker.min.js',
   './lib/katex/katex.min.js', './lib/katex/katex.min.css', './lib/katex/contrib/auto-render.min.js'];

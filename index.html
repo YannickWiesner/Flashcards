@@ -239,14 +239,92 @@ pre{background:var(--soft);padding:10px;border-radius:10px;overflow-x:auto;max-h
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#141821;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .more{width:100%;margin-top:10px}
+.show-s{display:none}
+@media(max-width:600px){.show-s{display:inline}.bar h1{min-width:5.5em}#v-home .bar button{padding:0 10px}}
+/* Heute-Übersicht */
+.today{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.today .tnum{display:flex;gap:22px;flex:1 1 260px}
+.today .tnum div{font-size:13px;color:var(--mut);line-height:1.2}
+.today .tnum b{display:block;font-size:24px;color:var(--ink)}
+.today .row{display:flex;gap:8px;flex-wrap:wrap}
+.folder{margin:22px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.folder h2{flex:1}
+.folder small{color:var(--mut);font-weight:400;font-size:14px}
+.deck .badge{position:absolute;top:22px;right:14px;font-size:12px;font-weight:700;background:var(--brand2);color:#fff;border-radius:10px;padding:1px 8px}
+/* Suche & Status */
+.search{display:flex;gap:8px;margin-bottom:10px}
+.search input{flex:1}
+.stchips{margin-bottom:12px}
+.stchips .chip{min-height:34px;font-size:14px}
+.crow .st{font-size:12px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
+.tagx{font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;background:var(--soft);color:var(--mut)}
+.tagx.w{background:#fde7e8;color:#b4232a}
+.tagx.p{background:#ececf1;color:#4b4f5c}
+.optrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:-12px 0 22px}
+.mode .mini2{display:flex;gap:8px;flex-wrap:wrap}
+.mode.smart .mini2 button{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4);min-height:38px;font-size:14px}
+.sheet small{color:var(--mut);font-size:13px}
+input[type=range]{padding:0;border:0;background:none;min-height:36px}
+.res{display:flex;flex-direction:column;gap:6px;max-height:55dvh;overflow:auto}
+.res button{text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 12px;gap:2px}
+.res small{font-size:12px}
+/* Lückentext & Bild verdecken */
+.txt .clh{color:#1d4ed8;font-weight:700}
+.editing .cl{background:#dbe6ff;border-bottom:2px solid #1d4ed8;border-radius:3px}
+.imgw{position:relative}
+.mk{position:absolute;pointer-events:none}
+.mk i{position:absolute;display:block;background:#f2a33a;border:2px solid #b7681a;border-radius:4px}
+.mk.rev i{background:transparent;border:3px solid #e5484d}
+.mk i.new{background:rgba(242,163,58,.5)}
+/* Lernen: Eintippen & Menü */
+.typew{width:min(100%,640px)}
+.cmp{width:min(100%,640px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px;max-height:22dvh;overflow:auto}
+.cmp .ok{color:var(--green);font-weight:600}.cmp .bad{color:var(--red);text-decoration:line-through}.cmp .miss{color:var(--red);font-weight:600}
+.learn.typing .card3d{width:min(94vw,calc((100dvh - 380px)*1.5),1000px)}
+/* Statistik */
+.stats2{display:flex;flex-direction:column;gap:16px;max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi small{color:var(--mut);font-size:13px;display:block}
+.kpi b{font-size:26px;font-variant-numeric:tabular-nums}
+.heat{display:grid;grid-auto-flow:column;grid-auto-columns:12px;grid-template-rows:repeat(7,12px);gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat i{width:12px;height:12px;border-radius:3px;background:var(--soft);display:block}
+.heat i.l1,.heatleg i.l1{background:#b7e3c8}.heat i.l2,.heatleg i.l2{background:#6cc596}.heat i.l3,.heatleg i.l3{background:#30a46c}.heat i.l4,.heatleg i.l4{background:#1c7a4c}
+.heatleg{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--mut);margin-top:6px}
+.heatleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.fc{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line);padding-top:8px}
+.fc div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.fc i{display:block;background:var(--brand2);border-radius:4px 4px 0 0;min-height:0}
+.fc div:hover i{opacity:.75}
+.fcx{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px;background:var(--panel)}
+.stack i{display:block;height:100%}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.leg span{display:flex;gap:6px;align-items:center}
+.leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+:root{--c1:#2b6cf0;--c2:#f76b15;--c3:#30a46c;--c4:#8e4ec6;--c5:#8b8d98}
+@media(prefers-color-scheme:dark){:root{--c1:#4f86f7;--c3:#30a46c;--c4:#9a5fd4}.heat i.l1,.heatleg i.l1{background:#1d4a33}.heat i.l2,.heatleg i.l2{background:#23744a}.heat i.l3,.heatleg i.l3{background:#30a46c}.heat i.l4,.heatleg i.l4{background:#6cd39c}.tagx.w{background:#4a1d20;color:#ffb3b6}.tagx.p{background:#2b3242;color:#c7cbd6}}
+.rate10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;width:min(100%,760px)}
+.rate10 button{min-width:0;padding:0;font-weight:700;font-size:17px;color:hsl(var(--h) 65% 36%);border:2px solid hsl(var(--h) 60% 62%);min-height:50px}
+.r10l{display:flex;justify-content:space-between;width:min(100%,760px);font-size:12px;color:var(--mut);margin-top:-4px}
+.mode.score{background:linear-gradient(160deg,#fde7e8,#e6f6ec);border:0}
+@media(prefers-color-scheme:dark){.rate10 button{color:hsl(var(--h) 70% 68%)}.mode.score{background:linear-gradient(160deg,#3a1d22,#16362a)}}
+@media(max-width:600px){.rate10{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.hard{display:flex;flex-direction:column;gap:6px}
+.hard button{text-align:left;display:flex;justify-content:space-between;gap:10px}
 @media(max-width:600px){.bar h1{font-size:18px}.crow .minis .face:nth-child(2){display:none}.lfoot button{min-width:0;flex:1;white-space:nowrap;font-size:15px}.lfoot [data-a=flip]:not(.primary){display:none}.card3d{width:94vw}.hide-s{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <section id="v-home" class="view">
-  <header class="bar"><h1>Karteikarten</h1><button id="h-sync" class="syncb">Sync aus</button><button id="h-import">Importieren</button><button id="h-set">Einstellungen</button></header>
-  <main class="wrap"><div id="decks" class="decks"></div><button id="h-new" class="big">+ Neuer Stapel</button></main>
+  <header class="bar"><h1>Karteikarten</h1><button id="h-sync" class="syncb">Sync aus</button><button id="h-import"><span class="hide-s">Importieren</span><span class="show-s">Import</span></button><button id="h-set" aria-label="Einstellungen"><span class="hide-s">Einstellungen</span><span class="show-s">⚙︎</span></button></header>
+  <main class="wrap"><div id="h-today" class="today"></div><div id="decks"></div><button id="h-new" class="big">+ Neuer Stapel</button></main>
+</section>
+
+<section id="v-stats" class="view" hidden>
+  <header class="bar"><button id="st-back">‹ Zurück</button><h1 id="st-title">Statistik</h1></header>
+  <main class="wrap"><div id="st-body" class="stats2"></div></main>
 </section>
 
 <section id="v-deck" class="view" hidden>
@@ -260,17 +338,24 @@ pre{background:var(--soft);padding:10px;border-radius:10px;overflow-x:auto;max-h
       <div class="mode"><h3>Nur nicht gekonnte</h3><p id="m2-info"></p>
         <div class="seg" data-seg="m2"><button data-v="order" class="on">Reihenfolge</button><button data-v="shuffle">Shuffle</button></div>
         <button class="go" data-start="weak">Lernen</button></div>
-      <div class="mode smart"><h3>Smart lernen</h3><p id="m3-info"></p><p>Wiederholt Karten kurz bevor du sie vergisst. Verknüpfte Karten kommen immer zusammen.</p>
+      <div class="mode score"><h3>Schwächste zuerst</h3><p id="m5-info"></p><p>Du schätzt jede Karte von 1 (kann ich gar nicht) bis 10 (sitzt perfekt) ein. Die App sortiert automatisch: Schwache Karten kommen zuerst und in der Runde öfter wieder, bis sie sitzen.</p>
+        <div class="seg" data-seg="m5"><button data-v="all" class="on">Alle</button><button data-v="weak">Nur schwache (1–6)</button></div>
+        <button class="go" data-start="score">Lernen</button></div>
+      <div class="mode smart"><h3>Smart lernen</h3><p id="m3-info"></p><p>Wiederholt Karten kurz bevor du sie vergisst (FSRS, wie in Anki). Verknüpfte Karten kommen immer zusammen.</p>
+        <div class="mini2"><button id="d-opts">Optionen</button><button id="d-extra">Extra lernen</button></div>
         <button class="go" data-start="smart">Lernen</button></div>
       <div class="mode ai"><h3>Mit Claude lernen</h3><p>Claude fragt dich ab, erklärt, legt Karten an und trägt deine Ergebnisse ein.</p>
         <button class="go" id="d-claude">Chat öffnen</button></div>
     </div>
+    <div class="optrow"><label class="chk-l"><input type="checkbox" id="d-type"> Antwort vor dem Umdrehen eintippen</label><button id="d-stats">Statistik</button></div>
     <div class="listbar"><h2>Karten <span id="d-count"></span></h2><div><button id="d-sort">Reihenfolge festlegen</button><button id="d-select">Auswählen</button><button id="d-add" class="primary">+ Karte</button></div></div>
+    <div class="search"><input id="d-q" type="search" placeholder="Karten durchsuchen …" autocomplete="off"></div>
+    <div class="chips stchips" id="d-st"></div>
     <ol id="cardlist" class="cardlist"></ol>
     <button id="d-more" class="more" hidden>Mehr anzeigen</button>
   </main>
   <div id="selbar" class="selbar" hidden><span id="sel-n"></span>
-    <button data-sel="all">Alle</button><button data-sel="color" class="primary">Farbe</button><button data-sel="ai" class="aib">KI → LaTeX</button><button data-sel="link">Verknüpfen</button><button data-sel="unlink">Lösen</button><button data-sel="reset">Status zurücksetzen</button><button data-sel="del" class="danger">Löschen</button><button data-sel="done">Fertig</button></div>
+    <button data-sel="all">Alle</button><button data-sel="color" class="primary">Farbe</button><button data-sel="ai" class="aib">KI → LaTeX</button><button data-sel="link">Verknüpfen</button><button data-sel="unlink">Lösen</button><button data-sel="susp">Pausieren an/aus</button><button data-sel="rev">Rückwärts an/aus</button><button data-sel="move">Verschieben</button><button data-sel="reset">Lernstand zurücksetzen</button><button data-sel="del" class="danger">Löschen</button><button data-sel="done">Fertig</button></div>
 </section>
 
 <section id="v-sort" class="view" hidden>
@@ -283,24 +368,26 @@ pre{background:var(--soft);padding:10px;border-radius:10px;overflow-x:auto;max-h
     <div style="flex:1;display:flex;justify-content:center"><div class="seg" id="e-side"><button data-v="front" class="on">Vorderseite</button><button data-v="back">Rückseite</button></div></div>
     <button id="e-save" class="primary">Fertig</button></header>
   <div class="tools">
-    <div class="tg" id="e-toolsel"><button data-tool="text">Text</button><button data-tool="pen" class="on">Stift</button><button data-tool="marker">Marker</button><button data-tool="eraser">Radierer</button></div>
+    <div class="tg" id="e-toolsel"><button data-tool="text">Text</button><button data-tool="pen" class="on">Stift</button><button data-tool="marker">Marker</button><button data-tool="eraser">Radierer</button><button data-tool="mask" title="Rechtecke über ein Bild ziehen, die beim Lernen verdeckt sind (Antippen löscht)">Verdecken</button></div>
     <div class="tg" id="e-colors"></div>
     <div class="tg" id="e-widths"></div>
-    <div class="tg" id="e-fmt" hidden><button data-cmd="bold"><b>F</b></button><button data-cmd="italic"><i>K</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="insertUnorderedList">Liste</button></div>
+    <div class="tg" id="e-fmt" hidden><button data-cmd="bold"><b>F</b></button><button data-cmd="italic"><i>K</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="insertUnorderedList">Liste</button><button data-cmd="cloze" title="Markierten Text als Lücke: beim Lernen verdeckt, auf der Rückseite aufgedeckt">[…] Lücke</button></div>
     <div class="tg"><button id="e-ai" class="aib">KI → LaTeX</button><button id="e-orig" hidden>Original zurück</button><button id="e-img">Bild</button><button id="e-imgdel" hidden>Bild entfernen</button><button id="e-undo">Rückgängig</button><button id="e-clear">Seite leeren</button><button id="e-pencil" title="Wenn an, zeichnet nur der Apple Pencil – die Hand kann aufliegen">Nur Pencil</button></div>
   </div>
   <div class="emeta"><input id="e-title" placeholder="Titel (für die Sortierliste, optional)" autocomplete="off"><div class="chips" id="e-tags"></div></div>
   <div class="estage"><div class="face editing pen" id="e-face"><div class="face-in" id="e-in"><div class="txt" contenteditable="true" id="e-txt" data-ph="Text tippen … (Formeln mit $…$)"></div><div class="imgw" id="e-imgw" hidden><img id="e-imgel" alt=""></div></div><canvas class="ink" id="e-ink"></canvas></div></div>
-  <div class="efoot"><label class="chk-l" id="e-linkwrap"><input type="checkbox" id="e-link"> Mit vorheriger Karte verknüpfen (z. B. Satz → Beweis)</label><button id="e-savenext">Speichern &amp; nächste Karte</button></div>
+  <div class="efoot"><label class="chk-l"><input type="checkbox" id="e-rev"> Auch rückwärts abfragen</label><label class="chk-l" id="e-linkwrap"><input type="checkbox" id="e-link"> Mit vorheriger Karte verknüpfen (z. B. Satz → Beweis)</label><button id="e-savenext">Speichern &amp; nächste Karte</button></div>
   <input type="file" id="e-file" accept="image/*" hidden>
 </section>
 
 <section id="v-learn" class="view learn" hidden>
-  <header class="bar"><button id="l-close" aria-label="Beenden">Beenden</button><div class="lt"><b id="l-mode"></b><span id="l-prog"></span></div><button id="l-undo">Zurück</button></header>
+  <header class="bar"><button id="l-close" aria-label="Beenden">Beenden</button><div class="lt"><b id="l-mode"></b><span id="l-prog"></span></div><button id="l-undo">Zurück</button><button id="l-more" aria-label="Karten-Menü">⋯</button></header>
   <div class="pbar"><i id="l-pfill"></i></div>
   <div class="lstage">
     <div id="l-link" class="linkbadge" hidden></div>
     <div class="card3d" id="l-card"><div class="flipper"><div class="face front" id="l-front" data-side="Vorderseite"></div><div class="face back" id="l-back" data-side="Rückseite"></div></div><div class="stamp yes" id="st-yes">Kann ich</div><div class="stamp no" id="st-no">Kann ich nicht</div></div>
+    <div class="cmp" id="l-cmp" hidden></div>
+    <div class="typew" id="l-typew" hidden><input id="l-type" placeholder="Deine Antwort … (Enter = umdrehen)" autocomplete="off" autocapitalize="off"></div>
     <p class="hint" id="l-hint"></p>
   </div>
   <div class="lfoot" id="l-foot"></div>
@@ -385,6 +472,97 @@ const cardsOf=id=>S.cards.filter(c=>c.deckId===id).sort((a,b)=>a.order-b.order||
 function unitsOf(cards){const units=[],gi=new Map();for(const c of cards){if(c.linkGroup){if(gi.has(c.linkGroup)){units[gi.get(c.linkGroup)].push(c);continue}gi.set(c.linkGroup,units.length)}units.push([c])}return units}
 function newDeck(name){return{id:uid(),name,created:Date.now(),newPerDay:20,newLog:{d:'',n:0}}}
 function newCard(deckId,order,front,back){return{id:uid(),deckId,order,created:Date.now(),title:'',colors:[],front:front||{text:'',img:null,ink:[]},back:back||{text:'',img:null,ink:[]},linkGroup:null,known:null,srs:null}}
+/* ---------- Lernoptionen, Lern-Einheiten ---------- */
+const DOPT={newPerDay:20,revPerDay:200,retention:.9,steps:[1,10],relearn:[10],newOrder:'order',leechAt:8,leechAction:'tag'};
+const opt=d=>{const o={...DOPT};if(d)for(const k in DOPT)if(d[k]!=null)o[k]=d[k];return o};
+const deckOf=c=>S.decks.find(x=>x.id===c.deckId);
+const S_=it=>it.r?it.c.srsR:it.c.srs;
+const setS=(it,v)=>{if(it.r)it.c.srsR=v;else it.c.srs=v};
+const K_=it=>it.r?it.c.knownR:it.c.known;
+const ikey=it=>it.c.id+(it.r?':r':'');
+const SC_=it=>it.r?it.c.scoreR:it.c.score;
+const uScore=u=>Math.min(...u.map(it=>SC_(it)||0));
+const active=c=>!c.susp&&c.buried!==todayKey()&&S.cards.includes(c);
+/* Karten-Einheiten (Verknüpfungen) -> Lern-Einheiten aus {c, r}; r = rückwärts. Pausierte/zurückgestellte fallen raus. */
+function itemUnits(units){const out=[];for(const u of units){const a=u.filter(active);if(!a.length)continue;out.push(a.map(c=>({c,r:false})));const rv=a.filter(c=>c.reverse);if(rv.length)out.push(rv.map(c=>({c,r:true})))}return out}
+
+/* ---------- FSRS-5 (Anki-Algorithmus) ---------- */
+const FW=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const F_DECAY=-0.5,F_FACTOR=19/81,MIN=6e4;
+const clampD=d=>Math.min(10,Math.max(1,d));
+const fR=(t,s)=>Math.pow(1+F_FACTOR*t/Math.max(.01,s),F_DECAY);
+const fIvl=(s,ret)=>s/F_FACTOR*(Math.pow(ret,1/F_DECAY)-1);
+const fD0=G=>clampD(FW[4]-Math.exp(FW[5]*(G-1))+1);
+const fNextD=(d,G)=>{const d1=d+(-FW[6]*(G-3))*(10-d)/9;return clampD(FW[7]*fD0(4)+(1-FW[7])*d1)};
+const fRecall=(d,s,r,G)=>s*(1+Math.exp(FW[8])*(11-d)*Math.pow(s,-FW[9])*(Math.exp(FW[10]*(1-r))-1)*(G===2?FW[15]:1)*(G===4?FW[16]:1));
+const fForget=(d,s,r)=>Math.min(s,FW[11]*Math.pow(d,-FW[12])*(Math.pow(s+1,FW[13])-1)*Math.exp(FW[14]*(1-r)));
+const fShort=(s,G)=>Math.max(.01,s*Math.exp(FW[17]*(G-3+FW[18])));
+function fuzz(iv){if(iv<3)return iv;const r=Math.max(1,Math.round(iv*.05));return iv+Math.round((Math.random()*2-1)*r)}
+/* g: 0 Nochmal, 1 Schwer, 2 Gut, 3 Einfach. Gibt den neuen Zustand zurück (state: learn | relearn | review). */
+function fsrsNext(s,g,o,now=Date.now(),fz=false){
+  const G=g+1,steps=o.steps||[],rel=o.relearn||[];
+  const ivd=st=>Math.min(36500,Math.max(1,Math.round(fIvl(st,o.retention))));
+  const grad=(n,days)=>{days=fz?fuzz(days):days;n.state='review';n.step=0;n.ivl=days;n.due=startOfDay(now)+days*DAY;delete n.mins;return n};
+  const inMin=(n,state,step,min)=>{n.state=state;n.step=step;n.ivl=0;n.mins=min;n.due=now+min*MIN;return n};
+  const hardMin=(st,i)=>i===0&&st.length>1?(st[0]+st[1])/2:i===0?st[0]*1.5:st[i];
+  if(!s){const n={s:FW[G-1],d:fD0(G),reps:1,lapses:0,last:now};
+    if(G===1)return steps.length?inMin(n,'learn',0,steps[0]):grad(n,1);
+    if(G===2)return steps.length?inMin(n,'learn',0,hardMin(steps,0)):grad(n,ivd(n.s));
+    if(G===3)return steps.length>1?inMin(n,'learn',1,steps[1]):grad(n,ivd(n.s));
+    return grad(n,Math.max(ivd(n.s),ivd(FW[2])+1))}
+  const n={...s,reps:(s.reps||0)+1,last:now};const t=Math.max(0,(now-(s.last||now))/DAY);
+  const learning=s.state==='learn'||s.state==='relearn';
+  const sFor=GG=>learning||t<1?fShort(s.s,GG):GG===1?fForget(s.d,s.s,fR(t,s.s)):fRecall(s.d,s.s,fR(t,s.s),GG);
+  n.s=sFor(G);n.d=fNextD(s.d,G);
+  if(learning){const st=s.state==='learn'?steps:rel;const i=Math.min(s.step||0,Math.max(0,st.length-1));
+    if(G===1)return st.length?inMin(n,s.state,0,st[0]):grad(n,1);
+    if(G===2)return st.length?inMin(n,s.state,i,hardMin(st,i)):grad(n,ivd(n.s));
+    if(G===3)return i+1<st.length?inMin(n,s.state,i+1,st[i+1]):grad(n,ivd(n.s));
+    return grad(n,Math.max(ivd(n.s),ivd(sFor(3))+1))}
+  if(G===1){n.lapses=(s.lapses||0)+1;return rel.length?inMin(n,'relearn',0,rel[0]):grad(n,1)}
+  let h=ivd(sFor(2)),gd=ivd(sFor(3)),e=ivd(sFor(4));h=Math.min(h,gd);gd=Math.max(gd,h+1);e=Math.max(e,gd+1);
+  return grad(n,[0,0,h,gd,e][G]);
+}
+/* alte SM-2-Daten in FSRS umrechnen */
+function migSrs(s){if(!s||s.s!=null)return s;const d=clampD(5+(2.5-(s.ease||2.5))*3.3);
+  if(!s.reps)return{s:FW[0],d,reps:0,lapses:s.lapses||0,state:'learn',step:0,due:s.due||Date.now(),last:s.due||Date.now()};
+  const iv=Math.max(1,s.interval||1);return{s:iv,d,reps:s.reps,lapses:s.lapses||0,state:'review',step:0,ivl:iv,due:s.due||Date.now(),last:(s.due||Date.now())-iv*DAY}}
+function fmtNext(n){if(n.state!=='review'){const m=n.mins||1;return m<60?Math.round(m)+' Min':m<1440?Math.round(m/60)+' Std':Math.round(m/1440)+' Tg'}const d=n.ivl;return d===1?'1 Tag':d<31?d+' Tage':d<365?Math.round(d/30)+' Mon.':(d/365).toFixed(1).replace('.',',')+' J.'}
+function fmtIv(it,g){return fmtNext(fsrsNext(S_(it),g,opt(deckOf(it.c))))}
+function newLeft(d){if(!d.newLog||d.newLog.d!==todayKey())d.newLog={d:todayKey(),n:0};const ex=d.newExtra&&d.newExtra.d===todayKey()?d.newExtra.n:0;return Math.max(0,opt(d).newPerDay+ex-d.newLog.n)}
+function revLeft(d){if(!d.revLog||d.revLog.d!==todayKey())d.revLog={d:todayKey(),n:0};return Math.max(0,opt(d).revPerDay-d.revLog.n)}
+
+/* ---------- Statistik-Protokoll (pro Gerät und Tag, wird mit synchronisiert) ---------- */
+const DEV=LS.get('kk-dev',null)||(()=>{const v=uid();LS.set('kk-dev',v);return v})();
+function statRec(){const id='st-'+DEV+'-'+todayKey();let m=S.meta[id];if(!m){m={id,d:todayKey(),n:0,ok:0,ms:0,neu:0,rv:0,rvOk:0,decks:{}};S.metaArr.push(m);S.meta[id]=m}return m}
+function logReview(c,g,ms,isNew,wasRev,sign=1){const m=statRec();const dd=m.decks[c.deckId]||(m.decks[c.deckId]={n:0,ok:0,ms:0,neu:0,rv:0,rvOk:0});
+  for(const x of [m,dd]){x.n+=sign;if(g>0)x.ok+=sign;x.ms+=sign*ms;if(isNew)x.neu+=sign;if(wasRev){x.rv+=sign;if(g>0)x.rvOk+=sign}}save('meta',m)}
+/* Bewertung anwenden (Smart-Modus und Claude) */
+function applyGrade(it,g,ms=0){
+  const c=it.c,d=deckOf(c)||{};const o=opt(d);const old=S_(it);const isNew=!old;const wasRev=!!old&&old.state==='review';
+  const n=fsrsNext(old,g,o,Date.now(),true);setS(it,n);
+  const kk=it.r?'knownR':'known';c[kk]=g>=2?true:g===0?false:c[kk];if(g===0)c.failed=todayKey();
+  let leech=false;
+  if(g===0&&wasRev&&o.leechAt>0&&n.lapses>=o.leechAt&&(n.lapses-o.leechAt)%Math.max(1,Math.ceil(o.leechAt/2))===0){c.leech=true;leech=true;if(o.leechAction==='suspend')c.susp=true}
+  if(d.id){if(isNew){newLeft(d);d.newLog.n++}else if(wasRev){revLeft(d);d.revLog.n++}save('decks',d)}
+  logReview(c,g,ms,isNew,wasRev);save('cards',c);
+  return{leech,undo:()=>logReview(c,g,ms,isNew,wasRev,-1)};
+}
+
+/* ---------- Lückentext, Bild verdecken, Rückwärts: was beim Lernen angezeigt wird ---------- */
+const czAnki=/\{\{c\d+::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g;
+const hasCloze=t=>/class="cl"|\{\{c\d+::/.test(t||'');
+function clozeHTML(h,rev){h=String(h||'').replace(czAnki,(m,a,hint)=>`<span class="cl"${hint?` data-h="${esc(plain(hint))}"`:''}>${a}</span>`);
+  const dd=new DOMParser().parseFromString('<div>'+h+'</div>','text/html');
+  dd.querySelectorAll('span.cl').forEach(s=>{const n=dd.createElement(rev?'b':'span');n.className=rev?'cz':'clh';if(rev)n.innerHTML=s.innerHTML;else n.textContent='['+(s.dataset.h||'…')+']';s.replaceWith(n)});
+  return dd.body.firstElementChild.innerHTML}
+function dispSides(it){const c=it.c;let f=c.front||{},b=c.back||{};const masks=f.img&&f.masks&&f.masks.length;
+  if(hasCloze(f.text)){return{front:{...f,text:clozeHTML(f.text,false)},back:{text:clozeHTML(f.text,true)+(hasText(b.text)?'<hr>'+b.text:''),img:b.img||f.img||null,ink:b.ink&&b.ink.length?b.ink:(f.ink||[])}}}
+  if(masks)return{front:f,back:{text:b.text,img:f.img,ink:f.ink||[],masks:f.masks,rev:true}};
+  return it.r?{front:b,back:f}:{front:f,back:b};
+}
+function speak(side){try{const t=plain((side&&side.text||'').replace(/\$\$?([^$]*)\$\$?/g,' $1 ')).replace(/\\[a-zA-Z]+/g,' ');if(!t)return toast('Auf dieser Seite gibt es keinen Text zum Vorlesen');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.speak(u)}catch(e){toast('Vorlesen geht in diesem Browser nicht')}}
+
 function cardTitle(c){if(c.title)return c.title;const t=plain(c.front&&c.front.text);if(t)return t.length>90?t.slice(0,90)+'…':t;return c.front&&(c.front.img||(c.front.ink&&c.front.ink.length))?'(Handschrift / Bild)':'(leer)'}
 
 /* ---------- Farben ---------- */
@@ -420,10 +598,16 @@ function faceInner(s,tags){
   s=s||{};const t=hasText(s.text)?s.text:'';const hasInk=s.ink&&s.ink.length;
   const cls=(!t&&s.img?' only-img':'')+(t&&!s.img?' only-txt':'');
   const tg=(tags||[]).map(id=>colorOf(id)).filter(Boolean).map(c=>`<i style="background:${c.hex}"></i>`).join('');
-  return `${tg?`<div class="ftags">${tg}</div>`:''}<div class="face-in${cls}">${t?`<div class="txt">${t}</div>`:''}${s.img?`<div class="imgw"><img alt="" src="${esc(s.img)}"></div>`:''}${!t&&!s.img&&!hasInk?'<div class="empty">leer</div>':''}</div><canvas class="ink"></canvas>`;
+  return `${tg?`<div class="ftags">${tg}</div>`:''}<div class="face-in${cls}">${t?`<div class="txt">${t}</div>`:''}${s.img?`<div class="imgw"><img alt="" src="${esc(s.img)}">${masksHTML(s)}</div>`:''}${!t&&!s.img&&!hasInk?'<div class="empty">leer</div>':''}</div><canvas class="ink"></canvas>`;
 }
+const masksHTML=s=>s.masks&&s.masks.length?`<div class="mk${s.rev?' rev':''}">${s.masks.map(m=>`<i style="left:${m.x*100}%;top:${m.y*100}%;width:${m.w*100}%;height:${m.h*100}%"></i>`).join('')}</div>`:'';
+/* Masken-Ebene genau über den sichtbaren Bildbereich legen (object-fit: contain) */
+function placeMasks(w){const img=w.querySelector('img'),ov=w.querySelector('.mk');if(!img||!ov)return;const nw=img.naturalWidth,nh=img.naturalHeight,bw=img.offsetWidth,bh=img.offsetHeight;if(!nw||!bw)return;
+  const sc=Math.min(bw/nw,bh/nh),cw=nw*sc,ch=nh*sc;ov.style.left=(img.offsetLeft+(bw-cw)/2)+'px';ov.style.top=(img.offsetTop+(bh-ch)/2)+'px';ov.style.width=cw+'px';ov.style.height=ch+'px'}
+const maskRO=new ResizeObserver(es=>es.forEach(e=>placeMasks(e.target)));
+function hookMasks(el){el.querySelectorAll('.imgw').forEach(w=>{if(!w.querySelector('.mk'))return;const img=w.querySelector('img');if(img.complete)placeMasks(w);img.addEventListener('load',()=>placeMasks(w));maskRO.observe(w)})}
 const inkRO=new ResizeObserver(es=>es.forEach(e=>paint(e.target)));
-function mountFace(el,s,o={}){el.innerHTML=faceInner(s,o.tags);const c=el.querySelector('canvas.ink');c._ink=(s&&s.ink)||[];if(c._ink.length){inkRO.observe(c);requestAnimationFrame(()=>paint(c))}
+function mountFace(el,s,o={}){el.innerHTML=faceInner(s,o.tags);hookMasks(el);const c=el.querySelector('canvas.ink');c._ink=(s&&s.ink)||[];if(c._ink.length){inkRO.observe(c);requestAnimationFrame(()=>paint(c))}
   const hasMath=s&&s.text&&s.text.includes('$');if(hasMath)math(el,o.fit);if(o.fit)requestAnimationFrame(()=>fitText(el))}
 function fitText(el){const t=el.querySelector('.txt');if(!t)return;t.style.fontSize='';let fs=4.6,g=0;while(t.scrollHeight>t.clientHeight+1&&fs>1.9&&g++<20){fs-=.25;t.style.fontSize=fs+'cqw'}}
 function paint(c){const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;const r=window.devicePixelRatio||1;c.width=Math.round(W*r);c.height=Math.round(H*r);const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);(c._ink||[]).forEach(s=>drawStroke(x,s,W,H))}
@@ -458,21 +642,40 @@ function progressSheet(title){const s=sheet(`<h2>${esc(title)}</h2><p id="ps-msg
 
 /* ---------- Navigation ---------- */
 let prevView='home';
-function show(v){if(v==='set')prevView=S.view;S.view=v;['home','deck','sort','edit','learn','chat','set'].forEach(n=>$('#v-'+n).hidden=n!==v);window.scrollTo(0,0)}
-function refreshView(){if(S.view==='home')renderHome();else if(S.view==='deck')renderDeck();else if(S.view==='sort'&&!drag)renderSort()}
+function show(v){if(v==='set')prevView=S.view;S.view=v;['home','deck','sort','edit','learn','chat','set','stats'].forEach(n=>$('#v-'+n).hidden=n!==v);window.scrollTo(0,0)}
+function refreshView(){if(S.view==='home')renderHome();else if(S.view==='deck')renderDeck();else if(S.view==='sort'&&!drag)renderSort();else if(S.view==='stats')renderStats()}
 
 /* ---------- Startseite ---------- */
+function deckTile(d){const cs=cardsOf(d.id);const k=cs.filter(c=>c.known===true).length;const sc=buildSmart(d,unitsOf(cs));const todo=sc.cDue+sc.cNeu+sc.cLearn;
+  return `<button class="deck" data-deck="${esc(d.id)}">${todo?`<span class="badge">${todo}</span>`:''}<b>${esc(d.name)}</b><small>${cs.length} Karten · ${k} gekonnt</small><small>Smart: ${sc.cDue+sc.cLearn} fällig · ${sc.cNeu} neu</small><div class="meter"><i style="width:${cs.length?Math.round(k/cs.length*100):0}%"></i></div></button>`}
+const folders=()=>[...new Set(S.decks.map(d=>d.folder||'').filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
 function renderHome(){
-  const el=$('#decks');
+  const el=$('#decks');let tDue=0,tNew=0;S.decks.forEach(d=>{const sc=buildSmart(d,unitsOf(cardsOf(d.id)));tDue+=sc.cDue+sc.cLearn;tNew+=sc.cNeu});
+  const st=statDays(null);const tk=todayKey();const td=st.get(tk)||{n:0,ms:0};
+  $('#h-today').innerHTML=`<div class="tnum"><div><b>${tDue}</b>fällig</div><div><b>${tNew}</b>neu</div><div><b>${td.n}</b>heute gelernt</div><div><b>${streak(st)}</b>Tage Serie</div></div>
+    <div class="row"><button class="primary" id="h-all"${tDue+tNew?'':' disabled'}>Alles lernen</button><button id="h-search">Suchen</button><button id="h-stats">Statistik</button></div>`;
+  $('#h-today').hidden=!S.decks.length;
   if(!S.decks.length){el.innerHTML='<div class="empty-state">Noch keine Stapel. Leg einen an oder importiere deine Karten aus Anki oder GoodNotes.</div>';return}
-  el.innerHTML=S.decks.slice().sort((a,b)=>a.created-b.created).map(d=>{const cs=cardsOf(d.id);const k=cs.filter(c=>c.known===true).length;const sc=buildSmart(d,true,unitsOf(cs));
-    return `<button class="deck" data-deck="${esc(d.id)}"><b>${esc(d.name)}</b><small>${cs.length} Karten · ${k} gekonnt</small><small>Smart: ${sc.due} fällig · ${sc.neu} neu</small><div class="meter"><i style="width:${cs.length?Math.round(k/cs.length*100):0}%"></i></div></button>`}).join('');
+  const sorted=S.decks.slice().sort((a,b)=>a.created-b.created);
+  let h='';const loose=sorted.filter(d=>!d.folder);if(loose.length)h+=`<div class="decks">${loose.map(deckTile).join('')}</div>`;
+  for(const f of folders()){const ds=sorted.filter(d=>d.folder===f);let due=0;ds.forEach(d=>{const sc=buildSmart(d,unitsOf(cardsOf(d.id)));due+=sc.cDue+sc.cLearn+sc.cNeu});
+    h+=`<div class="folder"><h2>${esc(f)} <small>${ds.length} Stapel · ${due} zu lernen</small></h2><button data-fl="${esc(f)}"${due?'':' disabled'}>Ordner lernen</button></div><div class="decks">${ds.map(deckTile).join('')}</div>`}
+  el.innerHTML=h;
 }
+$('#h-today').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='h-all')startSmartMulti(S.decks,'Alles fällige');if(b.id==='h-search')globalSearch();if(b.id==='h-stats')openStats(null)});
+$('#decks').addEventListener('click',e=>{const f=e.target.closest('[data-fl]');if(f){startSmartMulti(S.decks.filter(d=>d.folder===f.dataset.fl),'Ordner '+f.dataset.fl);return}});
 $('#decks').addEventListener('click',e=>{const b=e.target.closest('[data-deck]');if(!b)return;openDeck(b.dataset.deck)});
 $('#h-new').onclick=async()=>{const n=await promptText('Neuer Stapel','','Anlegen');if(!n)return;const d=newDeck(n);S.decks.push(d);await save('decks',d);openDeck(d.id)};
 
 /* ---------- Stapelansicht ---------- */
-function openDeck(id){S.deckId=id;S.listLimit=120;S.selecting=false;S.sel.clear();renderDeck();show('deck')}
+function openDeck(id){S.deckId=id;S.listLimit=120;S.selecting=false;S.sel.clear();S.q='';S.st='';$('#d-q').value='';renderDeck();show('deck')}
+/* Status einer Karte für Suche und Liste */
+function cardState(c){if(c.susp)return'susp';const s=c.srs;if(!s)return'new';if(s.state!=='review')return'learn';return s.due<startOfDay()+DAY?'due':'review'}
+const ST_FILTERS=[['','Alle'],['new','Neu'],['due','Heute fällig'],['learn','Lernphase'],['weak','Kann ich nicht'],['low','Schwach (1–4)'],['leech','Problemkarten'],['susp','Pausiert'],['rev','Rückwärts']];
+function matchSt(c,st){if(!st)return true;if(st==='weak')return c.known===false||c.knownR===false;if(st==='leech')return !!c.leech;if(st==='low')return (c.score>0&&c.score<=4)||(c.scoreR>0&&c.scoreR<=4);if(st==='rev')return !!c.reverse;if(st==='due')return !c.susp&&(cardState(c)==='due'||cardState(c)==='learn'||(c.reverse&&c.srsR&&c.srsR.due<startOfDay()+DAY));return cardState(c)===st}
+const searchText=c=>(c.title+' '+plain(c.front&&c.front.text)+' '+plain(c.back&&c.back.text)).toLowerCase();
+function matchQ(c,q){if(!q)return true;const t=searchText(c);return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>t.includes(w))}
+function dueTxt(c){const s=c.srs;if(c.susp||!s)return'';if(s.state!=='review')return'Lernphase';const d=Math.round((startOfDay(s.due)-startOfDay())/DAY);return d<=0?'heute fällig':d===1?'morgen fällig':`fällig in ${d} Tagen`}
 const GCOL=['#2b55c7','#c2410c','#7c3aed','#0f766e','#be185d','#a16207','#0369a1','#4d7c0f'];
 const gcol=g=>{let h=0;for(const ch of g)h=(h*31+ch.charCodeAt(0))|0;return GCOL[Math.abs(h)%GCOL.length]};
 const LINK_SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
@@ -485,27 +688,41 @@ $('#d-filter').onclick=e=>{const b=e.target.closest('[data-fc]');if(!b)return;co
 function renderDeck(){
   const d=deck();if(!d)return show('home');
   $('#d-title').textContent=d.name;
-  const cs=cardsOf(d.id);renderFilter(cs);
-  const units=filterUnits(unitsOf(cs));const n=units.reduce((a,u)=>a+u.length,0);const weak=units.filter(u=>u.some(c=>c.known!==true)).reduce((a,u)=>a+u.length,0);const sc=buildSmart(d,true,units);
+  let cs=cardsOf(d.id);renderFilter(cs);
+  const units=filterUnits(unitsOf(cs));const iu=itemUnits(units);const n=iu.reduce((a,u)=>a+u.length,0);const weak=iu.filter(u=>u.some(it=>K_(it)!==true)).reduce((a,u)=>a+u.length,0);const sc=buildSmart(d,units);
   const fl=curFilter().size?' (gefiltert)':'';
   $('#m1-info').textContent=`${n} Karten${fl}. Wischen: rechts = kann ich, links = kann ich nicht.`;
   $('#m2-info').textContent=`${weak} noch nicht gekonnt bzw. noch nicht sortiert${fl}.`;
-  $('#m3-info').textContent=`Heute: ${sc.due} fällig · ${sc.neu} neue Karten${fl}`;
-  $('#d-count').textContent=`(${cs.length})`;
-  const gsize={};cs.forEach(c=>{if(c.linkGroup)gsize[c.linkGroup]=(gsize[c.linkGroup]||0)+1});
+  $('#m3-info').textContent=`Heute: ${sc.cDue} fällig · ${sc.cNeu} neu${sc.cLearn?` · ${sc.cLearn} in Lernphase`:''}${fl}`;
+  $('#d-type').checked=!!LS.get('kk-type',false);
+  {const sc=[];iu.forEach(u=>u.forEach(it=>{if(SC_(it))sc.push(SC_(it))}));const un=n-sc.length,low=sc.filter(x=>x<=6).length;
+   $('#m5-info').textContent=sc.length?`Ø Einschätzung ${(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1).replace('.',',')} · ${low} schwach${un?` · ${un} noch nicht eingeschätzt`:''}`:`${n} Karten, noch keine eingeschätzt`}
+  const all=cs;const pos=new Map(all.map((c,i)=>[c.id,i+1]));
+  const stc={};ST_FILTERS.forEach(([k])=>stc[k]=k?all.filter(c=>matchSt(c,k)).length:all.length);
+  $('#d-st').innerHTML=ST_FILTERS.filter(([k])=>!k||stc[k]||S.st===k).map(([k,l])=>`<button class="chip${(S.st||'')===k?' on':''}" data-st="${k}">${l} <small>${stc[k]}</small></button>`).join('');
+  cs=all.filter(c=>matchSt(c,S.st)&&matchQ(c,S.q));const filt=!!(S.st||S.q);
+  $('#d-count').textContent=filt?`(${cs.length} von ${all.length})`:`(${all.length})`;
+  const gsize={};all.forEach(c=>{if(c.linkGroup)gsize[c.linkGroup]=(gsize[c.linkGroup]||0)+1});
   const list=$('#cardlist');const shown=cs.slice(0,S.listLimit);
-  list.innerHTML=cs.length?shown.map((c,i)=>{const g=c.linkGroup&&gsize[c.linkGroup]>1?c.linkGroup:null;
+  list.innerHTML=cs.length?shown.map((c,i)=>{const g=c.linkGroup&&gsize[c.linkGroup]>1?c.linkGroup:null;const dt=dueTxt(c);
+    const tags=(c.score?`<span class="tagx" style="color:hsl(${(c.score-1)*13} 65% 36%)">${c.score}/10</span>`:'')+(c.susp?'<span class="tagx p">Pausiert</span>':'')+(c.leech?'<span class="tagx w">Problemkarte</span>':'')+(c.reverse?'<span class="tagx">⇄ rückwärts</span>':'')+(hasCloze(c.front&&c.front.text)?'<span class="tagx">Lückentext</span>':'')+(c.front&&c.front.masks&&c.front.masks.length?'<span class="tagx">Bild verdeckt</span>':'')+(dt?`<span>${dt}</span>`:'');
     return `<li class="crow${S.sel.has(c.id)?' sel':''}" data-id="${esc(c.id)}" style="${g?`border-left-color:${gcol(g)}`:''}">
       ${S.selecting?'<span class="chk"></span>':''}
-      <span class="num">${i+1}<span class="dot ${c.known===true?'k':c.known===false?'n':''}" title="${c.known===true?'kann ich':c.known===false?'kann ich nicht':'unsortiert'}"></span>${g?`<span class="lk" style="color:${gcol(g)}" title="verknüpft">${LINK_SVG}</span>`:''}</span>
-      <div class="info"><div class="ttl">${dots(c)}<span class="mtxt">${esc(cardTitle(c))}</span></div><div class="minis"><div class="face mini" data-f="front"></div><div class="face mini" data-f="back"></div></div></div>
-      ${S.selecting?'':`<span class="ctl"><button data-mv="-1" aria-label="nach oben">▲</button><button data-mv="1" aria-label="nach unten">▼</button></span>`}</li>`}).join(''):'<div class="empty-state">Noch keine Karten. Tippe auf „+ Karte“.</div>';
-  list.querySelectorAll('.crow').forEach(li=>{const c=S.cards.find(x=>x.id===li.dataset.id);mountFace(li.querySelector('[data-f=front]'),c.front);mountFace(li.querySelector('[data-f=back]'),c.back);if(cardTitle(c).includes('$'))math(li.querySelector('.ttl'))});
+      <span class="num">${pos.get(c.id)}<span class="dot ${c.known===true?'k':c.known===false?'n':''}" title="${c.known===true?'kann ich':c.known===false?'kann ich nicht':'unsortiert'}"></span>${g?`<span class="lk" style="color:${gcol(g)}" title="verknüpft">${LINK_SVG}</span>`:''}</span>
+      <div class="info"><div class="ttl">${dots(c)}<span class="mtxt">${esc(cardTitle(c))}</span></div>${tags?`<div class="st">${tags}</div>`:''}<div class="minis"><div class="face mini" data-f="front"></div><div class="face mini" data-f="back"></div></div></div>
+      ${S.selecting||filt?'':`<span class="ctl"><button data-mv="-1" aria-label="nach oben">▲</button><button data-mv="1" aria-label="nach unten">▼</button></span>`}</li>`}).join(''):`<div class="empty-state">${filt?'Keine Karten gefunden.':'Noch keine Karten. Tippe auf „+ Karte“.'}</div>`;
+  list.querySelectorAll('.crow').forEach(li=>{const c=S.cards.find(x=>x.id===li.dataset.id);const ds=dispSides({c,r:false});mountFace(li.querySelector('[data-f=front]'),ds.front);mountFace(li.querySelector('[data-f=back]'),ds.back);if(cardTitle(c).includes('$'))math(li.querySelector('.ttl'))});
   $('#d-more').hidden=cs.length<=S.listLimit;
   $('#selbar').hidden=!S.selecting;$('#sel-n').textContent=`${S.sel.size} ausgewählt`;
   $('#d-select').textContent=S.selecting?'Fertig':'Auswählen';
 }
 $('#d-more').onclick=()=>{S.listLimit+=200;renderDeck()};
+let qT;$('#d-q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{S.q=e.target.value.trim();S.listLimit=120;renderDeck()},200)});
+$('#d-st').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;S.st=b.dataset.st;S.listLimit=120;renderDeck()};
+$('#d-type').onchange=e=>LS.set('kk-type',e.target.checked);
+$('#d-stats').onclick=()=>openStats(S.deckId);
+$('#d-opts').onclick=()=>optionsSheet(deck());
+$('#d-extra').onclick=()=>extraSheet(deck());
 $('#d-back').onclick=()=>{renderHome();show('home')};
 $$('.seg[data-seg] button').forEach(b=>b.onclick=()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
 const segVal=n=>$(`.seg[data-seg="${n}"] .on`).dataset.v;
@@ -529,7 +746,7 @@ function colorSheet(sel,after){
 $('#selbar').addEventListener('click',async e=>{
   const b=e.target.closest('[data-sel]');if(!b)return;const act=b.dataset.sel;
   if(act==='done'){S.selecting=false;S.sel.clear();return renderDeck()}
-  if(act==='all'){const cs=cardsOf(S.deckId);if(S.sel.size===cs.length)S.sel.clear();else cs.forEach(c=>S.sel.add(c.id));return renderDeck()}
+  if(act==='all'){const cs=cardsOf(S.deckId).filter(c=>matchSt(c,S.st)&&matchQ(c,S.q));if(S.sel.size===cs.length)S.sel.clear();else cs.forEach(c=>S.sel.add(c.id));return renderDeck()}
   const sel=cardsOf(S.deckId).filter(c=>S.sel.has(c.id));
   if(!sel.length)return toast('Erst Karten antippen');
   if(act==='color')return colorSheet(sel,renderDeck);
@@ -537,7 +754,10 @@ $('#selbar').addEventListener('click',async e=>{
   if(act==='link'){if(sel.length<2&&!sel[0].linkGroup)return toast('Mindestens zwei Karten auswählen');
     const old=new Set(sel.map(c=>c.linkGroup).filter(Boolean));const g=uid();const ch=S.cards.filter(c=>S.sel.has(c.id)||(c.linkGroup&&old.has(c.linkGroup)));ch.forEach(c=>c.linkGroup=g);await save('cards',ch);toast(`${ch.length} Karten verknüpft – sie kommen beim Lernen immer direkt nacheinander`)}
   if(act==='unlink'){sel.forEach(c=>c.linkGroup=null);const more=cleanGroups(S.deckId);await save('cards',[...sel,...more]);toast('Verknüpfung gelöst')}
-  if(act==='reset'){sel.forEach(c=>{c.known=null;c.srs=null});await save('cards',sel);toast('Lernstand zurückgesetzt')}
+  if(act==='reset'){sel.forEach(c=>{c.known=null;c.srs=null;c.knownR=null;c.srsR=null;c.leech=false});await save('cards',sel);toast('Lernstand zurückgesetzt – die Karten sind wieder neu')}
+  if(act==='susp'){const on=!sel.every(c=>c.susp);sel.forEach(c=>c.susp=on);await save('cards',sel);toast(on?`${sel.length} Karten pausiert – sie kommen beim Lernen nicht mehr dran`:'Pausierung aufgehoben')}
+  if(act==='rev'){const on=!sel.every(c=>c.reverse);sel.forEach(c=>c.reverse=on);await save('cards',sel);toast(on?'Diese Karten werden jetzt auch rückwärts abgefragt (Rückseite → Vorderseite)':'Rückwärts-Abfrage aus')}
+  if(act==='move'){const others=S.decks.filter(x=>x.id!==S.deckId);if(!others.length)return toast('Leg zuerst einen zweiten Stapel an');const t=await pickDeck('Verschieben nach …',others);if(!t)return;let o=nextOrder(t);sel.forEach(c=>{c.deckId=t.id;c.order=o++;c.linkGroup=c.linkGroup});await save('cards',sel);await save('cards',cleanGroups(S.deckId));toast(`${sel.length} Karten nach „${t.name}“ verschoben`)}
   if(act==='del'){if(!await ask(`${sel.length} Karten löschen?`,'Das kann nicht rückgängig gemacht werden.','Löschen',true))return;const ids=sel.map(c=>c.id);S.cards=S.cards.filter(c=>!S.sel.has(c.id));await remove('cards',ids);const more=cleanGroups(S.deckId);await save('cards',more)}
   S.sel.clear();renderDeck();
 });
@@ -546,15 +766,21 @@ $('#d-menu').onclick=()=>{
   const s=sheet(`<h2>${esc(d.name)}</h2><div class="list">
     <button data-m="rename">Umbenennen</button>
     <button data-m="import">Karten in diesen Stapel importieren</button>
-    <button data-m="newper">Neue Karten pro Tag (Smart): ${d.newPerDay}</button>
+    <button data-m="opts">Lernoptionen (neue Karten pro Tag, Ziel, Lernschritte …)</button>
+    <button data-m="stats">Statistik</button>
+    <button data-m="folder">In Ordner einsortieren${d.folder?` (jetzt: ${esc(d.folder)})`:''}</button>
     <button data-m="reset">Gesamten Lernstand zurücksetzen</button>
     <button data-m="export">Stapel als Backup-Datei speichern</button>
+    <button data-m="csv">Als Textdatei exportieren (für Anki, Excel …)</button>
     <button data-m="del" class="danger">Stapel löschen</button></div><div class="row"><button data-m="x">Schließen</button></div>`);
   s.onclick=async e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;closeSheet();
     if(m==='rename'){const n=await promptText('Stapel umbenennen',d.name,'Speichern');if(n){d.name=n;await save('decks',d);renderDeck()}}
     if(m==='import')openImport(d.id);
-    if(m==='newper'){const n=await promptText('Neue Karten pro Tag im Smart-Modus',String(d.newPerDay),'Speichern','number');const v=parseInt(n,10);if(v>=0){d.newPerDay=v;await save('decks',d);renderDeck()}}
-    if(m==='reset'){if(await ask('Lernstand zurücksetzen?','Alle „kann ich“-Markierungen und Smart-Intervalle dieses Stapels werden gelöscht.','Zurücksetzen',true)){const cs=cardsOf(d.id);cs.forEach(c=>{c.known=null;c.srs=null});d.newLog={d:'',n:0};await save('cards',cs);await save('decks',d);renderDeck()}}
+    if(m==='opts')optionsSheet(d);
+    if(m==='stats')openStats(d.id);
+    if(m==='folder')folderSheet(d);
+    if(m==='csv')exportCSV(d);
+    if(m==='reset'){if(await ask('Lernstand zurücksetzen?','Alle „kann ich“-Markierungen und Smart-Intervalle dieses Stapels werden gelöscht.','Zurücksetzen',true)){const cs=cardsOf(d.id);cs.forEach(c=>{c.known=null;c.srs=null;c.knownR=null;c.srsR=null;c.leech=false});d.newLog={d:'',n:0};d.revLog={d:'',n:0};await save('cards',cs);await save('decks',d);renderDeck()}}
     if(m==='export')exportBackup([d]);
     if(m==='del'){if(await ask(`„${d.name}“ löschen?`,`Alle ${cardsOf(d.id).length} Karten werden gelöscht.`,'Löschen',true)){const ids=cardsOf(d.id).map(c=>c.id);S.cards=S.cards.filter(c=>c.deckId!==d.id);S.decks=S.decks.filter(x=>x.id!==d.id);await remove('cards',ids);await remove('decks',[d.id]);renderHome();show('home')}}
   };
@@ -585,11 +811,13 @@ $('#slist').addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)r
 async function dragEnd(e){if(!drag||e.pointerId!==drag.id)return;cancelAnimationFrame(drag.raf);const{idx,to}=drag;drag=null;
   const cs=cardsOf(S.deckId);if(to!==idx){const[c]=cs.splice(idx,1);cs.splice(to,0,c);await save('cards',renumber(cs))}renderSort()}
 $('#slist').addEventListener('pointerup',dragEnd);$('#slist').addEventListener('pointercancel',dragEnd);
-$('#s-menu').onclick=()=>{const s=sheet(`<h2>Automatisch sortieren</h2><div class="list"><button data-o="created">Wie angelegt (Erstellungsdatum)</button><button data-o="title">Nach Titel A–Z</button><button data-o="color">Nach Farbe</button><button data-o="rev">Reihenfolge umkehren</button></div><div class="row"><button data-o="x">Abbrechen</button></div>`);
+$('#s-menu').onclick=()=>{const s=sheet(`<h2>Automatisch sortieren</h2><div class="list"><button data-o="created">Wie angelegt (Erstellungsdatum)</button><button data-o="title">Nach Titel A–Z</button><button data-o="color">Nach Farbe</button><button data-o="score">Nach Einschätzung (schwächste zuerst)</button><button data-o="lapses">Oft vergessene zuerst</button><button data-o="due">Fällige zuerst (nach Smart-Plan)</button><button data-o="rev">Reihenfolge umkehren</button></div><div class="row"><button data-o="x">Abbrechen</button></div>`);
   s.onclick=async e=>{const b=e.target.closest('[data-o]');if(!b)return;const o=b.dataset.o;closeSheet();if(o==='x')return;let cs=cardsOf(S.deckId);
     if(o==='created')cs.sort((a,b)=>a.created-b.created||a.order-b.order);if(o==='title')cs.sort((a,b)=>cardTitle(a).localeCompare(cardTitle(b),'de',{numeric:true}));if(o==='rev')cs.reverse();
     if(o==='color'){const ix=id=>{const i=DEF_COLORS.findIndex(c=>c.id===id);return i<0?99:i};cs.sort((a,b)=>Math.min(99,...(a.colors||[]).map(ix))-Math.min(99,...(b.colors||[]).map(ix))||a.order-b.order)}
-    await save('cards',renumber(cs));renderSort()}};
+    if(o==='score'||o==='lapses'||o==='due'){const key=u=>o==='score'?Math.min(...u.map(c=>c.score||0)):o==='lapses'?-Math.max(...u.map(c=>(c.srs||{}).lapses||0)):Math.min(...u.map(c=>c.srs?c.srs.due:Infinity));
+      cs=unitsOf(cs).map((u,i)=>({u,i,k:key(u)})).sort((a,b)=>a.k-b.k||a.i-b.i).flatMap(x=>x.u)}
+    await save('cards',renumber(cs));renderSort();toast('Sortiert – verknüpfte Karten bleiben zusammen')}};
 
 /* ---------- Editor ---------- */
 const PEN_COLS=['#141821','#1f4fd8','#d92d20','#15803d','#7c3aed','#ea580c'];
@@ -598,12 +826,12 @@ const PEN_W=[.0022,.0042,.0075];
 const ED={tool:'pen',color:PEN_COLS[0],hl:HL_COLS[0],width:PEN_W[1],pencilOnly:false};
 let ed=null;
 const eInk=$('#e-ink'),eTxt=$('#e-txt'),eFace=$('#e-face');
-const cpSide=s=>{const o={text:s.text||'',img:s.img||null,ink:(s.ink||[]).map(k=>({...k,p:k.p.slice()}))};if(s.orig)o.orig=s.orig;return o};
-function openEditor(deckId,cardId){
+const cpSide=s=>{const o={text:s.text||'',img:s.img||null,ink:(s.ink||[]).map(k=>({...k,p:k.p.slice()}))};if(s.orig)o.orig=s.orig;if(s.masks&&s.masks.length)o.masks=s.masks.map(m=>({...m}));return o};
+function openEditor(deckId,cardId,ret){
   const c=cardId?S.cards.find(x=>x.id===cardId):newCard(deckId,0);
-  ed={deckId,card:c,isNew:!cardId,side:'front',sides:{front:cpSide(c.front),back:cpSide(c.back)},undo:{front:[],back:[]},cur:null,colors:[...(c.colors||[])]};
+  ed={deckId,ret,card:c,isNew:!cardId,side:'front',sides:{front:cpSide(c.front),back:cpSide(c.back)},undo:{front:[],back:[]},cur:null,colors:[...(c.colors||[])]};
   if(ed.isNew){const f=curFilter();if(f.size)ed.colors=[...f]}
-  $('#e-title').value=c.title||'';
+  $('#e-title').value=c.title||'';$('#e-rev').checked=!!c.reverse;
   $('#e-linkwrap').hidden=!ed.isNew||!cardsOf(deckId).length;$('#e-link').checked=false;
   $('#e-savenext').textContent=ed.isNew?'Speichern & nächste Karte':'Speichern & neue Karte';
   $$('#e-side button').forEach(b=>b.classList.toggle('on',b.dataset.v==='front'));
@@ -617,6 +845,8 @@ function edTools(){
   $('#e-fmt').hidden=ED.tool!=='text';
   const cols=ED.tool==='marker'?HL_COLS:PEN_COLS;const cur=ED.tool==='marker'?ED.hl:ED.color;
   $('#e-colors').hidden=!(ED.tool==='pen'||ED.tool==='marker');
+  if(ED.tool==='mask'&&ed&&ed.sides[ed.side].img)toast('Rechteck über das Bild ziehen = Stelle verdecken · Rechteck antippen = wieder löschen',4000);
+  if(ED.tool==='mask'&&ed&&!ed.sides[ed.side].img)toast('Verdecken: Füge zuerst ein Bild ein (z. B. ein Diagramm) und zieh dann Rechtecke über die Stellen, die abgefragt werden sollen.',5000);
   $('#e-widths').hidden=ED.tool!=='pen';
   $('#e-colors').innerHTML=cols.map(c=>`<button class="sw${c===cur?' on':''}" data-col="${c}" style="background:${c}" aria-label="Farbe"></button>`).join('');
   $('#e-widths').innerHTML=PEN_W.map((w,i)=>`<button class="wd${w===ED.width?' on':''}" data-w="${i}" aria-label="Strichstärke"><i style="width:${4+i*4}px;height:${4+i*4}px"></i></button>`).join('');
@@ -629,8 +859,17 @@ function edRender(){
   const s=ed.sides[ed.side];
   eTxt.innerHTML=s.text||'';
   if(s.img){$('#e-imgw').hidden=false;$('#e-imgel').src=s.img}else{$('#e-imgw').hidden=true;$('#e-imgel').removeAttribute('src')}
-  $('#e-imgdel').hidden=!s.img;$('#e-orig').hidden=!s.orig;edLayout();edPaint();
+  $('#e-imgdel').hidden=!s.img;$('#e-orig').hidden=!s.orig;edLayout();edPaint();edMasks();
 }
+/* Masken im Editor */
+function edMasks(){const w=$('#e-imgw');let ov=w.querySelector('.mk');const s=ed.sides[ed.side];
+  if(!s.img||!(s.masks&&s.masks.length)&&!ed.mdraw){if(ov)ov.remove();return}
+  if(!ov){ov=document.createElement('div');ov.className='mk';w.appendChild(ov)}
+  ov.innerHTML=(s.masks||[]).map(m=>`<i style="left:${m.x*100}%;top:${m.y*100}%;width:${m.w*100}%;height:${m.h*100}%"></i>`).join('')+(ed.mdraw?`<i class="new" style="left:${ed.mdraw.x*100}%;top:${ed.mdraw.y*100}%;width:${ed.mdraw.w*100}%;height:${ed.mdraw.h*100}%"></i>`:'');
+  placeMasks(w)}
+$('#e-imgel').addEventListener('load',()=>{if(ed)edMasks()});
+new ResizeObserver(()=>{if(ed&&S.view==='edit')placeMasks($('#e-imgw'))}).observe($('#e-imgw'));
+function imgPt(ev){const img=$('#e-imgel');const b=img.getBoundingClientRect();const nw=img.naturalWidth||1,nh=img.naturalHeight||1;const sc=Math.min(b.width/nw,b.height/nh);const cw=nw*sc,ch=nh*sc;const l=b.left+(b.width-cw)/2,t=b.top+(b.height-ch)/2;return[(ev.clientX-l)/cw,(ev.clientY-t)/ch]}
 function edLayout(){const s=ed.sides[ed.side];const t=hasText(eTxt.innerHTML);const fi=$('#e-in');fi.classList.toggle('only-img',!t&&!!s.img);fi.classList.toggle('only-txt',t&&!s.img)}
 function edStore(){const s=ed.sides[ed.side];s.text=hasText(eTxt.innerHTML)||eTxt.querySelector('img')?eTxt.innerHTML:''}
 let ectx=null;
@@ -643,11 +882,16 @@ $('#e-toolsel').onclick=e=>{const b=e.target.closest('[data-tool]');if(!b)return
 $('#e-colors').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;if(ED.tool==='marker')ED.hl=b.dataset.col;else ED.color=b.dataset.col;edTools()};
 $('#e-widths').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;ED.width=PEN_W[+b.dataset.w];edTools()};
 $('#e-fmt').addEventListener('pointerdown',e=>e.preventDefault());
-$('#e-fmt').onclick=e=>{const b=e.target.closest('[data-cmd]');if(!b)return;eTxt.focus();document.execCommand(b.dataset.cmd)};
+$('#e-fmt').onclick=e=>{const b=e.target.closest('[data-cmd]');if(!b)return;eTxt.focus();
+  if(b.dataset.cmd==='cloze'){const sel=getSelection();const n=sel.anchorNode;const inCl=n&&(n.nodeType===1?n:n.parentElement).closest('.cl');
+    if(inCl&&eTxt.contains(inCl)){inCl.replaceWith(...inCl.childNodes);return}
+    if(!sel.rangeCount||sel.isCollapsed)return toast('Markiere zuerst den Text, der zur Lücke werden soll. Nochmal antippen (Cursor in der Lücke) entfernt sie.',4500);
+    const r=sel.getRangeAt(0);if(!eTxt.contains(r.commonAncestorContainer))return;const sp=document.createElement('span');sp.className='cl';try{sp.appendChild(r.extractContents());r.insertNode(sp);sel.removeAllRanges()}catch(_){}edLayout();return}
+  document.execCommand(b.dataset.cmd)};
 $('#e-pencil').onclick=()=>{ED.pencilOnly=!ED.pencilOnly;edTools();toast(ED.pencilOnly?'Nur der Apple Pencil zeichnet – Hand darf aufliegen':'Finger zeichnet auch')};
 $('#e-img').onclick=()=>$('#e-file').click();
 $('#e-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{edStore();ed.sides[ed.side].img=await imageToDataURL(f,1800);edRender()}catch(err){toast(err.message)}};
-$('#e-imgdel').onclick=()=>{edStore();ed.sides[ed.side].img=null;edRender()};
+$('#e-imgdel').onclick=()=>{edStore();ed.sides[ed.side].img=null;delete ed.sides[ed.side].masks;edRender()};
 $('#e-ai').onclick=async()=>{
   edStore();const s=ed.sides[ed.side];
   if(!s.img&&!(s.ink&&s.ink.length))return toast('Auf dieser Seite gibt es keine Handschrift und kein Bild. Füge ein Foto ein oder schreibe mit dem Stift.');
@@ -667,13 +911,16 @@ eInk.addEventListener('pointerdown',e=>{
   if(e.pointerType==='pen'&&!penSeen){penSeen=true;if(!ED.pencilOnly){ED.pencilOnly=true;edTools();toast('Apple Pencil erkannt – jetzt zeichnet nur der Stift')}}
   if(ED.pencilOnly&&e.pointerType==='touch')return;
   e.preventDefault();try{eInk.setPointerCapture(e.pointerId)}catch(_){}
-  rect=eInk.getBoundingClientRect();if(!ectx)edPaint();pushUndo();
+  rect=eInk.getBoundingClientRect();if(!ectx)edPaint();
+  if(ED.tool==='mask'){if(!ed.sides[ed.side].img)return toast('Erst ein Bild einfügen');const [x,y]=imgPt(e);ed.mstart={x,y,pid:e.pointerId};ed.mdraw={x,y,w:0,h:0};edMasks();return}
+  pushUndo();
   if(ED.tool==='eraser'){ed.erasing=e.pointerId;erase(e);return}
   const hl=ED.tool==='marker';ed.cur={c:hl?ED.hl:ED.color,w:hl?.024:ED.width,hl,p:[],pid:e.pointerId};
   if(hl)snap=ectx.getImageData(0,0,eInk.width,eInk.height);
   addPt(e);
 });
 eInk.addEventListener('pointermove',e=>{
+  if(ed&&ed.mstart&&ed.mstart.pid===e.pointerId){e.preventDefault();const [x,y]=imgPt(e);const a=ed.mstart;const cl=v=>Math.max(0,Math.min(1,v));const x0=cl(Math.min(a.x,x)),y0=cl(Math.min(a.y,y)),x1=cl(Math.max(a.x,x)),y1=cl(Math.max(a.y,y));ed.mdraw={x:x0,y:y0,w:x1-x0,h:y1-y0};edMasks();return}
   if(ed&&ed.erasing===e.pointerId){erase(e);return}
   if(!ed||!ed.cur||ed.cur.pid!==e.pointerId)return;e.preventDefault();
   const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];(evs.length?evs:[e]).forEach(addPt);
@@ -688,6 +935,10 @@ function addPt(ev){
   ectx.lineWidth=c.w*W*(.35+.9*(p[i-1]+p[i+2])/2);ectx.beginPath();ectx.moveTo(p[i-3]*W,p[i-2]*H);ectx.lineTo(p[i]*W,p[i+1]*H);ectx.stroke();ectx.restore();
 }
 function endStroke(e){
+  if(ed&&ed.mstart&&ed.mstart.pid===e.pointerId){const m=ed.mdraw,a=ed.mstart;ed.mstart=null;ed.mdraw=null;const s=ed.sides[ed.side];s.masks=s.masks||[];
+    if(m&&m.w>.02&&m.h>.02)s.masks.push({x:+m.x.toFixed(4),y:+m.y.toFixed(4),w:+m.w.toFixed(4),h:+m.h.toFixed(4)});
+    else{const i=s.masks.findIndex(k=>a.x>=k.x&&a.x<=k.x+k.w&&a.y>=k.y&&a.y<=k.y+k.h);if(i>=0)s.masks.splice(i,1)}
+    if(!s.masks.length)delete s.masks;edMasks();return}
   if(ed&&ed.erasing===e.pointerId){ed.erasing=null;return}
   if(!ed||!ed.cur||ed.cur.pid!==e.pointerId)return;const c=ed.cur;ed.cur=null;delete c.pid;
   if(c.p.length)ed.sides[ed.side].ink.push(c);snap=null;edPaint();
@@ -697,8 +948,9 @@ function erase(ev){const [x,y]=pt(ev);const W=rect.width,H=rect.height,R=14;cons
   const keep=ink.filter(s=>{for(let i=0;i<s.p.length;i+=3){const dx=(s.p[i]-x)*W,dy=(s.p[i+1]-y)*H;if(dx*dx+dy*dy<R*R+(s.w*W/2)**2)return false}return true});
   if(keep.length!==ink.length){ed.sides[ed.side].ink=keep;edPaint()}}
 async function edSave(next){
-  edStore();const c=ed.card;const cl=s=>{const o={text:sanitize(s.text),img:s.img||null,ink:s.ink};if(s.orig)o.orig=s.orig;return o};
-  c.front=cl(ed.sides.front);c.back=cl(ed.sides.back);c.updated=Date.now();c.title=$('#e-title').value.trim();c.colors=ed.colors.slice();
+  edStore();const c=ed.card;const cl=s=>{const o={text:sanitize(s.text),img:s.img||null,ink:s.ink};if(s.orig)o.orig=s.orig;if(s.img&&s.masks&&s.masks.length)o.masks=s.masks;return o};
+  c.front=cl(ed.sides.front);c.back=cl(ed.sides.back);c.updated=Date.now();c.title=$('#e-title').value.trim();c.colors=ed.colors.slice();c.reverse=$('#e-rev').checked;
+  const pf=plain(c.front.text);if(pf&&cardsOf(ed.deckId).some(x=>x!==c&&plain(x.front&&x.front.text)===pf))toast('Hinweis: Eine Karte mit derselben Vorderseite gibt es in diesem Stapel schon.',4000);
   const empty=s=>!hasText(s.text)&&!s.img&&!s.ink.length;
   if(ed.isNew){
     if(empty(c.front)&&empty(c.back)){if(next)return toast('Die Karte ist noch leer');renderDeck();return show('deck')}
@@ -707,11 +959,12 @@ async function edSave(next){
     S.cards.push(c);
   }
   await save('cards',c);
+  if(ed.ret==='learn'&&!next){show('learn');lShow();return}
   if(next){toast('Gespeichert');openEditor(ed.deckId,null)}else{renderDeck();show('deck')}
 }
 $('#e-save').onclick=()=>edSave(false);
 $('#e-savenext').onclick=()=>edSave(true);
-$('#e-cancel').onclick=()=>{renderDeck();show('deck')};
+$('#e-cancel').onclick=()=>{if(ed&&ed.ret==='learn'){show('learn');lShow();return}renderDeck();show('deck')};
 
 /* ---------- Bilder ---------- */
 function blobToImg(blob){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob);const i=new Image();i.onload=()=>{res(i);setTimeout(()=>URL.revokeObjectURL(u),1000)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Bild konnte nicht gelesen werden'))};i.src=u})}
@@ -779,50 +1032,91 @@ let L=null;
 const lCard=$('#l-card');
 document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startLearn(b.dataset.start));
 function startLearn(kind){
-  const d=deck();let units=filterUnits(unitsOf(cardsOf(d.id)));
+  const d=deck();const units=filterUnits(unitsOf(cardsOf(d.id)));
   if(kind==='smart')return startSmart(d,units);
-  const total=units.length;
-  if(kind==='weak')units=units.filter(u=>u.some(c=>c.known!==true));
-  if(!units.length)return toast(kind==='weak'&&total?'Du kannst schon alle diese Karten!':'Keine Karten'+(curFilter().size?' mit dieser Farbe':' im Stapel'));
+  if(kind==='score')return startScore(units);
+  let iu=itemUnits(units);const total=iu.length;
+  if(kind==='weak')iu=iu.filter(u=>u.some(it=>K_(it)!==true));
+  if(!iu.length)return toast(kind==='weak'&&total?'Du kannst schon alle diese Karten!':'Keine Karten'+(curFilter().size?' mit dieser Farbe':' im Stapel'));
   const shuffle=segVal(kind==='all'?'m1':'m2')==='shuffle';
-  L={kind,shuffle,all:units,units:shuffle?shuffled(units):units,ui:0,ci:0,hist:[],wrong:new Set(),yes:0,no:0,flipped:false,label:(kind==='all'?'Alle Karten':'Nur nicht gekonnte')+(shuffle?' · Shuffle':' · Reihenfolge')+filterLabel()};
-  $('#l-done').hidden=true;show('learn');lShow();
+  startList(iu,kind,(kind==='all'?'Alle Karten':'Nur nicht gekonnte')+(shuffle?' · Shuffle':' · Reihenfolge')+filterLabel(),shuffle);
 }
-function lCur(){if(L.kind==='smart'){const it=L.q[L.qi];return it?{unit:it.unit,card:it.unit[L.ci],it}:null}const u=L.units[L.ui];return u?{unit:u,card:u[L.ci]}:null}
+/* ---------- Schwächste zuerst (Einschätzung 1–10, sortiert sich selbst) ---------- */
+function startScore(units){
+  let iu=itemUnits(units);const onlyWeak=segVal('m5')==='weak';if(onlyWeak)iu=iu.filter(u=>uScore(u)<=6);
+  if(!iu.length)return toast(onlyWeak?'Keine schwachen Karten – alles mindestens 7 von 10!':'Keine Karten'+(curFilter().size?' mit dieser Farbe':' im Stapel'));
+  const at=u=>Math.min(...u.map(it=>(it.r?it.c.scoreAtR:it.c.scoreAt)||0));
+  iu=iu.slice().sort((a,b)=>uScore(a)-uScore(b)||at(a)-at(b));
+  const sc=[];iu.forEach(u=>u.forEach(it=>{if(SC_(it))sc.push(SC_(it))}));
+  L={kind:'score',units:iu,all:iu,ui:0,ci:0,hist:[],reins:new Map(),rated:new Map(),before:new Map(iu.flatMap(u=>u.map(it=>[ikey(it),SC_(it)||0]))),flipped:false,label:(onlyWeak?'Nur schwache':'Schwächste zuerst')+filterLabel()};beginLearn();
+}
+function rateScore(v){
+  const{it,card}=lCur();const kS=it.r?'scoreR':'score',kA=it.r?'scoreAtR':'scoreAt',kK=it.r?'knownR':'known';
+  L.hist.push({ui:L.ui,ci:L.ci,units:L.units.slice(),reins:new Map(L.reins),c:card,kS,kA,kK,ps:card[kS],pa:card[kA],pk:card[kK],had:L.rated.get(ikey(it))});
+  card[kS]=v;card[kA]=Date.now();if(v>=7)card[kK]=true;else if(v<=4){card[kK]=false;card.failed=todayKey()}save('cards',card);L.rated.set(ikey(it),v);
+  L.ci++;const u=L.units[L.ui];
+  if(L.ci>=u.length){L.ci=0;const s=uScore(u),n=L.reins.get(u)||0;
+    /* schwache Einheiten kommen in derselben Runde wieder: 1–3 nach 3 Karten, 4–6 nach 8 Karten (höchstens 3-mal) */
+    if(s<=6&&n<3){const pos=Math.min(L.units.length,L.ui+1+(s<=3?3:8));L.units.splice(pos,0,u);L.reins.set(u,n+1)}
+    L.ui++}
+  lShow();
+}
+function startList(iu,kind,label,shuffle,home=false){L={kind,shuffle,all:iu,units:shuffle?shuffled(iu):iu,ui:0,ci:0,hist:[],wrong:new Set(),yes:0,no:0,flipped:false,label,home};beginLearn()}
+function beginLearn(){$('#l-done').hidden=true;$('#v-learn').classList.toggle('typing',!!LS.get('kk-type',false));show('learn');lShow()}
+function lCur(){if(L.kind==='smart'){const cu=L.cur;if(!cu)return null;const it=cu.unit[cu.ci];return it?{unit:cu.unit,it,card:it.c}:null}const u=L.units[L.ui];if(!u)return null;const it=u[L.ci];return{unit:u,it,card:it.c}}
 function lShow(){
-  const cur=lCur();if(!cur)return lEnd();
-  const{unit,card}=cur;
+  let cur=lCur();
+  /* während des Lernens pausiert, zurückgestellt oder gelöscht -> überspringen */
+  let guard=0;while(cur&&!active(cur.card)&&guard++<500){if(L.kind==='smart'){L.cur.rate.delete(ikey(cur.it));advanceSmart(true)}else{L.ci++;if(L.ci>=L.units[L.ui].length){L.ci=0;L.ui++}}cur=lCur()}
+  if(!cur)return lEnd();
+  const{unit,it,card}=cur;const ds=dispSides(it);L.ds=ds;L.shownAt=Date.now();
   lCard.classList.add('noanim');lCard.classList.remove('flipped');L.flipped=false;lCard.style.transform='';stamps(0);
-  mountFace($('#l-front'),card.front,{fit:true,tags:card.colors});mountFace($('#l-back'),card.back,{fit:true,tags:card.colors});
+  mountFace($('#l-front'),ds.front,{fit:true,tags:card.colors});mountFace($('#l-back'),ds.back,{fit:true,tags:card.colors});
+  $('#l-front').dataset.side=it.r?'Rückseite (rückwärts)':'Vorderseite';$('#l-back').dataset.side=it.r?'Vorderseite':'Rückseite';
   requestAnimationFrame(()=>requestAnimationFrame(()=>lCard.classList.remove('noanim')));
-  const lb=$('#l-link');lb.hidden=unit.length<2;if(unit.length>1)lb.innerHTML=`${LINK_SVG} Verknüpft · Teil ${L.ci+1} von ${unit.length}`;
+  const lb=$('#l-link');const extra=[];if(unit.length>1)extra.push(`${LINK_SVG} Verknüpft · Teil ${(L.kind==='smart'?L.cur.ci:L.ci)+1} von ${unit.length}`);if(it.r)extra.push('⇄ rückwärts');if(card.leech)extra.push('Problemkarte');
+  lb.hidden=!extra.length;lb.innerHTML=extra.join(' · ');
+  const typing=!!LS.get('kk-type',false);$('#l-typew').hidden=!typing;$('#l-cmp').hidden=true;$('#l-type').value='';
   let done,total;$('#l-mode').textContent=L.label;
-  if(L.kind==='smart'){total=L.q.length;done=L.qi;$('#l-prog').textContent=`noch ${L.q.length-L.qi} Einheiten · ${L.reviewed} bewertet`}
-  else{total=L.units.reduce((a,u)=>a+u.length,0);done=L.units.slice(0,L.ui).reduce((a,u)=>a+u.length,0)+L.ci;$('#l-prog').textContent=`Karte ${done+1} von ${total}`}
+  if(L.kind==='smart'){const left=L.q.length-L.qi+L.learn.length+1;total=L.reviewed+left;done=L.reviewed;$('#l-prog').textContent=`noch ${left} · ${L.reviewed} bewertet`}
+  else{total=L.units.reduce((a,u)=>a+u.length,0);done=L.units.slice(0,L.ui).reduce((a,u)=>a+u.length,0)+L.ci;$('#l-prog').textContent=L.kind==='score'?`noch ${total-done} · ${L.rated.size} eingeschätzt`:`Karte ${done+1} von ${total}`}
   $('#l-pfill').style.width=(total?done/total*100:0)+'%';
   lFoot();
 }
-function mustRate(){const c=lCur();return c&&c.it&&c.it.rate.has(c.card.id)}
+function mustRate(){const c=lCur();return !!c&&L.kind==='smart'&&L.cur.rate.has(ikey(c.it))}
 function lFoot(){
   const f=$('#l-foot'),h=$('#l-hint');
+  if(L.kind==='score'){if(!L.flipped){f.innerHTML='<button class="primary" data-a="flip" style="min-width:220px">Antwort zeigen</button>';h.textContent='Erst überlegen, dann umdrehen und ehrlich einschätzen';return}
+    const cur=SC_(lCur().it);f.innerHTML=`<div class="rate10">${[1,2,3,4,5,6,7,8,9,10].map(v=>`<button data-a="s${v}" style="--h:${(v-1)*13}"${cur===v?' aria-current="true"':''}>${v}</button>`).join('')}</div><div class="r10l"><span>1 = kann ich gar nicht</span><span>10 = sitzt perfekt</span></div>`;
+    h.textContent=cur?`Letztes Mal: ${cur} von 10 · Tasten 1–9, 0 = 10`:'Wie gut konntest du die Karte? Tasten 1–9, 0 = 10';return}
   if(L.kind!=='smart'){f.innerHTML='<button class="no" data-a="no">✕ Kann ich nicht</button><button data-a="flip">Umdrehen</button><button class="yes" data-a="yes">✓ Kann ich</button>';h.textContent='Tippen zum Umdrehen · nach rechts wischen = kann ich, nach links = kann ich nicht';return}
   if(!L.flipped){f.innerHTML='<button class="primary" data-a="flip" style="min-width:220px">Antwort zeigen</button>';h.textContent='Tippen zum Umdrehen';return}
-  if(!mustRate()){f.innerHTML='<button class="primary" data-a="next" style="min-width:220px">Weiter</button>';h.textContent='Diese Karte ist heute schon bewertet – sie kommt nur als Teil der Verknüpfung mit';return}
-  const s=lCur().card.srs;const lab=['Nochmal','Schwer','Gut','Einfach'];
-  f.innerHTML=`<div class="rate">${lab.map((l,g)=>`<button class="r${g}" data-a="r${g}">${l}<small>${fmtIv(s,g)}</small></button>`).join('')}</div>`;
-  h.textContent='Wischen: rechts = Gut, links = Nochmal';
+  if(!mustRate()){f.innerHTML='<button class="primary" data-a="next" style="min-width:220px">Weiter</button>';h.textContent='Diese Karte ist gerade nicht dran – sie kommt nur als Teil der Verknüpfung mit';return}
+  const it=lCur().it;const lab=['Nochmal','Schwer','Gut','Einfach'];
+  f.innerHTML=`<div class="rate">${lab.map((l,g)=>`<button class="r${g}" data-a="r${g}">${l}<small>${fmtIv(it,g)}</small></button>`).join('')}</div>`;
+  h.textContent='Wischen: rechts = Gut, links = Nochmal · Tasten 1–4';
 }
 $('#l-foot').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-  if(a==='flip')flip();else if(a==='yes')swipeAway(true);else if(a==='no')swipeAway(false);else if(a==='next')smartNext();else if(a[0]==='r')rateAway(+a.slice(1))};
-function flip(){L.flipped=!L.flipped;lCard.classList.toggle('flipped',L.flipped);if(L.kind==='smart')lFoot()}
+  if(a==='flip')flip();else if(a==='yes')swipeAway(true);else if(a==='no')swipeAway(false);else if(a==='next')smartNext();else if(a[0]==='r')rateAway(+a.slice(1));else if(a[0]==='s')scoreAway(+a.slice(1))};
+function scoreAway(v){if(busy||!lCur())return;busy=true;flyOut(v<=5?-1:1,()=>{busy=false;rateScore(v)})}
+/* Antwort eintippen: Vergleich Wort für Wort */
+function cmpHTML(given,correct){
+  const norm=w=>w.toLowerCase().replace(/[.,;:!?()"'„“]/g,'');const A=given.split(/\s+/).filter(Boolean),B=correct.split(/\s+/).filter(Boolean);
+  const n=A.length,m=B.length;const T=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=norm(A[i])===norm(B[j])?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  const out=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&norm(A[i])===norm(B[j])){out.push(`<span class="ok">${esc(B[j])}</span>`);i++;j++}else if(j<m&&(i>=n||T[i][j+1]>=T[i+1][j])){out.push(`<span class="miss">${esc(B[j])}</span>`);j++}else{out.push(`<span class="bad">${esc(A[i])}</span>`);i++}}
+  const ok=m?Math.round(T[0][0]/m*100):0;return`<small style="color:var(--mut)">Deine Antwort im Vergleich · ${ok} % getroffen</small><br>${out.join(' ')}`}
+function flip(){L.flipped=!L.flipped;lCard.classList.toggle('flipped',L.flipped);
+  if(L.flipped&&!$('#l-typew').hidden){const g=$('#l-type').value.trim();const corr=plain(L.ds.back.text).replace(/\$/g,'');if(g&&corr){$('#l-cmp').innerHTML=cmpHTML(g,corr);$('#l-cmp').hidden=false;math($('#l-cmp'))}else if(g){$('#l-cmp').innerHTML='<small>Die Rückseite hat keinen Text zum Vergleichen.</small>';$('#l-cmp').hidden=false}$('#l-type').blur()}
+  if(L.kind==='smart'||L.kind==='score')lFoot()}
 function stamps(dx){$('#st-yes').style.opacity=Math.max(0,Math.min(1,dx/110));$('#st-no').style.opacity=Math.max(0,Math.min(1,-dx/110))}
 function flyOut(dir,cb){lCard.style.transition='transform .28s ease-in';lCard.style.transform=`translateX(${dir*130}vw) rotate(${dir*24}deg)`;setTimeout(()=>{lCard.style.transition='none';lCard.style.transform='';cb();requestAnimationFrame(()=>{lCard.style.transition=''})},280)}
 let busy=false;
 function swipeAway(known){if(busy||!lCur())return;busy=true;stamps(known?200:-200);flyOut(known?1:-1,()=>{busy=false;decide(known)})}
 function rateAway(g){if(busy||!lCur())return;busy=true;flyOut(g===0?-1:1,()=>{busy=false;rate(g)})}
 function decide(known){
-  const{card}=lCur();L.hist.push({ui:L.ui,ci:L.ci,prev:card.known,known,had:L.wrong.has(L.ui)});
-  card.known=known;card.seen=Date.now();save('cards',card);if(known)L.yes++;else{L.no++;L.wrong.add(L.ui)}
+  const{it,card}=lCur();L.hist.push({ui:L.ui,ci:L.ci,prev:K_(it),known,had:L.wrong.has(L.ui)});
+  card[it.r?'knownR':'known']=known;card.seen=Date.now();if(!known)card.failed=todayKey();save('cards',card);if(known)L.yes++;else{L.no++;L.wrong.add(L.ui)}
   L.ci++;if(L.ci>=L.units[L.ui].length){L.ci=0;L.ui++}lShow();
 }
 let sw=null;
@@ -832,71 +1126,167 @@ function swEnd(e){if(!sw||sw.id!==e.pointerId)return;const{dx,dy}=sw;sw=null;lCa
   if(canSwipe()&&Math.abs(dx)>100){if(L.kind==='smart'){rateAway(dx>0?2:0)}else swipeAway(dx>0);return}
   lCard.style.transform='';stamps(0);if(Math.abs(dx)<10&&Math.abs(dy)<10&&e.type==='pointerup')flip()}
 lCard.addEventListener('pointerup',swEnd);lCard.addEventListener('pointercancel',swEnd);
-function canSwipe(){return L&&(L.kind!=='smart'||(L.flipped&&mustRate()))}
+function canSwipe(){return L&&L.kind!=='score'&&(L.kind!=='smart'||(L.flipped&&mustRate()))}
 document.addEventListener('keydown',e=>{
   if(S.view!=='learn'||!L||!$('#l-done').hidden||!$('#modal').hidden)return;
+  if(e.target.id==='l-type'){if(e.key==='Enter'){e.preventDefault();if(!L.flipped)flip()}return}
   if(e.key===' '||e.key==='Enter'){e.preventDefault();if(L.kind==='smart'&&L.flipped&&!mustRate())smartNext();else flip()}
-  else if(L.kind!=='smart'&&e.key==='ArrowRight')swipeAway(true);
-  else if(L.kind!=='smart'&&e.key==='ArrowLeft')swipeAway(false);
+  else if(L.kind!=='smart'&&L.kind!=='score'&&e.key==='ArrowRight')swipeAway(true);
+  else if(L.kind!=='smart'&&L.kind!=='score'&&e.key==='ArrowLeft')swipeAway(false);
   else if(L.kind==='smart'&&L.flipped&&mustRate()&&'1234'.includes(e.key))rateAway(+e.key-1);
+  else if(L.kind==='score'&&L.flipped&&/^[0-9]$/.test(e.key))scoreAway(e.key==='0'?10:+e.key);
+  else if(e.key==='e'||e.key==='E')lEdit();
 });
-$('#l-close').onclick=()=>{L=null;renderDeck();show('deck')};
+function lLeave(){L&&L.home?(renderHome(),show('home')):(renderDeck(),show('deck'));L=null}
+$('#l-close').onclick=lLeave;
 $('#l-undo').onclick=()=>{
   if(!L||!L.hist.length)return toast('Noch nichts zum Zurücknehmen');const h=L.hist.pop();
-  if(L.kind==='smart'){const c=S.cards.find(x=>x.id===h.id);c.srs=h.srs;save('cards',c);L.q=h.q;L.qi=h.qi;L.ci=h.ci;h.item.again=h.again;L.reviewed=h.reviewed;if(h.isNew){const d=deck();d.newLog.n=Math.max(0,d.newLog.n-1);save('decks',d)}}
-  else{L.ui=h.ui;L.ci=h.ci;const c=L.units[h.ui][h.ci];c.known=h.prev;save('cards',c);if(h.known)L.yes--;else L.no--;if(!h.had)L.wrong.delete(h.ui)}
+  if(L.kind==='smart'){cardRestore(h.c,h.cs);save('cards',h.c);if(h.d){Object.assign(h.d,JSON.parse(h.ds));save('decks',h.d)}if(h.undo)h.undo();Object.assign(L,{q:h.q,qi:h.qi,learn:h.learn,cur:h.cur,reviewed:h.reviewed})}
+  else if(L.kind==='score'){Object.assign(L,{ui:h.ui,ci:h.ci,units:h.units,reins:h.reins});h.c[h.kS]=h.ps;h.c[h.kA]=h.pa;h.c[h.kK]=h.pk;save('cards',h.c);const k=h.c.id+(h.kS==='scoreR'?':r':'');if(h.had==null)L.rated.delete(k);else L.rated.set(k,h.had)}
+  else{L.ui=h.ui;L.ci=h.ci;const it=L.units[h.ui][h.ci];it.c[it.r?'knownR':'known']=h.prev;save('cards',it.c);if(h.known)L.yes--;else L.no--;if(!h.had)L.wrong.delete(h.ui)}
   $('#l-done').hidden=true;lShow();
 };
+const CK=['srs','srsR','known','knownR','leech','susp','buried','failed'];
+const cardSnap=c=>JSON.stringify(Object.fromEntries(CK.map(k=>[k,c[k]===undefined?null:c[k]])));
+function cardRestore(c,s){Object.assign(c,JSON.parse(s))}
 function lEnd(){
-  const el=$('#l-done');el.hidden=false;$('#l-foot').innerHTML='';$('#l-pfill').style.width='100%';
-  if(L.kind==='smart'){const sc=buildSmart(deck(),true,filterUnits(unitsOf(cardsOf(S.deckId))));el.innerHTML=`<h2>Für heute geschafft</h2><p>${L.reviewed} Bewertungen. ${sc.next?`Nächste fällige Karten: ${esc(sc.next)}.`:''}</p><div class="acts"><button class="primary" data-d="back">Zurück zum Stapel</button></div>`}
-  else{const w=L.wrong.size;el.innerHTML=`<h2>Runde fertig</h2><div class="stats"><div><b>${L.yes}</b>kann ich</div><div><b>${L.no}</b>kann ich nicht</div></div><div class="acts">${w?`<button class="primary" data-d="wrong">Nicht gekonnte nochmal (${w} ${w===1?'Einheit':'Einheiten'})</button>`:''}<button data-d="again">Alle nochmal</button><button data-d="back">Zurück zum Stapel</button></div>`}
+  const el=$('#l-done');el.hidden=false;$('#l-foot').innerHTML='';$('#l-pfill').style.width='100%';$('#l-typew').hidden=true;$('#l-cmp').hidden=true;
+  if(L.kind==='smart'){let nx=Infinity;(L.decks||[]).forEach(d=>cardsOf(d.id).forEach(c=>[c.srs,c.srsR].forEach(s=>{if(s&&!c.susp&&s.due>=startOfDay()+DAY)nx=Math.min(nx,s.due)})));
+    const nd=nx<Infinity?new Date(nx).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'}):'';
+    el.innerHTML=`<h2>Für heute geschafft</h2><p>${L.reviewed} Bewertungen.${nd?` Nächste fällige Karten: ${esc(nd)}.`:''}</p><div class="acts">${L.decks&&L.decks.length===1&&!L.home?'<button data-d="extra">Extra lernen</button>':''}<button class="primary" data-d="back">${L.home?'Zur Startseite':'Zurück zum Stapel'}</button></div>`}
+  else if(L.kind==='score'){const ks=[...L.rated.keys()];const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1).replace('.',','):'–';
+    const bef=ks.map(k=>L.before.get(k)).filter(x=>x>0),aft=ks.map(k=>L.rated.get(k));const weak=L.all.filter(u=>uScore(u)<=6).length;
+    el.innerHTML=`<h2>Runde fertig</h2><div class="stats"><div><b>${ks.length}</b>eingeschätzt</div><div><b>${avg(aft)}</b>Ø jetzt${bef.length?` (vorher ${avg(bef)})`:''}</div><div><b>${aft.filter(x=>x>=7).length}</b>sitzen (7+)</div></div><div class="acts">${weak?`<button class="primary" data-d="sweak">Schwache nochmal (${weak})</button>`:''}<button data-d="back">Zurück zum Stapel</button></div>`}
+  else{const w=L.wrong.size;el.innerHTML=`<h2>Runde fertig</h2><div class="stats"><div><b>${L.yes}</b>kann ich</div><div><b>${L.no}</b>kann ich nicht</div></div><div class="acts">${w?`<button class="primary" data-d="wrong">Nicht gekonnte nochmal (${w} ${w===1?'Einheit':'Einheiten'})</button>`:''}<button data-d="again">Alle nochmal</button><button data-d="back">${L.home?'Zur Startseite':'Zurück zum Stapel'}</button></div>`}
   el.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const a=b.dataset.d;
-    if(a==='back'){L=null;renderDeck();show('deck');return}
-    let units=a==='wrong'?[...L.wrong].sort((x,y)=>x-y).map(i=>L.units[i]):L.all.filter(u=>L.kind==='all'||u.some(c=>c.known!==true));
+    if(a==='back')return lLeave();
+    if(a==='extra'){const d=L.decks[0];lLeave();return extraSheet(d)}
+    if(a==='sweak'){const u=L.all.filter(x=>uScore(x)<=6).sort((x,y)=>uScore(x)-uScore(y));Object.assign(L,{units:u,all:u,ui:0,ci:0,hist:[],reins:new Map(),rated:new Map(),before:new Map(u.flatMap(x=>x.map(it=>[ikey(it),SC_(it)||0])))});el.hidden=true;return lShow()}
+    let units=a==='wrong'?[...L.wrong].sort((x,y)=>x-y).map(i=>L.units[i]):L.all.filter(u=>L.kind!=='weak'||u.some(it=>K_(it)!==true));
     if(!units.length)units=L.all;
     Object.assign(L,{units:L.shuffle?shuffled(units):units,ui:0,ci:0,hist:[],wrong:new Set(),yes:0,no:0});el.hidden=true;lShow()};
 }
-/* Smart-Modus (Spaced Repetition nach SM-2) */
-function schedule(s,g){
-  s=s?{...s}:{reps:0,interval:0,ease:2.5,lapses:0,due:0};
-  if(g===0){if(s.reps>0){s.lapses++;s.ease=Math.max(1.3,s.ease-.2)}s.reps=0;s.interval=0;s.due=Date.now();return s}
-  let iv;
-  if(s.reps===0)iv=[0,1,1,4][g];
-  else if(s.reps===1)iv=[0,2,3,6][g];
-  else{const b=Math.max(1,s.interval);iv=g===1?Math.max(b+1,b*1.2):g===2?b*s.ease:b*s.ease*1.3}
-  if(g===1)s.ease=Math.max(1.3,s.ease-.15);if(g===3)s.ease+=.15;
-  s.interval=Math.round(iv);s.reps++;s.due=startOfDay()+s.interval*DAY;return s;
-}
-function fmtIv(s,g){const n=schedule(s,g);if(g===0)return'gleich nochmal';const d=n.interval;return d<1?'heute':d===1?'1 Tag':d<31?d+' Tage':d<365?Math.round(d/30)+' Mon.':(d/365).toFixed(1).replace('.',',')+' J.'}
-function newLeft(d){if(!d.newLog||d.newLog.d!==todayKey())d.newLog={d:todayKey(),n:0};return Math.max(0,(d.newPerDay??20)-d.newLog.n)}
-function buildSmart(d,countOnly,units){
-  const eod=startOfDay()+DAY;const due=[],neu=[];let next=Infinity;
-  for(const u of units){
-    if(u.every(c=>!c.srs)){neu.push(u);continue}
-    if(u.some(c=>!c.srs||c.srs.reps===0||c.srs.due<eod))due.push(u);
-    else u.forEach(c=>{if(c.srs)next=Math.min(next,c.srs.due)});
+
+/* ---------- Smart-Modus (FSRS mit Lernschritten in Minuten) ---------- */
+function buildSmart(d,units){
+  const now=Date.now(),eod=startOfDay()+DAY;const learn=[],due=[],neu=[];let next=Infinity;
+  const minDue=(u,keys)=>Math.min(...u.filter(it=>keys.includes(ikey(it))).map(it=>S_(it).due));
+  for(const u of itemUnits(units)){
+    const st=u.map(S_);
+    const lk=u.filter((it,i)=>st[i]&&st[i].state!=='review'&&st[i].due<eod).map(ikey);
+    if(lk.length){learn.push({unit:u,rate:new Set(lk),due:minDue(u,lk)});continue}
+    const dk=u.filter((it,i)=>st[i]&&st[i].due<eod).map(ikey);
+    if(dk.length){due.push({unit:u,rate:new Set([...dk,...u.filter((it,i)=>!st[i]).map(ikey)]),due:minDue(u,dk)});continue}
+    if(st.some(x=>!x)){neu.push({unit:u,rate:new Set(u.filter((it,i)=>!st[i]).map(ikey))});continue}
+    st.forEach(x=>{if(x)next=Math.min(next,x.due)});
   }
-  const mind=u=>Math.min(...u.map(c=>c.srs?c.srs.due:0));due.sort((a,b)=>mind(a)-mind(b));
-  let left=newLeft(d);const take=[];for(const u of neu){if(left<=0)break;take.push(u);left-=u.length}
-  if(countOnly){const nd=next===Infinity?'':new Date(next).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});return{due:due.reduce((a,u)=>a+u.length,0),neu:take.reduce((a,u)=>a+u.length,0),next:nd}}
-  return[...due,...take].map(u=>({unit:u,rate:new Set(u.map(c=>c.id)),again:new Set()}));
+  due.sort((a,b)=>a.due-b.due);
+  let rl=revLeft(d);const dueT=[];for(const e of due){if(rl<=0)break;dueT.push(e);rl-=e.rate.size}
+  let nl=newLeft(d);const nq=opt(d).newOrder==='random'?shuffled(neu):neu;const neuT=[];for(const e of nq){if(nl<=0)break;neuT.push(e);nl-=e.rate.size}
+  /* Vorwärts- und Rückwärtsrichtung derselben Karte nicht am selben Tag (wie Anki) */
+  const fwd=new Set();[...learn,...dueT,...neuT].forEach(e=>e.unit.forEach(it=>{if(!it.r)fwd.add(it.c.id)}));
+  const keep=e=>!(e.unit[0].r&&e.unit.some(it=>fwd.has(it.c.id)));
+  const D=dueT.filter(keep),N=neuT.filter(keep);const cnt=a=>a.reduce((x,e)=>x+e.rate.size,0);
+  return{learn,due:D,neu:N,cLearn:cnt(learn),cDue:cnt(D),cNeu:cnt(N),next};
 }
-function startSmart(d,units){const q=buildSmart(d,false,units);if(!q.length)return toast('Heute ist nichts fällig – komm morgen wieder!');L={kind:'smart',q,qi:0,ci:0,hist:[],reviewed:0,flipped:false,label:'Smart lernen'+filterLabel()};$('#l-done').hidden=true;show('learn');lShow()}
+function mixQ(due,neu){if(!due.length||!neu.length)return[...due,...neu];const out=[],step=Math.max(1,Math.round(due.length/neu.length));const n=neu.slice();due.forEach((e,i)=>{out.push(e);if((i+1)%step===0&&n.length)out.push(n.shift())});return out.concat(n)}
+function startSmartWith(q,learn,label,decks,home){L={kind:'smart',q,qi:0,learn:learn.slice(),cur:null,hist:[],reviewed:0,flipped:false,label,decks,home};smartPick();beginLearn()}
+function startSmart(d,units){const b=buildSmart(d,units);if(!b.due.length&&!b.neu.length&&!b.learn.length){toast('Heute ist nichts mehr fällig. Unter „Extra lernen“ kannst du trotzdem weitermachen.',4000);return}
+  startSmartWith(mixQ(b.due,b.neu),b.learn,'Smart lernen'+filterLabel(),[d],false)}
+function startSmartMulti(decks,label){let due=[],neu=[],learn=[];decks.forEach(d=>{const b=buildSmart(d,unitsOf(cardsOf(d.id)));due.push(...b.due);neu.push(...b.neu);learn.push(...b.learn)});
+  if(!due.length&&!neu.length&&!learn.length)return toast('Heute ist nichts mehr fällig – komm morgen wieder!');due.sort((a,b)=>a.due-b.due);startSmartWith(mixQ(due,neu),learn,label,decks,true)}
+function smartPick(){const now=Date.now();L.learn.sort((a,b)=>a.due-b.due);let e=null;
+  if(L.learn.length&&L.learn[0].due<=now)e=L.learn.shift();else if(L.qi<L.q.length)e=L.q[L.qi++];else if(L.learn.length)e=L.learn.shift();
+  L.cur=e?{unit:e.unit,rate:new Set(e.rate),ci:0}:null}
+function snapSmart(it){const d=deckOf(it.c);return{c:it.c,cs:cardSnap(it.c),d,ds:d&&JSON.stringify({newLog:d.newLog||null,revLog:d.revLog||null}),q:L.q,qi:L.qi,learn:L.learn.slice(),cur:L.cur&&{...L.cur,rate:new Set(L.cur.rate)},reviewed:L.reviewed}}
 function rate(g){
-  const{card,it}=lCur();const d=deck();const isNew=!card.srs;
-  L.hist.push({id:card.id,srs:card.srs,q:L.q.slice(),qi:L.qi,ci:L.ci,item:it,again:new Set(it.again),reviewed:L.reviewed,isNew});
-  card.srs=schedule(card.srs,g);card.known=g>=2?true:g===0?false:card.known;save('cards',card);L.reviewed++;
-  if(isNew){newLeft(d);d.newLog.n++;save('decks',d)}
-  if(g===0)it.again.add(card.id);
+  const{it,card}=lCur();const h=snapSmart(it);
+  const r=applyGrade(it,g,Math.min(60000,Date.now()-(L.shownAt||Date.now())));h.undo=r.undo;L.hist.push(h);L.reviewed++;
+  if(r.leech)toast(card.susp?'Problemkarte: Diese Karte hast du oft vergessen und sie wurde pausiert. Formulier sie vielleicht um oder teile sie auf.':'Problemkarte: Diese Karte vergisst du oft. Tipp: umformulieren, aufteilen oder Claude um eine Eselsbrücke bitten.',6000);
   advanceSmart();
 }
-function smartNext(){const{card,it}=lCur();L.hist.push({id:card.id,srs:card.srs,q:L.q.slice(),qi:L.qi,ci:L.ci,item:it,again:new Set(it.again),reviewed:L.reviewed,isNew:false});advanceSmart()}
-function advanceSmart(){
-  const it=L.q[L.qi];L.ci++;
-  if(L.ci>=it.unit.length){if(it.again.size){const pos=Math.min(L.qi+4,L.q.length);L.q.splice(pos,0,{unit:it.unit,rate:new Set(it.again),again:new Set()})}L.ci=0;L.qi++}
-  lShow();
+function smartNext(){const{it}=lCur();L.hist.push(snapSmart(it));advanceSmart()}
+function advanceSmart(silent){
+  const cu=L.cur;cu.ci++;
+  if(cu.ci>=cu.unit.length){const eod=startOfDay()+DAY;
+    const lk=cu.unit.filter(it=>{const s=S_(it);return cu.rate.has(ikey(it))&&active(it.c)&&s&&s.state!=='review'&&s.due<eod}).map(ikey);
+    if(lk.length)L.learn.push({unit:cu.unit,rate:new Set(lk),due:Math.min(...cu.unit.filter(it=>lk.includes(ikey(it))).map(it=>S_(it).due))});
+    smartPick()}
+  if(!silent)lShow();
 }
+/* ---------- Menü während des Lernens ---------- */
+function lEdit(){const c=lCur();if(!c)return;openEditor(c.card.deckId,c.card.id,'learn')}
+$('#l-more').onclick=()=>{const cur=lCur();if(!cur)return;const c=cur.card;
+  const s=sheet(`<h2>${esc(cardTitle(c))}</h2><div class="list">
+    <button data-k="edit">Karte bearbeiten</button>
+    <button data-k="speak">Vorlesen</button>
+    <button data-k="color">Farbe markieren</button>
+    <button data-k="bury">Bis morgen zurückstellen</button>
+    <button data-k="susp">Pausieren (kommt nicht mehr dran, bis du es aufhebst)</button>
+    <button data-k="forget">Lernstand vergessen (wieder neu)</button>
+    <button data-k="del" class="danger">Karte löschen</button></div><div class="row"><button data-k="x">Schließen</button></div>`);
+  s.onclick=async e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k==='color')return colorSheet([c],()=>lShow());closeSheet();
+    if(k==='edit')lEdit();
+    if(k==='speak')speak(L.flipped?L.ds.back:L.ds.front);
+    if(k==='bury'){c.buried=todayKey();await save('cards',c);toast('Zurückgestellt bis morgen');lShow()}
+    if(k==='susp'){c.susp=true;await save('cards',c);toast('Pausiert. Aufheben: im Stapel unter „Pausiert“ auswählen → „Pausieren an/aus“',4500);lShow()}
+    if(k==='forget'){c.srs=null;c.srsR=null;c.known=null;c.knownR=null;c.leech=false;await save('cards',c);toast('Die Karte ist wieder neu');if(L.kind==='smart'){L.cur.rate.delete(ikey(cur.it));advanceSmart()}else lShow()}
+    if(k==='del'){if(!await ask('Karte löschen?','Das kann nicht rückgängig gemacht werden.','Löschen',true))return;S.cards=S.cards.filter(x=>x!==c);await remove('cards',[c.id]);await save('cards',cleanGroups(c.deckId));lShow()}};
+};
+/* ---------- Extra lernen (wie „Benutzerdefiniertes Lernen“ in Anki) ---------- */
+function extraSheet(d){
+  const cs=cardsOf(d.id).filter(c=>!c.susp);const eod=startOfDay()+DAY;
+  const failed=cs.filter(c=>c.failed===todayKey()).length;const hard=cs.filter(c=>(c.srs&&c.srs.lapses)||c.known===false).length;
+  const s=sheet(`<h2>Extra lernen · ${esc(d.name)}</h2><p>Für zwischendurch oder vor der Klausur. Die Übungsrunden ändern deinen Smart-Plan nicht.</p><div class="list">
+    <button data-x="new">Heute mehr neue Karten lernen …</button>
+    <button data-x="ahead">Vorlernen: Karten der nächsten Tage schon heute …</button>
+    <button data-x="failed"${failed?'':' disabled'}>Heute vergessene Karten üben (${failed})</button>
+    <button data-x="hard"${hard?'':' disabled'}>Schwierigste Karten üben (${Math.min(30,hard)})</button>
+    <button data-x="rand"${cs.length?'':' disabled'}>Zufällige Auswahl üben …</button>
+    <button data-x="color">Nur bestimmte Farben üben …</button></div><div class="row"><button data-x="x">Abbrechen</button></div>`);
+  s.onclick=async e=>{const b=e.target.closest('[data-x]');if(!b||b.disabled)return;const x=b.dataset.x;closeSheet();if(x==='x')return;
+    const units=unitsOf(cardsOf(d.id));
+    if(x==='new'){const n=parseInt(await promptText('Wie viele neue Karten zusätzlich (nur heute)?','10','Los','number'),10);if(!(n>0))return;const ex=d.newExtra&&d.newExtra.d===todayKey()?d.newExtra.n:0;d.newExtra={d:todayKey(),n:ex+n};await save('decks',d);return startSmart(d,units)}
+    if(x==='ahead'){const n=parseInt(await promptText('Karten vorlernen, die in den nächsten … Tagen fällig werden','3','Los','number'),10);if(!(n>0))return;
+      const lim=eod+n*DAY;const q=itemUnits(units).map(u=>{const ks=u.filter(it=>{const s=S_(it);return s&&s.due>=eod&&s.due<lim}).map(ikey);return ks.length?{unit:u,rate:new Set(ks),due:Math.min(...u.map(it=>S_(it)?S_(it).due:Infinity))}:null}).filter(Boolean).sort((a,b)=>a.due-b.due);
+      if(!q.length)return toast('In diesem Zeitraum wird nichts fällig');return startSmartWith(q,[],`Vorlernen · ${n} Tage`,[d],false)}
+    const iu=itemUnits(units);let sel,label,shuf=true;
+    if(x==='failed'){sel=iu.filter(u=>u.some(it=>it.c.failed===todayKey()));label='Heute vergessen'}
+    if(x==='hard'){const sc=u=>Math.max(...u.map(it=>((S_(it)||{}).lapses||0)*2+(K_(it)===false?1:0)+(it.c.leech?5:0)));sel=iu.filter(u=>sc(u)>0).sort((a,b)=>sc(b)-sc(a)).slice(0,30);label='Schwierigste Karten'}
+    if(x==='rand'){const n=parseInt(await promptText('Wie viele zufällige Einheiten?','20','Los','number'),10);if(!(n>0))return;sel=shuffled(iu).slice(0,n);label=`Zufällig · ${n}`;shuf=false}
+    if(x==='color'){colorPick(d,ids=>{const u2=iu.filter(u=>u.some(it=>(it.c.colors||[]).some(c=>ids.includes(c))));if(!u2.length)return toast('Keine Karten mit diesen Farben');startList(u2,'all','Übung · '+ids.map(i=>(colorOf(i)||{}).name).join(', '),true)});return}
+    if(!sel||!sel.length)return toast('Keine passenden Karten');startList(sel,'all','Übung · '+label,shuf);
+  };
+}
+function colorPick(d,cb){const cnt={};cardsOf(d.id).forEach(c=>(c.colors||[]).forEach(x=>cnt[x]=(cnt[x]||0)+1));const pick=new Set();
+  const render=()=>colors().filter(c=>cnt[c.id]).map(c=>`<button data-c="${c.id}" class="colrow${pick.has(c.id)?' on':''}"><i style="background:${c.hex}"></i>${esc(c.name)} (${cnt[c.id]})</button>`).join('')||'<p>Noch keine Karten mit Farben markiert.</p>';
+  const s=sheet(`<h2>Welche Farben?</h2><div class="list" id="cp-l">${render()}</div><div class="row"><button data-z="0">Abbrechen</button><button data-z="1" class="primary">Üben</button></div>`);
+  s.onclick=e=>{const b=e.target.closest('[data-c]');if(b){const id=b.dataset.c;pick.has(id)?pick.delete(id):pick.add(id);$('#cp-l').innerHTML=render();return}const z=e.target.closest('[data-z]');if(!z)return;closeSheet();if(z.dataset.z==='1'&&pick.size)cb([...pick])}}
+/* ---------- Lernoptionen ---------- */
+function optionsSheet(d){const o=opt(d);const num=s=>String(s||'').split(/[\s,;]+/).map(Number).filter(x=>x>0&&x<100000);
+  const s=sheet(`<h2>Lernoptionen · ${esc(d.name)}</h2>
+   <label>Neue Karten pro Tag<input id="o-new" type="number" min="0" inputmode="numeric" value="${o.newPerDay}"></label>
+   <label>Höchstens Wiederholungen pro Tag<input id="o-rev" type="number" min="0" inputmode="numeric" value="${o.revPerDay}"><small>Damit es an Tagen nach einer Pause nicht zu viel wird.</small></label>
+   <label>Wie viel willst du behalten? <b id="o-retv" style="color:var(--ink)">${Math.round(o.retention*100)} %</b><input id="o-ret" type="range" min="75" max="97" value="${Math.round(o.retention*100)}"><small>Höher heißt: öfter wiederholen, dafür sitzt mehr. 90 % ist der Anki-Standard, vor Klausuren gern 93–95 %.</small></label>
+   <label>Lernschritte für neue Karten (Minuten)<input id="o-steps" value="${o.steps.join(' ')}"><small>„1 10“: eine neue Karte kommt nach 1 und nach 10 Minuten nochmal, danach am nächsten Tag. Leer lassen = sofort in Tagen planen.</small></label>
+   <label>Nach dem Vergessen nochmal nach (Minuten)<input id="o-rel" value="${o.relearn.join(' ')}"></label>
+   <label>Reihenfolge neuer Karten<select id="o-ord"><option value="order"${o.newOrder==='order'?' selected':''}>Wie im Stapel festgelegt</option><option value="random"${o.newOrder==='random'?' selected':''}>Zufällig</option></select></label>
+   <label>Problemkarte ab … -mal vergessen<input id="o-leech" type="number" min="0" inputmode="numeric" value="${o.leechAt}"><small>0 = aus. Problemkarten werden markiert, damit du sie umformulieren kannst.</small></label>
+   <label class="opt"><input type="checkbox" id="o-leechs"${o.leechAction==='suspend'?' checked':''}><span>Problemkarten automatisch pausieren</span></label>
+   ${S.decks.length>1?'<label class="opt"><input type="checkbox" id="o-all"><span>Für alle Stapel übernehmen</span></label>':''}
+   <div class="row"><button data-o="x">Abbrechen</button><button data-o="ok" class="primary">Speichern</button></div>`);
+  $('#o-ret').oninput=e=>$('#o-retv').textContent=e.target.value+' %';
+  s.onclick=async e=>{const b=e.target.closest('[data-o]');if(!b)return;if(b.dataset.o==='x')return closeSheet();
+    const v={newPerDay:Math.max(0,parseInt($('#o-new').value,10)||0),revPerDay:Math.max(0,parseInt($('#o-rev').value,10)||0),retention:(+$('#o-ret').value||90)/100,steps:num($('#o-steps').value),relearn:num($('#o-rel').value),newOrder:$('#o-ord').value,leechAt:Math.max(0,parseInt($('#o-leech').value,10)||0),leechAction:$('#o-leechs').checked?'suspend':'tag'};
+    const ds=$('#o-all')&&$('#o-all').checked?S.decks:[d];ds.forEach(x=>Object.assign(x,v));await save('decks',ds);closeSheet();toast('Lernoptionen gespeichert');refreshView()};
+}
+/* ---------- Ordner und Stapel-Auswahl ---------- */
+function folderSheet(d){const fs=folders();
+  const s=sheet(`<h2>Ordner für „${esc(d.name)}“</h2><p>Mit Ordnern fasst du Stapel zusammen (wie Unterstapel in Anki) und kannst sie gemeinsam lernen.</p><div class="list">${fs.map(f=>`<button data-f="${esc(f)}" class="${d.folder===f?'on':''}">${esc(f)}</button>`).join('')}<button data-f="+">+ Neuer Ordner …</button>${d.folder?'<button data-f="-">Aus dem Ordner nehmen</button>':''}</div><div class="row"><button data-f="x">Abbrechen</button></div>`);
+  s.onclick=async e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;closeSheet();if(f==='x')return;let v=f;
+    if(f==='+'){v=await promptText('Name des Ordners','','Anlegen');if(!v)return}if(f==='-')v='';d.folder=v;await save('decks',d);toast(v?`In Ordner „${v}“`:'Aus dem Ordner genommen');refreshView()}}
+function pickDeck(title,list){return new Promise(res=>{const s=sheet(`<h2>${esc(title)}</h2><div class="list">${list.map(d=>`<button data-p="${esc(d.id)}">${esc(d.folder?d.folder+' › ':'')}${esc(d.name)}</button>`).join('')}</div><div class="row"><button data-p="">Abbrechen</button></div>`);
+  s.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;closeSheet();res(list.find(d=>d.id===b.dataset.p)||null)}})}
 
 /* ---------- Mit Claude lernen ---------- */
 const TOOLS=[
@@ -904,7 +1294,7 @@ const TOOLS=[
  {name:'get_card',description:'Vollständiger Inhalt einer Karte. Seiten mit Bild oder Handschrift werden als Bild mitgeschickt, damit du sie lesen kannst.',input_schema:{type:'object',properties:{id:{type:'string'}},required:['id']}},
  {name:'show_card',description:'Zeigt dem Nutzer eine Kartenseite groß im Chat. Beim Abfragen: erst "front" zeigen und auf die Antwort warten, danach "back".',input_schema:{type:'object',properties:{id:{type:'string'},side:{type:'string',enum:['front','back']}},required:['id','side']}},
  {name:'create_cards',description:'Legt neue Karten am Ende des Stapels an. Texte mit Mathe in $...$ bzw. $$...$$ (KaTeX), Zeilenumbrüche mit \\n. link_with_previous=true verknüpft die Karte mit der vorherigen (z. B. Satz → Beweis).',input_schema:{type:'object',properties:{cards:{type:'array',items:{type:'object',properties:{title:{type:'string'},front:{type:'string'},back:{type:'string'},colors:{type:'array',items:{type:'string'}},link_with_previous:{type:'boolean'}},required:['front','back']}}},required:['cards']}},
- {name:'update_card',description:'Ändert Titel, Farben oder den Text einer Seite. Wenn du einen Seitentext setzt, wird ein vorhandenes Bild/Handschrift als Original gesichert und durch den Text ersetzt.',input_schema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},front:{type:'string'},back:{type:'string'},colors:{type:'array',items:{type:'string'}}},required:['id']}},
+ {name:'update_card',description:'Ändert Titel, Farben, Selbsteinschätzung (score 1–10) oder den Text einer Seite. Wenn du einen Seitentext setzt, wird ein vorhandenes Bild/Handschrift als Original gesichert und durch den Text ersetzt.',input_schema:{type:'object',properties:{id:{type:'string'},title:{type:'string'},front:{type:'string'},back:{type:'string'},colors:{type:'array',items:{type:'string'}},score:{type:'integer',minimum:1,maximum:10}},required:['id']}},
  {name:'grade_card',description:'Trägt das Ergebnis einer Abfrage ein. grade: 0 = nicht gewusst, 1 = mit Mühe/teilweise, 2 = gewusst, 3 = sofort und sicher. Setzt "kann ich"-Status und das Smart-Intervall.',input_schema:{type:'object',properties:{id:{type:'string'},grade:{type:'integer',minimum:0,maximum:3}},required:['id','grade']}},
  {name:'reorder_cards',description:'Neue Reihenfolge. ids in gewünschter Reihenfolge; nicht genannte Karten folgen danach in ihrer bisherigen Reihenfolge.',input_schema:{type:'object',properties:{ids:{type:'array',items:{type:'string'}}},required:['ids']}},
  {name:'link_cards',description:'Verknüpft Karten (mind. 2), damit sie beim Lernen immer direkt nacheinander kommen. unlink=true löst die Verknüpfung der genannten Karten.',input_schema:{type:'object',properties:{ids:{type:'array',items:{type:'string'}},unlink:{type:'boolean'}},required:['ids']}}
@@ -933,7 +1323,7 @@ function drawEntry(e){
   else if(e.k==='a'){div.className='msg a';div.innerHTML=`<div class="mtxt">${mdLite(e.t)}</div>`;math(div)}
   else if(e.k==='t'){div.className='msg t';div.innerHTML=`<span class="mtxt">${esc(e.t)}</span>`;if(e.t.includes('$'))math(div)}
   else if(e.k==='err'){div.className='msg err';div.textContent=e.t}
-  else if(e.k==='card'){const c=S.cards.find(x=>x.id===e.id);if(!c)return;div.className='msg cardm';div.innerHTML=`<small>${esc(cardTitle(c))} · ${e.side==='front'?'Vorderseite':'Rückseite'}</small><div class="face"></div>`;l.appendChild(div);mountFace(div.querySelector('.face'),c[e.side],{fit:true,tags:c.colors});return}
+  else if(e.k==='card'){const c=S.cards.find(x=>x.id===e.id);if(!c)return;div.className='msg cardm';div.innerHTML=`<small>${esc(cardTitle(c))} · ${e.side==='front'?'Vorderseite':'Rückseite'}</small><div class="face"></div>`;l.appendChild(div);mountFace(div.querySelector('.face'),dispSides({c,r:false})[e.side],{fit:true,tags:c.colors});return}
   l.appendChild(div);
 }
 function renderChat(){
@@ -986,7 +1376,7 @@ async function runTool(name,inp){
   switch(name){
   case'list_cards':{let list=cs;if(inp.color)list=list.filter(c=>(c.colors||[]).includes(inp.color));if(inp.only_not_known)list=list.filter(c=>c.known!==true);const off=inp.offset||0,lim=Math.min(inp.limit||80,150);
     addLog({k:'t',t:'Claude schaut sich deine Karten an …'});
-    return JSON.stringify({total:list.length,offset:off,cards:list.slice(off,off+lim).map(c=>({id:c.id,pos:cs.indexOf(c)+1,title:cardTitle(c),front:shortSide(c.front),back:shortSide(c.back),colors:c.colors||[],known:c.known,due:c.srs?(c.srs.reps===0?'heute (Lernphase)':new Date(c.srs.due).toISOString().slice(0,10)):'neu',link:c.linkGroup||undefined}))})}
+    return JSON.stringify({total:list.length,offset:off,cards:list.slice(off,off+lim).map(c=>({id:c.id,pos:cs.indexOf(c)+1,title:cardTitle(c),front:shortSide(c.front),back:shortSide(c.back),colors:c.colors||[],known:c.known,due:c.srs?(c.srs.state!=='review'?'heute (Lernphase)':new Date(c.srs.due).toISOString().slice(0,10)):'neu',link:c.linkGroup||undefined,paused:c.susp||undefined,score:c.score||undefined,problem:c.leech||undefined,reverse:c.reverse||undefined}))})}
   case'get_card':{const c=find(inp.id);const out=[{type:'text',text:JSON.stringify({id:c.id,title:cardTitle(c),front:plain(c.front.text),back:plain(c.back.text),colors:c.colors||[],known:c.known})}];
     for(const sd of['front','back']){const s=c[sd];if(s.img||(s.ink&&s.ink.length)){out.push({type:'text',text:(sd==='front'?'Vorderseite':'Rückseite')+' als Bild:'});out.push(imgBlock(await sideImage(s)))}}return out}
   case'show_card':{const c=find(inp.id);addLog({k:'card',id:c.id,side:inp.side==='back'?'back':'front'});return'Wird dem Nutzer angezeigt.'}
@@ -994,11 +1384,11 @@ async function runTool(name,inp){
     for(const x of arr){const c=newCard(d.id,o++,{text:sanitize(latexHTML(x.front)),img:null,ink:[]},{text:sanitize(latexHTML(x.back)),img:null,ink:[]});c.title=String(x.title||'').slice(0,120);c.colors=okColors(x.colors);
       if(x.link_with_previous&&prev){if(!prev.linkGroup){prev.linkGroup=uid();if(!made.includes(prev))await save('cards',prev)}c.linkGroup=prev.linkGroup}made.push(c);prev=c}
     S.cards.push(...made);await save('cards',made);addLog({k:'t',t:`✓ ${made.length} ${made.length===1?'Karte':'Karten'} angelegt`});return JSON.stringify({created:made.map(c=>({id:c.id,title:cardTitle(c)}))})}
-  case'update_card':{const c=find(inp.id);if(inp.title!=null)c.title=String(inp.title).slice(0,120);if(inp.colors)c.colors=okColors(inp.colors);
+  case'update_card':{const c=find(inp.id);if(inp.score>=1&&inp.score<=10){c.score=inp.score|0;c.scoreAt=Date.now()}if(inp.title!=null)c.title=String(inp.title).slice(0,120);if(inp.colors)c.colors=okColors(inp.colors);
     for(const sd of['front','back'])if(inp[sd]!=null){const s=c[sd];const o={text:sanitize(latexHTML(inp[sd])),img:null,ink:[]};if(s.img||(s.ink&&s.ink.length))o.orig={img:s.img||null,ink:s.ink||[]};else if(s.orig)o.orig=s.orig;c[sd]=o}
     await save('cards',c);addLog({k:'t',t:`✎ Karte geändert: ${cardTitle(c)}`});return'Gespeichert.'}
-  case'grade_card':{const c=find(inp.id);const g=Math.max(0,Math.min(3,inp.grade|0));const isNew=!c.srs;c.srs=schedule(c.srs,g);c.known=g>=2;if(isNew){newLeft(d);d.newLog.n++;await save('decks',d)}await save('cards',c);
-    addLog({k:'t',t:`${g>=2?'✓':'✕'} ${cardTitle(c)}: ${['nicht gewusst','teilweise','gewusst','sicher gewusst'][g]}`});return JSON.stringify({known:c.known,next_due:g===0?'heute nochmal':new Date(c.srs.due).toISOString().slice(0,10)})}
+  case'grade_card':{const c=find(inp.id);const g=Math.max(0,Math.min(3,inp.grade|0));applyGrade({c,r:false},g,0);
+    addLog({k:'t',t:`${g>=2?'✓':'✕'} ${cardTitle(c)}: ${['nicht gewusst','teilweise','gewusst','sicher gewusst'][g]}`});return JSON.stringify({known:c.known,next_due:c.srs.state!=='review'?'heute nochmal (in '+fmtNext(c.srs)+')':new Date(c.srs.due).toISOString().slice(0,10)})}
   case'reorder_cards':{const ids=(inp.ids||[]).filter(id=>cs.some(c=>c.id===id));const first=ids.map(id=>cs.find(c=>c.id===id));const rest=cs.filter(c=>!ids.includes(c.id));await save('cards',renumber([...first,...rest]));addLog({k:'t',t:'↕ Reihenfolge geändert'});return'Neue Reihenfolge gespeichert.'}
   case'link_cards':{const sel=(inp.ids||[]).map(id=>cs.find(c=>c.id===id)).filter(Boolean);if(inp.unlink){sel.forEach(c=>c.linkGroup=null);await save('cards',[...sel,...cleanGroups(d.id)]);addLog({k:'t',t:'Verknüpfung gelöst'});return'Gelöst.'}
     if(sel.length<2)throw new Error('Mindestens zwei gültige Karten nötig');const old=new Set(sel.map(c=>c.linkGroup).filter(Boolean));const g=uid();const ch=cs.filter(c=>sel.includes(c)||(c.linkGroup&&old.has(c.linkGroup)));ch.forEach(c=>c.linkGroup=g);await save('cards',ch);addLog({k:'t',t:`🔗 ${ch.length} Karten verknüpft`});return'Verknüpft.'}
@@ -1039,7 +1429,9 @@ $('#imp-file').onchange=e=>{
     <label class="opt"><input type="checkbox" id="imp-trim" checked><span>Weiße Ränder abschneiden</span></label>
     <label class="opt"><input type="checkbox" id="imp-ai" ${hasKey?'':'disabled'}><span><b>Handschrift per KI in Text + LaTeX umwandeln</b><br>${hasKey?'Nutzt deinen Claude-API-Schlüssel. Die Originale bleiben gespeichert.':'Erst Claude-API-Schlüssel in den Einstellungen eintragen.'}</span></label></div>`}
   else if(kind==='csv')o.innerHTML='<p>Eine Karte pro Zeile: Vorderseite, Trennzeichen (Tab, ; oder ,), Rückseite.</p>';
-  else if(kind==='anki')o.innerHTML='<p>Text, Bilder und Lückentexte werden übernommen, in der Reihenfolge, in der die Notizen in Anki angelegt wurden. Der Anki-Lernstand wird nicht übernommen.</p>';
+  else if(kind==='anki')o.innerHTML=`<p>Text, Bilder, Lückentexte und Rückwärtskarten werden übernommen, in der Reihenfolge, in der die Notizen in Anki angelegt wurden.</p><div class="list">
+    <label class="opt"><input type="checkbox" id="imp-sched" checked><span><b>Lernstand aus Anki übernehmen</b><br>Fälligkeiten, Intervalle und pausierte Karten. Sonst starten alle Karten als neu.</span></label>
+    <label class="opt"><input type="checkbox" id="imp-tree" checked><span><b>Unterstapel als eigene Stapel</b><br>z. B. „Mathe::Analysis“ wird Stapel „Analysis“ im Ordner „Mathe“ (nur bei „Neuer Stapel“).</span></label></div>`;
   else o.innerHTML='<p>Das Backup wird eingespielt. Gleiche Karten werden mit dem Stand aus dem Backup überschrieben.</p>';
   $('#imp-tl').hidden=kind==='backup';$('#imp-go').disabled=false;
 };
@@ -1051,9 +1443,9 @@ async function runImport(){
   try{
     const f=IMP.files[0];const base=f.name.replace(/\.[^.]+$/,'');let res;
     if(IMP.kind==='backup')res=await importBackup(f);
+    else if(IMP.kind==='anki'){const v=$('#imp-target').value;const r=await importAnki(f,v==='new'?null:S.decks.find(d=>d.id===v),base,prog,{sched:$('#imp-sched').checked,tree:$('#imp-tree').checked});res=r.msg;S.deckId=r.deckId;if(r.multi){closeSheet();toast(res,5000);renderHome();show('home');return}}
     else{const d=await targetDeck(IMP.kind==='img'?'Bilder-Import':base);
-      if(IMP.kind==='anki')res=await importAnki(f,d,prog);
-      else if(IMP.kind==='csv')res=await importCSV(f,d);
+      if(IMP.kind==='csv')res=await importCSV(f,d);
       else{const made=await importPages(IMP.files,IMP.kind,d,prog,($('input[name=sp]:checked')||{}).value||'pairs',$('#imp-trim').checked);res=`${made.length} Karten importiert`;
         if($('#imp-ai')&&$('#imp-ai').checked){try{const r=await aiConvertCards(made,prog);res+=` · ${r.n} per KI umgewandelt${r.fail?` (${r.fail} Seiten fehlgeschlagen)`:''}`}catch(e){res+=' · KI-Umwandlung abgebrochen: '+e.message}}}
       S.deckId=d.id}
@@ -1099,7 +1491,7 @@ async function importPages(files,kind,d,prog,mode,trim){
 function pbFields(u){let p=0;const out=[];const rv=()=>{let r=0,s=0,b;do{b=u[p++];r+=(b&127)*2**s;s+=7}while(b&128&&p<u.length);return r};
   while(p<u.length){const key=rv();const f=Math.floor(key/8),t=key&7;if(t===0)out.push({f,v:rv()});else if(t===2){const n=rv();out.push({f,v:u.subarray(p,p+n)});p+=n}else if(t===5)p+=4;else if(t===1)p+=8;else break}return out}
 const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',bmp:'image/bmp'};
-async function importAnki(file,d,prog){
+async function importAnki(file,dSel,base,prog,opts){
   prog('Anki-Datei wird geöffnet …');await need('jszip','JSZip');await need('sql','initSqlJs');
   const zip=await JSZip.loadAsync(file);
   const isZ=u=>u&&u.length>4&&u[0]===0x28&&u[1]===0xB5&&u[2]===0x2F&&u[3]===0xFD;
@@ -1107,6 +1499,7 @@ async function importAnki(file,d,prog){
   const dbf=zip.file('collection.anki21b')||zip.file('collection.anki21')||zip.file('collection.anki2');
   if(!dbf)throw new Error('Keine Anki-Sammlung in der Datei gefunden');
   const SQL=await initSqlJs();const db=new SQL.Database(await unz(await dbf.async('uint8array')));
+  const q=sql=>{try{const r=db.exec(sql);return r.length?r[0].values:[]}catch(e){return null}};
   const media={};const mf=zip.file('media');
   if(mf){let mb=await mf.async('uint8array');
     if(isZ(mb)){mb=await unz(mb);pbFields(mb).filter(x=>x.f===1).forEach((x,i)=>{const sub=pbFields(x.v);const nm=sub.find(y=>y.f===1);const lg=sub.find(y=>y.f===255);if(nm)media[new TextDecoder().decode(nm.v)]=String(lg?lg.v:i)})}
@@ -1117,21 +1510,107 @@ async function importAnki(file,d,prog){
     let url=null;try{url=await imageToDataURL(new Blob([u],{type:mt}),1400)}catch(e){url=null}return cache[name]=url}
   async function fix(html){html=(html||'').replace(/\[sound:[^\]]*\]/g,'');if(!/<img/i.test(html))return sanitize(html);const dd=new DOMParser().parseFromString('<div>'+html+'</div>','text/html');
     for(const im of dd.querySelectorAll('img')){const src=im.getAttribute('src')||'';const u=await mediaURL(src);if(u)im.setAttribute('src',u);else im.remove()}return sanitize(dd.body.firstElementChild.innerHTML)}
-  const r=db.exec('SELECT id, flds FROM notes ORDER BY id');const rows=r.length?r[0].values:[];
+  const rows=q('SELECT id, flds FROM notes ORDER BY id')||[];
   if(!rows.length)throw new Error('Der Anki-Stapel enthält keine Notizen');
   if(rows.length===1&&/update|aktualis/i.test(String(rows[0][1]))&&!zip.file('collection.anki21b'))throw new Error('Diese Datei braucht eine neuere Anki-Version. Exportiere in Anki mit „Unterstützung für ältere Anki-Versionen“.');
-  let o=nextOrder(d);const cards=[];
-  const czRe=/\{\{c(\d+)::([\s\S]*?)(?:::([\s\S]*?))?\}\}/g;
+  /* Stapelnamen, Karten und Lernstand */
+  const dn={};const dr=q('SELECT id,name FROM decks');
+  if(dr&&dr.length)dr.forEach(([id,n])=>dn[id]=String(n).replace(/\x1f/g,'::'));
+  else{const j=q('SELECT decks FROM col');try{const o=JSON.parse(j[0][0]);for(const k in o)dn[k]=o[k].name}catch(e){}}
+  const crt=Number(((q('SELECT crt FROM col')||[])[0]||[0])[0])||0;
+  const cr=q('SELECT nid,did,odid,ord,type,queue,due,ivl,factor,reps,lapses,odue,data FROM cards')||q("SELECT nid,did,odid,ord,type,queue,due,ivl,factor,reps,lapses,odue,'' FROM cards")||[];
+  const byN=new Map();for(const r of cr){const[nid,did,odid,ord]=r;if(!byN.has(nid))byN.set(nid,{});byN.get(nid)[ord]={did:odid||did,r}}
+  const conv=m=>{if(!m)return{srs:null,known:null,susp:false};const[, ,odid, ,type,queue,due0,ivl,factor,reps,lapses,odue,data]=m.r;const susp=queue===-1;let srs=null,known=null;
+    if(opts.sched&&type){let fs=null;try{const j=JSON.parse(data||'{}');if(j.s>0&&j.d>0)fs=j}catch(e){}
+      const due=odid?odue:due0;
+      if(type===2){const iv=Math.max(1,ivl||1);let dm=crt?startOfDay((crt+due*86400)*1000):Date.now();if(!(dm>0))dm=Date.now();
+        srs={s:fs?fs.s:iv,d:fs?clampD(fs.d):clampD(5+(2.5-(factor||2500)/1000)*3.3),reps:reps||1,lapses:lapses||0,state:'review',step:0,ivl:iv,due:dm,last:dm-iv*DAY};known=true}
+      else srs={s:fs?fs.s:1,d:fs?clampD(fs.d):5,reps:reps||1,lapses:lapses||0,state:type===3?'relearn':'learn',step:0,due:Date.now(),last:Date.now()}}
+    return{srs,known,susp}};
+  const noteDid=nid=>{const m=byN.get(nid);if(!m)return null;return m[Math.min(...Object.keys(m).map(Number))].did};
+  /* Zielstapel */
+  const used=[...new Set(rows.map(r=>noteDid(r[0])))];const multi=!dSel&&opts.tree&&used.filter(x=>x!=null).length>1;
+  const target=new Map(),ord=new Map();let single=dSel;
+  const deckFor=async did=>{
+    if(!multi){if(!single){single=newDeck(base);S.decks.push(single);await save('decks',single)}return single}
+    if(target.has(did))return target.get(did);const full=String(dn[did]||base).split('::');
+    const d=newDeck(full[full.length-1]);d.folder=full.length>1?full.slice(0,-1).join(' › '):base;S.decks.push(d);await save('decks',d);target.set(did,d);return d};
+  const nextO=d=>{const v=ord.has(d.id)?ord.get(d.id):nextOrder(d);ord.set(d.id,v+1);return v};
+  const cards=[];
   for(let i=0;i<rows.length;i++){
     if(i%25===0)prog(`Notiz ${i+1} von ${rows.length} …`);
+    const nid=rows[i][0];const m=byN.get(nid)||{};const d=await deckFor(noteDid(nid));
     const fl=String(rows[i][1]).split('\x1f');const f0=fl[0]||'';const rest=fl.slice(1).filter(hasText);
-    const nums=[...new Set([...f0.matchAll(czRe)].map(m=>m[1]))].sort((a,b)=>a-b);
-    if(nums.length){for(const n of nums){const fr=f0.replace(czRe,(m,k,a,h)=>k===n?`<b class="cz">[${h||'…'}]</b>`:a);const bk=f0.replace(czRe,(m,k,a)=>k===n?`<b class="cz">${a}</b>`:a)+(rest.length?'<hr>'+rest.join('<hr>'):'');
-      cards.push(newCard(d.id,o++,{text:await fix(fr),img:null,ink:[]},{text:await fix(bk),img:null,ink:[]}))}}
-    else cards.push(newCard(d.id,o++,{text:await fix(f0),img:null,ink:[]},{text:await fix(rest.join('<hr>')),img:null,ink:[]}));
+    const nums=[...new Set([...f0.matchAll(/\{\{c(\d+)::/g)].map(x=>x[1]))].sort((a,b)=>a-b);
+    const put=(c,st)=>{c.srs=st.srs;c.known=st.known;if(st.susp)c.susp=true;cards.push(c)};
+    if(nums.length){for(const n of nums){const fr=f0.replace(czAnki,(mm,a,h)=>mm.startsWith('{{c'+n+'::')?`<b class="cz">[${h||'…'}]</b>`:a);const bk=f0.replace(czAnki,(mm,a)=>mm.startsWith('{{c'+n+'::')?`<b class="cz">${a}</b>`:a)+(rest.length?'<hr>'+rest.join('<hr>'):'');
+      put(newCard(d.id,nextO(d),{text:await fix(fr),img:null,ink:[]},{text:await fix(bk),img:null,ink:[]}),conv(m[n-1]))}}
+    else{const c=newCard(d.id,nextO(d),{text:await fix(f0),img:null,ink:[]},{text:await fix(rest.join('<hr>')),img:null,ink:[]});put(c,conv(m[0]));
+      if(m[1]){const r=conv(m[1]);c.reverse=true;c.srsR=r.srs;c.knownR=r.known}}
   }
-  db.close();prog('Speichern …');await saveNew(cards);return`${cards.length} Karten aus Anki importiert`;
+  db.close();prog('Speichern …');await saveNew(cards);
+  const ns=cards.filter(c=>c.srs).length,np=cards.filter(c=>c.susp).length;
+  const msg=`${cards.length} Karten aus Anki importiert${multi?` in ${target.size} Stapel`:''}${ns?` · Lernstand von ${ns} übernommen`:''}${np?` · ${np} pausiert`:''}`;
+  return{msg,deckId:(single||[...target.values()][0]).id,multi};
 }
+
+/* ---------- Statistik ---------- */
+function statDays(deckId){const m=new Map();for(const r of S.metaArr){if(!r.id||!r.id.startsWith('st-')||!r.d)continue;const x=deckId?(r.decks||{})[deckId]:r;if(!x)continue;const a=m.get(r.d)||{n:0,ok:0,ms:0,neu:0,rv:0,rvOk:0};for(const k in a)a[k]+=x[k]||0;m.set(r.d,a)}return m}
+const dKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streak(m){let n=0,t=startOfDay();if(!(m.get(dKey(t))||{}).n)t-=DAY;while((m.get(dKey(t))||{}).n){n++;t-=DAY}return n}
+let statScope=null;
+function openStats(deckId){statScope=deckId;renderStats();show('stats')}
+$('#st-back').onclick=()=>{if(statScope&&S.decks.some(d=>d.id===statScope)){renderDeck();show('deck')}else{renderHome();show('home')}};
+function renderStats(){
+  const d=statScope&&S.decks.find(x=>x.id===statScope);$('#st-title').textContent=d?'Statistik · '+d.name:'Statistik · alle Stapel';
+  const cs=d?cardsOf(d.id):S.cards;const m=statDays(d?d.id:null);const td=m.get(todayKey())||{n:0,ok:0,ms:0};
+  let w7=0,ms7=0;for(let i=0;i<7;i++){const x=m.get(dKey(startOfDay()-i*DAY));if(x){w7+=x.n;ms7+=x.ms}}
+  let rv=0,rvOk=0;for(let i=0;i<30;i++){const x=m.get(dKey(startOfDay()-i*DAY));if(x){rv+=x.rv;rvOk+=x.rvOk}}
+  const mins=ms=>Math.round(ms/60000);
+  /* Kartenstatus (Vorwärts- und Rückwärtsrichtung zählen einzeln) */
+  const items=[];cs.forEach(c=>{items.push({c,s:c.srs});if(c.reverse)items.push({c,s:c.srsR})});
+  const cnt={neu:0,lern:0,jung:0,alt:0,pause:0};items.forEach(({c,s})=>{if(c.susp)cnt.pause++;else if(!s)cnt.neu++;else if(s.state!=='review')cnt.lern++;else if((s.ivl||0)<21)cnt.jung++;else cnt.alt++});
+  const tot=items.length||1;const SEG=[['neu','Neu','var(--c1)'],['lern','Lernphase','var(--c2)'],['jung','Jung (unter 21 Tage)','var(--c3)'],['alt','Gefestigt (ab 21 Tage)','var(--c4)'],['pause','Pausiert','var(--c5)']];
+  /* Vorschau: fällige Wiederholungen der nächsten 30 Tage */
+  const fc=new Array(30).fill(0);const t0=startOfDay();items.forEach(({c,s})=>{if(c.susp||!s)return;const i=Math.max(0,Math.floor((startOfDay(s.due)-t0)/DAY));if(i<30)fc[i]++});const fmax=Math.max(1,...fc);
+  /* Kalender: letzte 26 Wochen */
+  const start=startOfDay()-((new Date().getDay()+6)%7)*DAY-25*7*DAY;let cells='';
+  for(let t=start;t<=startOfDay();t+=DAY){const x=m.get(dKey(t));const n=x?x.n:0;const l=!n?'':n<10?'l1':n<30?'l2':n<80?'l3':'l4';cells+=`<i class="${l}" title="${new Date(t).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}: ${n} Karten"></i>`}
+  const hard=cs.filter(c=>(c.srs&&c.srs.lapses)||c.leech).sort((a,b)=>((b.srs||{}).lapses||0)-((a.srs||{}).lapses||0)).slice(0,8);
+  $('#st-body').innerHTML=`
+  <div class="kpis">
+    <div class="kpi"><small>Heute gelernt</small><b>${td.n}</b><small>${mins(td.ms)} Min · ${td.n?Math.round(td.ok/td.n*100):0} % gewusst</small></div>
+    <div class="kpi"><small>Letzte 7 Tage</small><b>${w7}</b><small>${mins(ms7)} Min gesamt</small></div>
+    <div class="kpi"><small>Serie</small><b>${streak(m)}</b><small>Tage am Stück gelernt</small></div>
+    <div class="kpi"><small>Erinnerungsquote (30 Tage)</small><b>${rv?Math.round(rvOk/rv*100)+' %':'–'}</b><small>${rv?`${rvOk} von ${rv} Wiederholungen gewusst`:'noch keine Wiederholungen'}</small></div>
+    <div class="kpi"><small>Zeit pro Karte</small><b>${td.n?Math.round(td.ms/td.n/1000):w7?Math.round(ms7/w7/1000):0} s</b><small>im Schnitt</small></div>
+  </div>
+  <div class="card-s"><h2>Kartenstatus</h2><div class="stack" role="img" aria-label="Kartenstatus">${SEG.filter(([k])=>cnt[k]).map(([k,l,c])=>`<i style="width:${cnt[k]/tot*100}%;background:${c}" title="${l}: ${cnt[k]}"></i>`).join('')}</div>
+    <div class="leg">${SEG.map(([k,l,c])=>`<span><i style="background:${c}"></i>${l}: <b>${cnt[k]}</b></span>`).join('')}</div></div>
+  <div class="card-s"><h2>Fällig in den nächsten 30 Tagen</h2><p>${fc.reduce((a,b)=>a+b,0)} Wiederholungen · heute ${fc[0]}, morgen ${fc[1]}</p>
+    <div class="fc">${fc.map((n,i)=>`<div title="${i===0?'heute':i===1?'morgen':new Date(t0+i*DAY).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}: ${n}"><i style="height:${n/fmax*100}%"></i></div>`).join('')}</div><div class="fcx"><span>heute</span><span>in 2 Wochen</span><span>in 30 Tagen</span></div></div>
+  <div class="card-s"><h2>Lernkalender</h2><div class="heat">${cells}</div><div class="heatleg">weniger <i style="background:var(--soft)"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> mehr</div></div>
+  ${hard.length?`<div class="card-s"><h2>Am häufigsten vergessen</h2><div class="hard">${hard.map(c=>`<button data-hc="${esc(c.id)}"><span>${c.leech?'<span class="tagx w">Problem</span> ':''}${esc(cardTitle(c))}</span><small>${(c.srs||{}).lapses||0}× vergessen</small></button>`).join('')}</div></div>`:''}`;
+  math($('#st-body'));
+}
+$('#st-body').addEventListener('click',e=>{const b=e.target.closest('[data-hc]');if(!b)return;const c=S.cards.find(x=>x.id===b.dataset.hc);if(!c)return;S.deckId=c.deckId;openEditor(c.deckId,c.id)});
+/* ---------- Globale Suche ---------- */
+function globalSearch(){
+  const s=sheet(`<h2>Alle Karten durchsuchen</h2><input id="gs-q" type="search" placeholder="Suchbegriff …" autocomplete="off"><div id="gs-r" class="res"></div><div class="row"><button data-g="x">Schließen</button></div>`);
+  const run=()=>{const q=$('#gs-q').value.trim();const r=q?S.cards.filter(c=>matchQ(c,q)).slice(0,60):[];
+    $('#gs-r').innerHTML=q?(r.length?r.map(c=>{const d=deckOf(c);return`<button data-gc="${esc(c.id)}"><b class="mtxt">${esc(cardTitle(c))}</b><small>${esc(d?d.name:'')}${c.susp?' · pausiert':''}</small></button>`}).join(''):'<p>Nichts gefunden.</p>'):'';if(q)math($('#gs-r'))};
+  let t;$('#gs-q').oninput=()=>{clearTimeout(t);t=setTimeout(run,150)};setTimeout(()=>$('#gs-q').focus(),50);
+  s.onclick=e=>{if(e.target.closest('[data-g]'))return closeSheet();const b=e.target.closest('[data-gc]');if(!b)return;const c=S.cards.find(x=>x.id===b.dataset.gc);closeSheet();if(!c)return;openDeck(c.deckId);openEditor(c.deckId,c.id)};
+}
+/* ---------- Text-Export ---------- */
+async function shareFile(name,blob){
+  try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);toast('Datei gespeichert')}catch(e){toast('Speichern hier nicht möglich')}}
+function exportCSV(d){const cs=cardsOf(d.id);const cell=h=>plain(String(h||'').replace(/<br\s*\/?>|<\/div>|<\/li>/gi,'\n')).replace(/\t/g,' ');
+  const lines=['#separator:tab','#html:false','#columns:Vorderseite\tRückseite'].concat(cs.map(c=>cell(hasCloze(c.front.text)?clozeHTML(c.front.text,false):c.front.text)+'\t'+cell(c.back.text)));
+  const nimg=cs.filter(c=>c.front.img||c.back.img||(c.front.ink||[]).length||(c.back.ink||[]).length).length;
+  shareFile(`${d.name.replace(/[\\/:*?"<>|]/g,'_')}.txt`,new Blob([lines.join('\n')],{type:'text/plain'}));
+  if(nimg)toast(`${nimg} Karten mit Bild oder Handschrift: in der Textdatei steht nur der Text. Für alles: „Backup speichern“.`,5000)}
 
 /* ---------- Backup ---------- */
 async function exportBackup(decks){
@@ -1216,7 +1695,7 @@ async function applyRemote(r){
   if(loc&&(loc._u||0)>=r.updated_at)return false;
   if(ob&&(ob._u||0)>=r.updated_at)return false;
   if(r.deleted){if(i>=0){arr.splice(i,1);await delMany(r.kind,[r.id]);return true}return false}
-  if(!r.data)return false;const data={...r.data,_u:r.updated_at};
+  if(!r.data)return false;const data={...r.data,_u:r.updated_at};if(r.kind==='cards'){data.srs=migSrs(data.srs);data.srsR=migSrs(data.srsR)}
   if(loc){for(const k of Object.keys(loc))delete loc[k];Object.assign(loc,data)}else arr.push(data);
   await putMany(r.kind,[loc||data]);return true;
 }
@@ -1297,6 +1776,8 @@ async function seed(){
   await openDB();S.decks=await getAll('decks');S.cards=await getAll('cards');S.metaArr=await getAll('meta');loadMeta();
   (await getAll('outbox')).forEach(o=>S.outbox.set(o.k,o));
   S.cards.forEach(c=>{if(!c.colors)c.colors=[];if(c.title==null)c.title=''});
+  /* alte SM-2-Lernstände einmalig in FSRS umrechnen */
+  const mig=S.cards.filter(c=>(c.srs&&c.srs.s==null)||(c.srsR&&c.srsR.s==null));mig.forEach(c=>{c.srs=migSrs(c.srs);c.srsR=migSrs(c.srsR)});if(mig.length)await save('cards',mig);
   if(!S.decks.length&&!LS.get('kk-seeded',false)){await seed();LS.set('kk-seeded',true)}
   renderHome();show('home');setSync(syReady()?(navigator.onLine?'ok':'offline'):'aus');
   if(!idb)toast('Speichern ist in diesem Browser nicht möglich – Karten gehen beim Schließen verloren',5000);
